@@ -10,6 +10,18 @@ AIRCE exposes five groups of signals through the reviewer-only metrics API. The 
 | Operational performance | Proposal latency, retry and error counts, known usage and cost with observed denominators, and reviewer intervention counts. | Add latency by stage, age of unfinished assessments, reviewer time and queue depth, availability, token usage, provider invoice reconciliation and total cost per completed review including human work. Use pseudonymous, access-controlled operational telemetry. |
 | Regulatory drift | Active digest, outdated latest proposals and outdated approved revisions. | Monitor EUR-Lex Official Journal amendments, delegated acts and Commission guidance. Route a versioned impact review to legal, identify affected deployments by provisions and facts, and open new revisions for affected decisions. Track resolution and deployment consequences. |
 
+## Reading the prototype metrics
+
+Use the reviewer token to call `GET /metrics` after running the [API examples](API.md). The response aggregates stored proposals and review events across the local workspace. Use the [versioned evaluation report](../evaluation/results.json) for the labelled synthetic measurements.
+
+| Response group | How to read it |
+| --- | --- |
+| `classification_quality` | `abstention_rate` divides insufficient-evidence proposals by completed proposals. Rejection and alternative-outcome request rates use approval and rejection decisions as their denominator. These rates are reviewer signals. Independently labelled recall and false-negative rate remain `null` pending adjudicated production data. |
+| `evidence_integrity` | Counts invalid excerpts or model values, cited provision resolution failures, conflicting facts, model/operator disagreements and missing fact slots. Semantic support and source authenticity require review. |
+| `behavioural_regression` | `observed_configurations` lists the provider, resolved model when available, prompt, rules, regulation and snapshot hash associated with completed proposals. Run the offline evaluator to measure changes against the corpus. |
+| `operational_performance` | `latency_p95_ms` covers the assessment pipeline. Token totals and average known cost include recorded observations only. Use their observation counts to gauge coverage. Reviewer time and end-to-end service latency require separate instrumentation. |
+| `regulatory_drift` | `reassessment_candidates` compares the latest completed proposal for each use case with the active snapshot. `stale_approved_assessments` checks the latest approved revision separately, so a newer pending proposal cannot hide it. A `null` active snapshot means the service could not verify the catalog. Treat empty candidate lists in that state as unassessed. |
+
 ## Release and production thresholds
 
 Before a release, require zero critical false clearances, zero unauthorised approvals, complete valid citation coverage for adjudicated pathways, reproducible rule replay, and controlled dependency failures in the applicable suite. Require independent legal sign-off on supported boundaries and exclusions. Prototype acceptance targets include 100% high-risk recall on the bounded corpus. A production threshold must be established on a larger independently adjudicated set with enough positive cases per route to support it.

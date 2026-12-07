@@ -2,6 +2,8 @@
 
 I built a governed reference implementation for proposing EU AI Act classifications. An extraction component structures evidence and surfaces uncertainty. A deterministic, versioned rule engine evaluates established facts and produces a trace. An authorised reviewer owns the final classification. Changes to a dossier create a new revision with its own assessment and decision history.
 
+This separation lets me evaluate extraction and rule execution independently, change the model without changing legal rules, and replay historical determinations with their original evidence and rule version. Deterministic execution gives me a reproducible decision trace. Ambiguous legal interpretations and insufficient evidence still go to review. [Architecture](docs/ARCHITECTURE.md)
+
 ## Implemented
 
 The FastAPI and SQLite service ingests structured attestations and unstructured descriptions, checks evidence excerpts and citations, applies bounded Article 2, Article 5 and Article 6 rules, and records reviewer decisions in a hash-chained audit ledger. It distinguishes missing evidence and unresolved legal categories from positive classification findings. The active catalog is pinned to EUR-Lex CELEX `02024R1689-20260727`, including the Digital Omnibus changes. Classification and Article 113 application dates are reported separately. [Regulatory coverage](docs/REGULATORY.md)

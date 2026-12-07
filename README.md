@@ -35,8 +35,13 @@ The exact-text fixture in the API example enables a reproducible extraction demo
 
 The evaluator writes [results.json](evaluation/results.json) and returns nonzero if a measured gate fails. Use `--output` to write a separate report. The evaluation uses a [separate synthetic corpus](evaluation/corpus.json), with developer-authored labels. Timings cover the local assessment pipeline. Real-world legal accuracy requires independent adjudication.
 
-## Evidence and scope
+## Documentation and evidence
 
-- The [coverage manifest](airce/regulatory.json) pins the 27 July 2026 consolidation and lists the supported mappings. The [coverage guide](docs/REGULATORY.md) explains the legal boundaries and milestones.
-- The [live Modulos MCP transcript](docs/modulos-mcp.json) includes discovery, schemas and the two read-only responses. AIRCE uses the pinned EUR-Lex-derived catalog for regulatory decisions.
-- The [engineering review](docs/ENGINEERING_REVIEW.md) maps material corrections to verification. The [production strategy](docs/PRODUCTION.md) covers the five monitoring dimensions, release gates, reassessment and incident response.
+| Topic | Repository references |
+| --- | --- |
+| Interview submission and measured results | [Interview report](INTERVIEW.md), [evaluation results](evaluation/results.json), [synthetic corpus](evaluation/corpus.json) |
+| Interpretation, determination and reviewer authority | [Architecture and replay](docs/ARCHITECTURE.md), [API examples](docs/API.md) |
+| Supported legal routes and application dates | [Regulatory coverage](docs/REGULATORY.md), [pinned coverage manifest](airce/regulatory.json) |
+| Metrics, release gates and incident response | [Production monitoring and strategy](docs/PRODUCTION.md) |
+| Public Modulos discovery and read-only calls | [Live MCP transcript with schemas, requests and responses](docs/modulos-mcp.json) |
+| Implementation corrections and remaining limits | [Engineering review](docs/ENGINEERING_REVIEW.md), [test suite](tests/test_airce.py) |
