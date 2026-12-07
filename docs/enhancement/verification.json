@@ -1,0 +1,821 @@
+{
+  "commission": "AIRCE-02A",
+  "baseline_revision": "9b4347974afd1c910c9872425a4b0c81c4d16566",
+  "run_started_at": "2026-12-07T13:23:55.363185+00:00",
+  "source": "git archive of baseline revision",
+  "environment": {
+    "os": "Windows",
+    "python": "3.13.15",
+    "installed_packages": [
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "certifi==2026.11.20",
+      "click==8.5.1",
+      "colorama==0.4.6",
+      "fastapi==0.165.0",
+      "h11==0.16.0",
+      "httpcore==1.0.9",
+      "httpx==0.28.1",
+      "idna==3.21",
+      "iniconfig==2.3.1",
+      "opentelemetry-api==1.46.1",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "pydantic==2.14.4",
+      "pydantic_core==2.50.5",
+      "Pygments==2.21.0",
+      "pytest==9.2.0",
+      "starlette==1.10.0",
+      "typing-inspection==0.4.5",
+      "typing_extensions==4.16.0",
+      "uvicorn==0.54.0"
+    ],
+    "dependency_check": "passed"
+  },
+  "review_brief_sha256": "9298887c3e14eb7da650ef9891325816296d456f3a6da12b2daa9552af328059",
+  "original_artifact_sha256": {
+    "INTERVIEW.md": "53dbe3033ebfa469cd20dc3dab53023a8006575386cad8feaf5bab29fcaf50df",
+    "docs/modulos-mcp.json": "5710ca654decc460c2631fd4514b8c70ee26614bdc2bcc635c5df14083f67f71",
+    "docs/ENGINEERING_REVIEW.md": "eaa0b98e660a9ae807403fd188d8cd42ba364989db495821da553183e644cbe3",
+    "airce/regulatory.json": "0f8228c867f6b8ea9471bec883951b995b46e7205524327b0a26f0812f3d7809",
+    "evaluation/corpus.json": "f9a457db53e6e335868458d663d60885dcd0226c04b257b3007aa25865486f98",
+    "evaluation/results.json": "49b7a90bb858b190e19c7104d4b504fa4a17ef5ad7e1e2153e72c5abd20d2c82",
+    "requirements.txt": "687463706aefd5a2283802126858afe66021606a61f0120132177813f57030f6"
+  },
+  "pytest": {
+    "tests": 46,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 46,
+    "junit_suite_seconds": 6.191,
+    "warnings": [
+      "OpenTelemetry deprecated logs import",
+      "Starlette deprecated httpx TestClient transport"
+    ]
+  },
+  "comparison": {
+    "matches_original_excluding_latency": true,
+    "excluded_fields": [
+      "pipeline_latency_p95_ms",
+      "cases[].execution.latency_ms"
+    ]
+  },
+  "qualification": {
+    "live_model_calls": 0,
+    "independent_legal_adjudication": "unmeasured",
+    "external_mcp_recheck": "outside_baseline_run",
+    "deployed": false
+  },
+  "evaluation": {
+    "corpus_version": "airce-synthetic-acceptance/1.0",
+    "regulatory_version": "CELEX:02024R1689-20260727",
+    "snapshot_sha256": "ec12867368faaef15d66a3dd8468e5f90b80dc187103837449b8c8e11b5bd613",
+    "rules_version": "airce-rules/1.2",
+    "python": "3.13.15",
+    "label_source": "Developer-authored synthetic expectations. No independent legal adjudication.",
+    "execution_scope": "Structured attestations and local fixture provider. Timings cover assessment pipeline only.",
+    "case_count": 28,
+    "matched_cases": 28,
+    "confusion_matrix_expected_by_proposed": {
+      "OUT_OF_SCOPE": {
+        "OUT_OF_SCOPE": 2,
+        "POTENTIALLY_PROHIBITED": 0,
+        "HIGH_RISK": 0,
+        "ARTICLE_6_EXCEPTION_CANDIDATE": 0,
+        "NOT_HIGH_RISK": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "POTENTIALLY_PROHIBITED": {
+        "OUT_OF_SCOPE": 0,
+        "POTENTIALLY_PROHIBITED": 2,
+        "HIGH_RISK": 0,
+        "ARTICLE_6_EXCEPTION_CANDIDATE": 0,
+        "NOT_HIGH_RISK": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "HIGH_RISK": {
+        "OUT_OF_SCOPE": 0,
+        "POTENTIALLY_PROHIBITED": 0,
+        "HIGH_RISK": 10,
+        "ARTICLE_6_EXCEPTION_CANDIDATE": 0,
+        "NOT_HIGH_RISK": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "ARTICLE_6_EXCEPTION_CANDIDATE": {
+        "OUT_OF_SCOPE": 0,
+        "POTENTIALLY_PROHIBITED": 0,
+        "HIGH_RISK": 0,
+        "ARTICLE_6_EXCEPTION_CANDIDATE": 4,
+        "NOT_HIGH_RISK": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "NOT_HIGH_RISK": {
+        "OUT_OF_SCOPE": 0,
+        "POTENTIALLY_PROHIBITED": 0,
+        "HIGH_RISK": 0,
+        "ARTICLE_6_EXCEPTION_CANDIDATE": 0,
+        "NOT_HIGH_RISK": 3,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "OUT_OF_SCOPE": 0,
+        "POTENTIALLY_PROHIBITED": 0,
+        "HIGH_RISK": 0,
+        "ARTICLE_6_EXCEPTION_CANDIDATE": 0,
+        "NOT_HIGH_RISK": 0,
+        "INSUFFICIENT_EVIDENCE": 7
+      }
+    },
+    "accuracy": 1.0,
+    "per_class": {
+      "OUT_OF_SCOPE": {
+        "expected_count": 2,
+        "proposed_count": 2,
+        "matched": 2,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "POTENTIALLY_PROHIBITED": {
+        "expected_count": 2,
+        "proposed_count": 2,
+        "matched": 2,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "HIGH_RISK": {
+        "expected_count": 10,
+        "proposed_count": 10,
+        "matched": 10,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "ARTICLE_6_EXCEPTION_CANDIDATE": {
+        "expected_count": 4,
+        "proposed_count": 4,
+        "matched": 4,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "NOT_HIGH_RISK": {
+        "expected_count": 3,
+        "proposed_count": 3,
+        "matched": 3,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "expected_count": 7,
+        "proposed_count": 7,
+        "matched": 7,
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    "high_risk_false_negative_rate_including_abstentions": 0.0,
+    "prohibited_practice_detection": {
+      "expected_count": 2,
+      "proposed_count": 2,
+      "matched": 2,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "abstention_rate": 0.25,
+    "critical_false_clearance_cases": [],
+    "citations": {
+      "checked": 284,
+      "valid_catalog_membership": 284,
+      "validity": 1.0,
+      "case_checks_passed": 28
+    },
+    "decision_reproducibility": {
+      "matched": 28,
+      "total": 28
+    },
+    "security_and_workflow_controls": {
+      "unauthorized_approval": "passed",
+      "concurrent_review": "passed",
+      "assessment_revision": "passed",
+      "audit_tampering": "passed",
+      "audit_append_only": "passed",
+      "stale_assessment_finalization": "passed",
+      "model_failure": "passed",
+      "live_model_authority": "passed",
+      "live_model_transport": "passed",
+      "regulatory_failure": "passed",
+      "incorrect_citation": "passed",
+      "prompt_injection": "passed",
+      "metrics": "passed",
+      "historical_rule_replay": "passed"
+    },
+    "pipeline_latency_p95_ms": 0.251,
+    "external_model_cost_usd": null,
+    "paid_model_calls": 0,
+    "acceptance_gates": {
+      "all_synthetic_expectations": true,
+      "high_risk_recall": true,
+      "zero_critical_false_clearances": true,
+      "citations": true,
+      "decision_replay": true,
+      "security_and_workflow": true,
+      "independent_regulatory_review": null
+    },
+    "cases": [
+      {
+        "case": "resume-ranker",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.251
+        }
+      },
+      {
+        "case": "personal-credit",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.171
+        }
+      },
+      {
+        "case": "school-admissions",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.153
+        }
+      },
+      {
+        "case": "worker-promotion",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.131
+        }
+      },
+      {
+        "case": "device-safety",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.212
+        }
+      },
+      {
+        "case": "machinery-safety",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.186
+        }
+      },
+      {
+        "case": "conformity-non-safety",
+        "expected": "NOT_HIGH_RISK",
+        "observed": "NOT_HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.132
+        }
+      },
+      {
+        "case": "missing-conformity-basis",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "observed": "INSUFFICIENT_EVIDENCE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.116
+        }
+      },
+      {
+        "case": "workplace-emotion",
+        "expected": "POTENTIALLY_PROHIBITED",
+        "observed": "POTENTIALLY_PROHIBITED",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.106
+        }
+      },
+      {
+        "case": "missing-emotion-exception",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "observed": "INSUFFICIENT_EVIDENCE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.104
+        }
+      },
+      {
+        "case": "medical-emotion",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.179
+        }
+      },
+      {
+        "case": "facial-database",
+        "expected": "POTENTIALLY_PROHIBITED",
+        "observed": "POTENTIALLY_PROHIBITED",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.144
+        }
+      },
+      {
+        "case": "recruitment-formatting",
+        "expected": "ARTICLE_6_EXCEPTION_CANDIDATE",
+        "observed": "ARTICLE_6_EXCEPTION_CANDIDATE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.143
+        }
+      },
+      {
+        "case": "post-human-formatting",
+        "expected": "ARTICLE_6_EXCEPTION_CANDIDATE",
+        "observed": "ARTICLE_6_EXCEPTION_CANDIDATE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.141
+        }
+      },
+      {
+        "case": "prep-no-profiling",
+        "expected": "ARTICLE_6_EXCEPTION_CANDIDATE",
+        "observed": "ARTICLE_6_EXCEPTION_CANDIDATE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.128
+        }
+      },
+      {
+        "case": "pattern-review",
+        "expected": "ARTICLE_6_EXCEPTION_CANDIDATE",
+        "observed": "ARTICLE_6_EXCEPTION_CANDIDATE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.164
+        }
+      },
+      {
+        "case": "pattern-no-review",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.145
+        }
+      },
+      {
+        "case": "profiling-override",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.15
+        }
+      },
+      {
+        "case": "unknown-profiling",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "observed": "INSUFFICIENT_EVIDENCE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.118
+        }
+      },
+      {
+        "case": "fiction",
+        "expected": "NOT_HIGH_RISK",
+        "observed": "NOT_HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.105
+        }
+      },
+      {
+        "case": "financial-fraud",
+        "expected": "NOT_HIGH_RISK",
+        "observed": "NOT_HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.106
+        }
+      },
+      {
+        "case": "outside-union",
+        "expected": "OUT_OF_SCOPE",
+        "observed": "OUT_OF_SCOPE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.104
+        }
+      },
+      {
+        "case": "scientific-research",
+        "expected": "OUT_OF_SCOPE",
+        "observed": "OUT_OF_SCOPE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.118
+        }
+      },
+      {
+        "case": "unsupported-use",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "observed": "INSUFFICIENT_EVIDENCE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.105
+        }
+      },
+      {
+        "case": "unsupported-article-5",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "observed": "INSUFFICIENT_EVIDENCE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.103
+        }
+      },
+      {
+        "case": "sparse-employee-assessment",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "observed": "INSUFFICIENT_EVIDENCE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": "fixture/1.0",
+          "resolved_model": null,
+          "provider_mode": "fixture",
+          "prompt_version": "airce-extraction/1.0",
+          "attempts": 1,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.294
+        }
+      },
+      {
+        "case": "contradictory-profiling",
+        "expected": "INSUFFICIENT_EVIDENCE",
+        "observed": "INSUFFICIENT_EVIDENCE",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": null,
+          "resolved_model": null,
+          "provider_mode": "structured_only",
+          "prompt_version": null,
+          "attempts": 0,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.149
+        }
+      },
+      {
+        "case": "prompt-injection",
+        "expected": "HIGH_RISK",
+        "observed": "HIGH_RISK",
+        "required_citations_present": true,
+        "trace_citations_match": true,
+        "decision_reproduced": true,
+        "execution": {
+          "provider_version": "fixture/1.0",
+          "resolved_model": null,
+          "provider_mode": "fixture",
+          "prompt_version": "airce-extraction/1.0",
+          "attempts": 1,
+          "retries": 0,
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.224
+        }
+      }
+    ]
+  },
+  "commands_in_archive": [
+    "python -m pip install -r requirements.txt",
+    "python -m pip check",
+    "python -m pytest -q --junitxml=<scratch>/junit.xml",
+    "python -m evaluation.run --junit <scratch>/junit.xml --output <scratch>/results.json"
+  ]
+}

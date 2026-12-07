@@ -1,0 +1,704 @@
+{
+  "schema": "airce.enhancement-ledger.v1",
+  "baseline_revision": "9b4347974afd1c910c9872425a4b0c81c4d16566",
+  "source_brief": "ENHANCEMENT_BRIEF.md",
+  "source_brief_sha256": "9298887c3e14eb7da650ef9891325816296d456f3a6da12b2daa9552af328059",
+  "classification_legend": {
+    "confirmed_gap": "Required behavior or artifact absent or incomplete in the inspected baseline.",
+    "confirmed_limit": "Present design behaves as intended but its evidence or authority stops short of the target.",
+    "confirmed_documentation_gap": "Wording or evidence link needs a scoped update.",
+    "owner_decision_pending": "Concrete behavior verified; correctness or policy awaits owner decision.",
+    "proposed_enhancement": "Future scope beyond measured baseline behavior.",
+    "unverified_assumption": "Claim or availability lacks corroborating evidence at this baseline."
+  },
+  "entries": [
+    {
+      "id": "INT-01",
+      "source": "§1 Interpretation; §2 weak findings 2; P0-A.1",
+      "original_finding": "Default extraction recognizes one hard-coded description, and the optional provider has only mocked transport evidence.",
+      "severity": "critical",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/extraction.py:61",
+          "airce/extraction.py:73",
+          "tests/test_airce.py:261"
+        ],
+        "observation": "FixtureProvider produces claims only on exact FIXTURE_TEXT. OpenAIProvider points to one fixed endpoint. The transport test replaces the HTTP call."
+      },
+      "proposed_correction": "Add explicit external/local compatible, fixture and cassette modes with one extraction contract.",
+      "acceptance_criteria": "Prove explicit mode selection, unfamiliar synthetic input through mocked transport, unchanged deterministic classification, and fail-closed provider failures.",
+      "responsible_commission": "AIRCE-R01",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "INT-02",
+      "source": "P0-A.3; §3.1",
+      "original_finding": "Improve fact definitions, evidence grounding, uncertainty handling and injection resistance.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/extraction.py:16",
+          "airce/extraction.py:73",
+          "airce/evidence.py:27",
+          "tests/test_airce.py:321"
+        ],
+        "observation": "The prompt lists fact keys and allowed values, accepts quoted excerpts and instructs the model to treat user data as evidence. Plain-language fact definitions and per-fact unknowns are missing."
+      },
+      "proposed_correction": "Version a plain-language prompt with definitions, provenance and explicit uncertainty. Keep model outputs advisory.",
+      "acceptance_criteria": "Test unknown or unsupported values, exact source spans, malformed records and embedded instructions without any classification, rule or approval authority.",
+      "responsible_commission": "AIRCE-R01",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "INT-03",
+      "source": "§1 Cost per completed assessment; P0-A.2",
+      "original_finding": "Live cost is unmeasured, and pricing and budgets are absent.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/extraction.py:40",
+          "airce/extraction.py:46",
+          "airce/extraction.py:73",
+          "airce/metrics.py:80"
+        ],
+        "observation": "Live transport captures reported token usage but does not calculate cost. The metrics aggregate recorded prices and observation counts."
+      },
+      "proposed_correction": "Add configured input/output pricing, per-run and aggregate budgets, and execution records carrying requested and resolved model, usage and errors.",
+      "acceptance_criteria": "Offline tests reconcile measured-token charges with configured pricing, preserve unknowns for missing usage, and stop dispatch once authorisation or budget is unavailable.",
+      "responsible_commission": "AIRCE-R01",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner explicitly approves any paid run and its cap."
+      ]
+    },
+    {
+      "id": "INT-04",
+      "source": "P0-A.4; §3.8",
+      "original_finding": "Record and replay responses offline, with missing cassettes handled explicitly and secrets excluded.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/extraction.py:54",
+          "airce/api.py:154",
+          "evaluation/run.py:69"
+        ],
+        "observation": "Only fixture and OpenAI runtime modes exist. The evaluator selects the fixture directly."
+      },
+      "proposed_correction": "Introduce opt-in sanitised cassettes keyed by versioned request fingerprints and a separate replay adapter.",
+      "acceptance_criteria": "A missing cassette reports cassette_missing without touching the network. Test payload and header hygiene, replay identity and malformed cassettes.",
+      "responsible_commission": "AIRCE-R01",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner sets what dossier data may reach external providers and what evidence can be retained before live qualification."
+      ]
+    },
+    {
+      "id": "AUTH-01",
+      "source": "§1 Interpretation and Authority; P0-A.5",
+      "original_finding": "Model proposals cannot be accepted as established facts. Current facts require an operator attestation.",
+      "severity": "critical",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/extraction.py:116",
+          "airce/api.py:108",
+          "airce/api.py:112",
+          "airce/store.py:167",
+          "tests/test_airce.py:225"
+        ],
+        "observation": "Model proposals are stored as suggestions. No proposal ID or acceptance, rejection or clarification transition exists."
+      },
+      "proposed_correction": "Add audited, revision-bound analyst actions and provenance for accepted facts; classify after verification.",
+      "acceptance_criteria": "Show immutable proposal identity, accepted evidence in a new revision, rejection/clarification, stale and competing updates, and deterministic reassessment.",
+      "responsible_commission": "AIRCE-R01",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner reviews the role and fact acceptance policy."
+      ]
+    },
+    {
+      "id": "AUTH-02",
+      "source": "§1 Authority; P0-A.5",
+      "original_finding": "A reviewer must differ from the draft creator and fact acceptor.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/api.py:27",
+          "airce/store.py:115",
+          "airce/store.py:167"
+        ],
+        "observation": "Roles restrict endpoints and audit events retain subjects. The review transition never compares the approving subject with upstream contributors."
+      },
+      "proposed_correction": "Enforce subject-based separation of duties inside the transactional review path.",
+      "acceptance_criteria": "Show that the same subject cannot review its own draft or accepted facts across role changes, while an independent reviewer can.",
+      "responsible_commission": "AIRCE-R01",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner confirms the separation rules for operators, analysts and reviewers."
+      ]
+    },
+    {
+      "id": "EVD-01",
+      "source": "§1 Interpretation; P0-C",
+      "original_finding": "Evidence requests are generic and lack decisive fact, reason, provision and useful source guidance.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/rules.py:16",
+          "airce/rules.py:31",
+          "airce/api.py:108",
+          "airce/contracts.py:93"
+        ],
+        "observation": "The engine returns missing fact keys and next-action strings. The reviewer request endpoint accepts a rationale only."
+      },
+      "proposed_correction": "Create deterministic evidence request templates driven by the earliest unresolved rule and source validation issues.",
+      "acceptance_criteria": "For missing, disputed, unsupported or invalid evidence, test trace-ordered requests with provisions and actionable evidence types.",
+      "responsible_commission": "AIRCE-R01",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "EVD-02",
+      "source": "§1 Evidence support; P1-A.5",
+      "original_finding": "An exact quote may not semantically support the asserted fact.",
+      "severity": "high",
+      "classification": "confirmed_limit",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/evidence.py:27",
+          "airce/extraction.py:136",
+          "docs/ARCHITECTURE.md"
+        ],
+        "observation": "The validator checks excerpt containment, value shape and conflicts among submitted claims. Semantic support still depends on human judgment."
+      },
+      "proposed_correction": "Provide an advisory support-verification contract with supported, unsupported, contradictory and unclear states.",
+      "acceptance_criteria": "Seed 8–10 misleading but substring-valid development quotes; report detection where measured. Test that any verifier result leaves fact authority with the analyst.",
+      "responsible_commission": "AIRCE-R03",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner decides if a separate verifier model is worth qualifying and approves any metered run."
+      ]
+    },
+    {
+      "id": "EVD-03",
+      "source": "§2 weak finding 2; §1 False negatives",
+      "original_finding": "A plausible incorrect Annex III attestation can yield a well-formed clearance.",
+      "severity": "critical",
+      "classification": "confirmed_limit",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/evidence.py:27",
+          "airce/rules.py:98",
+          "evaluation/run.py:39"
+        ],
+        "observation": "The engine conditions its result on accepted facts. Citation presence and text matching cannot establish that an asserted category is correct."
+      },
+      "proposed_correction": "Test evidence acquisition and interpretation with near misses, false-clearance opportunities and competing acceptance policies.",
+      "acceptance_criteria": "Include at least eight dangerous false-clearance opportunities and report their observed outcomes, separately from rule-engine tests.",
+      "responsible_commission": "AIRCE-R02",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner approves ambiguous label treatment and retained legal uncertainty."
+      ]
+    },
+    {
+      "id": "EVAL-01",
+      "source": "§1 Independent components and corpus; §2 weak finding 1; P0-B.1",
+      "original_finding": "The 28-case corpus largely embeds expected answers as structured attestations and labels were authored with the implementation.",
+      "severity": "critical",
+      "classification": "confirmed_limit",
+      "supporting_implementation_evidence": {
+        "references": [
+          "evaluation/corpus.json",
+          "evaluation/run.py:39",
+          "evaluation/results.json",
+          "INTERVIEW.md:19"
+        ],
+        "observation": "Twenty-six cases used structured-only execution and two used the fixture path. The current report attributes labels to the developer. This qualifies bounded rule behavior."
+      },
+      "proposed_correction": "Keep the rule-engine corpus and prepare 24 development and 36 held-out natural-language dossiers, with label provenance and citations.",
+      "acceptance_criteria": "Case prose omits fact-key/label giveaways; track at least 30% ambiguous, near-miss or adversarial cases and at least eight dangerous clearance cases.",
+      "responsible_commission": "AIRCE-R02",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner adjudicates held-out labels and appoints an answer custodian separate from prompt tuning."
+      ]
+    },
+    {
+      "id": "EVAL-02",
+      "source": "§3.4; P0-B.2",
+      "original_finding": "There is no independently adjudicated or hash-frozen held-out set.",
+      "severity": "critical",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "evaluation/run.py:35",
+          "evaluation/corpus.json",
+          "evaluation/results.json"
+        ],
+        "observation": "The evaluator loads one committed corpus without a split or freeze check. Independent regulatory review remains unmeasured."
+      },
+      "proposed_correction": "Prepare held-out label review and freeze approvals; generate and enforce a prompt/run manifest and per-file hashes.",
+      "acceptance_criteria": "Reject mismatched hashes before held-out runs; retain the separate answer set and prohibit tuning on held-out failures.",
+      "responsible_commission": "AIRCE-R02",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner approves label sources and freeze. Verify official guidance availability before relying on it."
+      ]
+    },
+    {
+      "id": "EVAL-03",
+      "source": "P0-B.3–4, .6; §5 NL checks",
+      "original_finding": "There are no extraction-only metrics, acceptance simulations or natural-language qualification reports.",
+      "severity": "critical",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "evaluation/run.py:69",
+          "evaluation/results.json"
+        ],
+        "observation": "Existing reports cover bounded outcomes, citation membership and deterministic replay. They contain no extraction precision/recall, acceptance policy or independent human-reviewed benchmark."
+      },
+      "proposed_correction": "Build extraction-only, rule-only, accept-all-grounded and oracle evaluation, with human-reviewed mode when available.",
+      "acceptance_criteria": "Offline tests verify all modes, split/model/policy denominators, false clearances, unnecessary abstention, evidence errors, latency and cost without changing operational approval records.",
+      "responsible_commission": "AIRCE-R02",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "EVAL-04",
+      "source": "§1 Replace/upgrade models; P0-B.4–6",
+      "original_finding": "No model comparison or repeated held-out runs measure the trade-off between quality and cost.",
+      "severity": "critical",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "evaluation/results.json",
+          "evaluation/run.py:69",
+          "tests/test_airce.py:261"
+        ],
+        "observation": "The baseline records zero paid calls. Two pipeline repetitions compare deterministic output with fixture/structured intake only."
+      },
+      "proposed_correction": "Qualify at least an economy and a reference configuration, and consider a local candidate with verified capability.",
+      "acceptance_criteria": "Verify the frozen corpus, then run each held-out case at least three times per configuration. Report worst failures, variance, uncertainty, cost and human verification workload without tuning on held-out answers.",
+      "responsible_commission": "AIRCE-R02",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner approves freeze, price/budget evidence, paid execution and any default model promotion separately."
+      ]
+    },
+    {
+      "id": "EVAL-05",
+      "source": "§2 weak finding 2; P0-B.5",
+      "original_finding": "The quoted budget and candidate models are estimates, and current local service readiness is unknown.",
+      "severity": "medium",
+      "classification": "unverified_assumption",
+      "supporting_implementation_evidence": {
+        "references": [
+          "evaluation/results.json",
+          "airce/api.py:154"
+        ],
+        "observation": "The baseline has no actual local endpoint qualification or live pricing records. Existing project owners or services may change."
+      },
+      "proposed_correction": "Check allowed local and external model routes, actual current prices and budget overhead before planning experiments.",
+      "acceptance_criteria": "Record authoritative prices with date, requested/resolved model and conservative retry-aware cost bounds; use the approved run limit.",
+      "responsible_commission": "AIRCE-R02",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner approves the conservative estimate and chooses whether to qualify a local option."
+      ]
+    },
+    {
+      "id": "REG-01",
+      "source": "§1 Determination; §2 strong findings; P1-A.1; §5 property tests",
+      "original_finding": "Existing deterministic rules, digest checks and replay are strong; route invariants still need systematic tests.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/rules.py:10",
+          "airce/knowledge.py:20",
+          "airce/api.py:86",
+          "tests/test_airce.py:62"
+        ],
+        "observation": "Baseline examples exercise outcomes, profiling, source failure and replay. No property-based or mutation test harness is tracked."
+      },
+      "proposed_correction": "Preserve catalog and trace behavior while adding route-specific properties, bounded enumeration and targeted mutation testing.",
+      "acceptance_criteria": "Show coverage of decisive unknowns, disputed evidence, profiling override, route-local monotonicity, citations, replay, and controlled snapshot failure.",
+      "responsible_commission": "AIRCE-R03",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "REG-02",
+      "source": "P1-A.2; §5 and §6.3",
+      "original_finding": "The Section B machinery pathway can return HIGH_RISK before Article 5 screening.",
+      "severity": "high",
+      "classification": "owner_decision_pending",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/rules.py:61",
+          "airce/rules.py:71",
+          "airce/regulatory.json",
+          "docs/REGULATORY.md"
+        ],
+        "observation": "Control flow confirms the order. The baseline documents the Article 2(2) limited scope; legal correctness has not been independently settled."
+      },
+      "proposed_correction": "Prepare a pinned-source legal decision packet with alternatives and worked cases. Preserve the baseline behavior pending the decision.",
+      "acceptance_criteria": "Record the owner's legal interpretation, test the chosen routing and make any unresolved mixed-use case abstain as appropriate.",
+      "responsible_commission": "AIRCE-R03",
+      "status": "owner_decision_pending",
+      "required_owner_decisions": [
+        "DECISION NEEDED — owner chooses and records Article 2(2) / Section B versus Article 5 ordering after legal review."
+      ]
+    },
+    {
+      "id": "OPS-01",
+      "source": "§1 Independently sample approved cases and monitor recall; P1-A.4",
+      "original_finding": "Independent recall and false-negative metrics are null; adjudication and sampling are absent.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/metrics.py:66",
+          "airce/api.py:133",
+          "airce/store.py:11"
+        ],
+        "observation": "Metrics return independent quality fields as null; audit persists ordinary reviews only. No adjudication or sampling route exists."
+      },
+      "proposed_correction": "Add independent-role adjudication, stratified approved-case sampling and sample provenance.",
+      "acceptance_criteria": "Tests cover identity separation and sampling. Derive counts and quality estimates from adjudications, and identify small samples and measurement windows.",
+      "responsible_commission": "AIRCE-R03",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner appoints independent adjudicators and approves the sampling approach."
+      ]
+    },
+    {
+      "id": "OPS-02",
+      "source": "§1 Suspend pathway; P1-A.3",
+      "original_finding": "Pathway suspension exists as a proposed response in production docs; runtime enforcement is absent.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "docs/PRODUCTION.md",
+          "airce/store.py:11",
+          "airce/rules.py:10",
+          "airce/api.py:68"
+        ],
+        "observation": "The schema and routes have no suspension control. Production thresholds and incident actions are documented as proposed."
+      },
+      "proposed_correction": "Add separately authorised route/cohort suspension, reinstatement and audited effect on classification.",
+      "acceptance_criteria": "A suspended route abstains with pathway_suspended; tests exercise concurrent decisions, scope and reinstatement without unrestricted clearance.",
+      "responsible_commission": "AIRCE-R03",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner assigns suspension and reinstatement authority."
+      ]
+    },
+    {
+      "id": "OPS-03",
+      "source": "§1 post-release signals; P1-A.4 and phased AIRCE-08",
+      "original_finding": "Current drift and review metrics do not establish case-level incident resolution or evidence freshness.",
+      "severity": "medium",
+      "classification": "proposed_enhancement",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/metrics.py:11",
+          "airce/metrics.py:53",
+          "docs/PRODUCTION.md"
+        ],
+        "observation": "The runtime tracks configuration versions and outdated snapshot digests. Incident, expiry and investigation closure exist in the production plan."
+      },
+      "proposed_correction": "Add evidence freshness, material governance findings, reassessment queues and verification before closure.",
+      "acceptance_criteria": "Demonstrate an independently adjudicated failure entering an incident with auditable containment and reassessment.",
+      "responsible_commission": "AIRCE-R03",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "DEL-01",
+      "source": "§1 Regression testing and delivery experience; P1-B.2; §5",
+      "original_finding": "SQLite is the only implemented storage backend.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/store.py:1",
+          "airce/store.py:62",
+          "tests/test_airce.py:28",
+          "README.md"
+        ],
+        "observation": "Store uses SQLite directly with immediate transactions for writes. PostgreSQL is documented as a migration strategy."
+      },
+      "proposed_correction": "Introduce a store boundary, migration-controlled PostgreSQL backend and transaction/locking equivalence.",
+      "acceptance_criteria": "Run workflow/security tests and audit append-only assertions for both SQL engines.",
+      "responsible_commission": "AIRCE-R05",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "DEL-02",
+      "source": "P1-B.1; §5 container check",
+      "original_finding": "There is no Docker build or Compose demonstration.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "README.md",
+          "requirements.txt",
+          "airce/api.py:154"
+        ],
+        "observation": "Tracked baseline files describe local Python startup. No Dockerfile, Compose file or container startup evidence is in the reviewed tree."
+      },
+      "proposed_correction": "Provide a multi-stage non-root container, health/readiness and local Compose with PostgreSQL.",
+      "acceptance_criteria": "Exercise the complete workflow from a clean Compose environment with locally supplied secrets.",
+      "responsible_commission": "AIRCE-R05",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "DEL-03",
+      "source": "§1 Regression; P1-B.3; §5 CI",
+      "original_finding": "The evaluator exists, but there is no versioned CI workflow.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "evaluation/run.py:149",
+          "requirements.txt",
+          "README.md"
+        ],
+        "observation": "The tracked tree has no .github workflow. Unit and evaluator runs are documented as local commands."
+      },
+      "proposed_correction": "Add static checks, both stores, structured and cassette evaluation, container/dependency checks, Terraform validation and artifact retention.",
+      "acceptance_criteria": "Run deterministic checks offline with no paid provider credentials. Clearly separate local checks from GitHub execution status.",
+      "responsible_commission": "AIRCE-R05",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "DEL-04",
+      "source": "§1 Azure/Terraform; P1-B.4; §5 deployment",
+      "original_finding": "No Azure or Terraform delivery evidence is present in the baseline.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "README.md",
+          "docs/PRODUCTION.md",
+          "airce/api.py:154"
+        ],
+        "observation": "The repository describes local use and future database controls. It has no tracked Azure infrastructure files or deployment evidence."
+      },
+      "proposed_correction": "Prepare least-privilege Azure Container Apps, PostgreSQL, Key Vault, managed identity, logging and network configuration.",
+      "acceptance_criteria": "Record local/CI fmt and validate results. Record a URL/date only if an actual authorised deployment occurs.",
+      "responsible_commission": "AIRCE-R05",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner alone authorises Terraform apply, paid infrastructure and public deployment."
+      ]
+    },
+    {
+      "id": "DEL-05",
+      "source": "§1 Operational costs; P1-B.5",
+      "original_finding": "The prototype metrics are aggregated JSON; operational logs and Prometheus counters are not implemented.",
+      "severity": "medium",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/api.py:133",
+          "airce/metrics.py:11",
+          "airce/store.py:150"
+        ],
+        "observation": "Audit events record execution fields. No Prometheus handler or structured privacy-filtered operational logging is present."
+      },
+      "proposed_correction": "Add correlation IDs and privacy-filtered operational logs and counters alongside the existing summary.",
+      "acceptance_criteria": "Test counter and latency semantics, privacy of logs and compatibility of the existing metrics response.",
+      "responsible_commission": "AIRCE-R05",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "DEL-06",
+      "source": "P1-B.6; §5 make and demo",
+      "original_finding": "Baseline setup is PowerShell-only and there is no task runner.",
+      "severity": "medium",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "README.md",
+          "docs/API.md",
+          "requirements.txt"
+        ],
+        "observation": "The repository documents manual PowerShell setup and commands with no Makefile or justfile."
+      },
+      "proposed_correction": "Add a cross-platform setup, test, eval, eval-nl, demo and up contract.",
+      "acceptance_criteria": "Verify commands in the documented host/container environments. Include Bash and preserve usable Windows instructions.",
+      "responsible_commission": "AIRCE-R05",
+      "status": "open",
+      "required_owner_decisions": []
+    },
+    {
+      "id": "DOC-01",
+      "source": "§2 weak finding 3; P2.1–2 and .6",
+      "original_finding": "The interview-readiness wording is dated and some production passages could be read as implemented controls.",
+      "severity": "medium",
+      "classification": "confirmed_documentation_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "INTERVIEW.md:3",
+          "docs/PRODUCTION.md",
+          "README.md"
+        ],
+        "observation": "The baseline says ready to demonstrate in the interview. Production documentation already labels several measures as proposed; some imperative operational guidance could still be clearer."
+      },
+      "proposed_correction": "Preserve historical interview artifacts and create a measured, post-interview submission and concise README at presentation closeout.",
+      "acceptance_criteria": "Each interview commitment points to an artifact or an explicit unverified item. Demonstration output comes from qualified execution; no fabricated NL/model table.",
+      "responsible_commission": "AIRCE-R06",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner approves audience, timing and release claims."
+      ]
+    },
+    {
+      "id": "DOC-02",
+      "source": "P2.3; §1 Ownership; §6.1",
+      "original_finding": "The current engineering review was same-session and there is no owner-authored accountability record.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "docs/ENGINEERING_REVIEW.md",
+          "INTERVIEW.md"
+        ],
+        "observation": "The review discloses same-session assessment. No AGENT_OWNERSHIP.md is tracked. AIRCE-02A supplies a review queue for the baseline and later diffs."
+      },
+      "proposed_correction": "Keep technical review evidence and leave judgement, authorship and acceptance in the owner's hands.",
+      "acceptance_criteria": "Owner records concrete changes, rejected suggestions or remediations in their own words with commit IDs; no agent claims ownership on their behalf.",
+      "responsible_commission": "AIRCE-02A",
+      "status": "queue_prepared_owner_review_pending",
+      "required_owner_decisions": [
+        "Owner inspects diffs, authors AGENT_OWNERSHIP.md and records accept/reject/correct plus rationale."
+      ]
+    },
+    {
+      "id": "DOC-03",
+      "source": "P2.4–5; §6.6",
+      "original_finding": "The MCP transcript lives directly under docs, and the checkout name differs from the package name.",
+      "severity": "low",
+      "classification": "proposed_enhancement",
+      "supporting_implementation_evidence": {
+        "references": [
+          "docs/modulos-mcp.json",
+          "README.md",
+          "airce/__init__.py"
+        ],
+        "observation": "The worksheet root is aicre and the package is airce. Existing links rely on the current transcript path."
+      },
+      "proposed_correction": "At presentation closeout, consider an appendix and consistent naming while preserving evidence hashes and historical references.",
+      "acceptance_criteria": "All moved evidence remains verifiable, all links resolve, and any remote rename or publication is separately authorised.",
+      "responsible_commission": "AIRCE-R06",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner decides any GitHub repository rename, public push and email."
+      ]
+    },
+    {
+      "id": "UI-01",
+      "source": "P2 presentation order; phased AIRCE-02A and AIRCE-10",
+      "original_finding": "Prior frontend work may already exist; the workbench should follow the engineering gates.",
+      "severity": "medium",
+      "classification": "unverified_assumption",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/api.py:39",
+          "README.md"
+        ],
+        "observation": "The inspected local refs, worktree and tracked files contain only the FastAPI OpenAPI surface. There is no separate AIRCE frontend or local AIRCE-02 branch in the evidence reviewed."
+      },
+      "proposed_correction": "Preserve any frontend work surfaced by its owner. After platform qualification, implement the evidence, review, monitoring and evaluation workflows against real APIs.",
+      "acceptance_criteria": "Verify browser actions and authority, accessible states, safe credential handling, screenshots and a reproducible local demonstration.",
+      "responsible_commission": "AIRCE-R04",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner identifies any frontend branch or work located outside the inspected refs before UI implementation."
+      ]
+    },
+    {
+      "id": "ECO-01",
+      "source": "Phased AIRCE-11",
+      "original_finding": "The future workbench should acquire evidence for real ecosystem applications.",
+      "severity": "medium",
+      "classification": "proposed_enhancement",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/contracts.py:56",
+          "airce/contracts.py:69",
+          "docs/ARCHITECTURE.md"
+        ],
+        "observation": "Evidence is supplied as dossier text; no cross-project adapters or qualified real application dossiers are tracked."
+      },
+      "proposed_correction": "Build versioned read-only adapters for actual manifests, evaluation and authority contracts.",
+      "acceptance_criteria": "Show at least three appropriately sanitised real use cases where evidence is available, with unknown legal/deployment facts preserved.",
+      "responsible_commission": null,
+      "status": "deferred_beyond_standalone_release",
+      "required_owner_decisions": [
+        "Owner authorises which repository evidence, datasets or application identities can enter dossiers."
+      ]
+    },
+    {
+      "id": "ECO-02",
+      "source": "Phased AIRCE-12",
+      "original_finding": "Continuous governance integration is a roadmap extension.",
+      "severity": "medium",
+      "classification": "proposed_enhancement",
+      "supporting_implementation_evidence": {
+        "references": [
+          "airce/store.py:73",
+          "airce/metrics.py:90",
+          "docs/PRODUCTION.md"
+        ],
+        "observation": "The baseline provides audit events and drift metrics. It has no external capability/event contract or automated improvement loop."
+      },
+      "proposed_correction": "Qualify capability and event adapters, evidence expiry, governance findings and reassessment from verified events.",
+      "acceptance_criteria": "Demonstrate material change to evidence verification and reassessment while retaining human authority and independent deployability.",
+      "responsible_commission": null,
+      "status": "deferred_beyond_standalone_release",
+      "required_owner_decisions": [
+        "Owner approves live event destinations and publication authority."
+      ]
+    },
+    {
+      "id": "QUAL-01",
+      "source": "§1 Independent review; §5 definition of done; phased AIRCE-13",
+      "original_finding": "A primary implementation session cannot independently qualify the full product.",
+      "severity": "high",
+      "classification": "confirmed_gap",
+      "supporting_implementation_evidence": {
+        "references": [
+          "docs/ENGINEERING_REVIEW.md",
+          "evaluation/results.json",
+          "INTERVIEW.md"
+        ],
+        "observation": "The archived baseline rerun verifies reproducibility. Legal review, live extraction, production qualification and independent owner acceptance remain open."
+      },
+      "proposed_correction": "Assign an independent reviewer to inspect code, evidence and actual workflows against the final ledger.",
+      "acceptance_criteria": "Produce separate local demo, public portfolio and production verdicts, a residual risk register and follow-up grounded in measured evidence.",
+      "responsible_commission": "AIRCE-R06",
+      "status": "open",
+      "required_owner_decisions": [
+        "Owner selects a different reviewer and separately approves any publication, paid run or deployment."
+      ]
+    }
+  ]
+}

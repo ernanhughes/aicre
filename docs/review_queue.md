@@ -1,0 +1,23 @@
+# AIRCE owner review queue
+
+This queue gives the owner diffs and verification points to inspect. A technical finding and a recorded human acceptance are separate records. The owner writes any accountability statement and acceptance rationale.
+
+| Commit or review item | Change and evidence | Questions for the owner |
+| --- | --- | --- |
+| `d85bf5f` | Repository bootstrap. The baseline prototype followed in `3e82612`. | Does the baseline refer to the correct repository and submission lineage? |
+| `3e82612` | Initial FastAPI, extraction, rules, review, ledger and captured Modulos discovery. [Original engineering review](ENGINEERING_REVIEW.md) | Trace which inputs enter the rule engine and which identity can record an approval. Review the boundaries of fixture behavior. |
+| `c2d7ad1` | Catalog pinning and transactional audit verification before review. [Tests](../tests/test_airce.py) | Walk through catalog corruption and stored-proposal tampering tests. Which threat still requires an external audit anchor? |
+| `3b805c9` | Evaluation and replay evidence, stale approval monitoring, workflow and production docs. [Original results](../evaluation/results.json) | Which assertions are scenario regressions? Which operational signals still have no independent labels? |
+| `b6c6672` | Documentation index and metrics semantics. [Production guide](PRODUCTION.md) | Can a reader distinguish an unavailable metric from observed zero cost or zero failures? |
+| `9b43479` | Interview submission and precise structured/fixture evidence split. [Interview artefact](../INTERVIEW.md) | Confirm the reported operating mode and provisional claims against the dated evidence. |
+| AIRCE-02A · baseline evidence commit | [Source and rerun](enhancement/BASELINE.md), [ledger](enhancement/ledger.json), [standalone release programme](enhancement/PROGRAMME.md). | Confirm scope, preservation of the original evidence, documented limits, and the next R01 review checkpoint. |
+
+## Decisions awaiting owner record
+
+- **AIRCE-02A** — Technical verdict is conditional go. Review the preserved revision and note any corrections.
+- **R01** — Review provider data handling, fact acceptance provenance, reviewer independence, and an observed controlled failure. Approve any metered run separately.
+- **R02** — Adjudicate and freeze the held-out labels, then approve any actual paid-run estimate.
+- **R03** — Decide and record the unresolved Section B and Article 5 ordering after reviewing the legal packet.
+- **R06** — Record personal engineering choices, select independent release review and decide any distribution once evidence is complete.
+
+For each completed commission, record the reviewed commit, material engineering decision, evidence checked, any requested correction, and whether to accept, reject or request another pass. Record the decision and rationale in the owner's own words.
