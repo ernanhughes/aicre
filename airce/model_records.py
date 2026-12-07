@@ -3,7 +3,7 @@ import json
 import re
 import sqlite3
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
 from uuid import uuid4
@@ -50,6 +50,7 @@ def token_cost(input_tokens, output_tokens, price_in, price_out):
 @dataclass
 class RunSpend:
     consumed: int = 0
+    session_id: str = field(default_factory=lambda: uuid4().hex)
 
     def check(self, estimate, limit):
         if limit is not None and (estimate is None or self.consumed + estimate > limit):

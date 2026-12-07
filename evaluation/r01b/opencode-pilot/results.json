@@ -1,0 +1,156 @@
+{
+  "scope": "Development-only extraction and scripted API workflow; no held-out or external inputs",
+  "started_utc": "2026-12-07T14:09:11.794722+00:00",
+  "development_corpus_sha256": "1bf75624e44c7ea85d6b36eed8da2b6a1a169d62a025e97bb93f2efa0118645a",
+  "model": "subq-savant-1.4-free",
+  "provider": "opencode-go",
+  "configuration": {
+    "prompt_version": "airce-extraction/2.1",
+    "output_tokens": 1100,
+    "temperature": 0,
+    "response_format": "json_schema",
+    "inference_timeout_seconds": 85,
+    "retries": 0
+  },
+  "case_results": [
+    {
+      "id": "employer-recruitment",
+      "assessment": {
+        "id": "2890b31f4db04a78b334f7c7f4bd74f0",
+        "use_case_id": "fe0d7b6dc6914bfb901b691bbb6f4219",
+        "revision": 1,
+        "previous_id": null,
+        "state": "AWAITING_EVIDENCE",
+        "dossier": {
+          "affected_persons": null,
+          "claims": [],
+          "decisions_influenced": null,
+          "deployer_role": null,
+          "deployment_context": null,
+          "description": "Our French hiring team uses a learned text model that estimates how well each applicant fits a vacancy from the CV and job brief. It ranks the applicants. Recruiters use that ranking to decide whom to invite for interview.",
+          "evidence": [
+            {
+              "id": "review",
+              "source": "Synthetic intake review",
+              "text": "The deployer is the company's French subsidiary, established in France. The workflow was screened for scope exclusions and none applies. It never uses facial-image scraping to build a face-recognition database. It never infers emotions in workplaces or schools. The review screened the remaining prohibited practices and found that none applies. The software is neither a regulated product nor a product safety component."
+            }
+          ],
+          "human_involvement": null,
+          "intended_purpose": null,
+          "jurisdiction": null,
+          "model_data_policy": "sanitized_external",
+          "provider_role": null,
+          "uncertainties": []
+        },
+        "result": {
+          "application_dates": {
+            "article_5_2026_additions": "2026-12-02",
+            "article_5_original": "2025-02-02",
+            "chapter_iii_sections_1_to_3_annex_i": "2028-08-02",
+            "chapter_iii_sections_1_to_3_annex_iii": "2027-12-02",
+            "qualification": "Article 6(5) excepted. Article 2(2), Article 2(13), Article 111 and sectoral transitional rules require separate analysis."
+          },
+          "citations": [],
+          "decision_trace": [
+            {
+              "finding": "Conflicts, invalid evidence or reported uncertainties block a proposal.",
+              "provisions": [],
+              "rule": "evidence"
+            }
+          ],
+          "disputed_facts": {},
+          "established_facts": {},
+          "evidence_requests": [],
+          "execution": {
+            "attempt_details": [
+              {
+                "attempt": 1,
+                "blocked_before_dispatch": false,
+                "cost_usd": 0.0,
+                "error": "JSONDecodeError",
+                "input_tokens": 882,
+                "latency_ms": 17787.552,
+                "output_tokens": 1100,
+                "request_sha256": "df7fbfa3ef829788114ea339fc610283cfc43ba2be7ceb27a2c991fc5db39c8b"
+              }
+            ],
+            "attempts": 1,
+            "billing_mode": "subscription",
+            "cost_basis": "subscription_usage_value",
+            "cost_usd": 0.0,
+            "errors": [
+              "JSONDecodeError"
+            ],
+            "incremental_api_charge_usd": null,
+            "input_sha256": "d413070fea9ad59cee4e538fcce44988f5bc4ca5d203c50e7d631c22f3010ec9",
+            "input_tokens": 882,
+            "latency_ms": 17788.225,
+            "output_tokens": 1100,
+            "prompt_version": "airce-extraction/2.1",
+            "provider_mode": "live_external",
+            "provider_version": "opencode-go/subq-savant-1.4-free",
+            "recorded_cost_usd": null,
+            "recorded_input_tokens": null,
+            "recorded_output_tokens": null,
+            "recorded_provider": null,
+            "request_sha256": "df7fbfa3ef829788114ea339fc610283cfc43ba2be7ceb27a2c991fc5db39c8b",
+            "resolved_model": null,
+            "response_origin": null,
+            "retries": 0
+          },
+          "invalid_model_proposals": [],
+          "issues": [
+            "Fact extraction unavailable"
+          ],
+          "missing_facts": [],
+          "model_suggestions": [],
+          "model_uncertainties": [],
+          "next_actions": [
+            "Resolve the evidence issues and submit a revised assessment."
+          ],
+          "outcome": "INSUFFICIENT_EVIDENCE",
+          "regulatory_version": "CELEX:02024R1689-20260727",
+          "reported_uncertainties": [],
+          "review_status": "AWAITING_EVIDENCE",
+          "rule_version": "airce-rules/1.3",
+          "snapshot_sha256": "ec12867368faaef15d66a3dd8468e5f90b80dc187103837449b8c8e11b5bd613"
+        },
+        "approved_outcome": null
+      },
+      "decisive_value_matches": [],
+      "expected_facts_missed": [
+        "ai_is_product_or_safety_component",
+        "ai_system",
+        "annex_iii_use",
+        "exclusion",
+        "material_influence",
+        "other_prohibitions_screened_absent",
+        "scope",
+        "untargeted_facial_image_scraping_for_recognition_database",
+        "workplace_or_education_emotion_inference"
+      ],
+      "different_decisive_values": [],
+      "unresolved_facts_proposed": []
+    }
+  ],
+  "demonstration": null,
+  "paid_model_calls": 0,
+  "billed_cost_usd": null,
+  "infrastructure_cost_usd": null,
+  "preflight": {
+    "checked_utc": "2026-12-07T14:09:12.147602+00:00",
+    "catalog": "https://opencode.ai/inference/go/v1/models",
+    "model": "subq-savant-1.4-free",
+    "text_tariff": {
+      "input": {
+        "price": 0,
+        "cache": {
+          "read": 0
+        }
+      },
+      "output": {
+        "price": 0
+      }
+    }
+  }
+}

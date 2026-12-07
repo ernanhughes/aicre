@@ -1,0 +1,22 @@
+{
+  "commission": "AIRCE-R01B",
+  "test_timestamp": "2026-12-07T14:17:04.888896+00:00",
+  "pytest": {
+    "tests": 67,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "baseline_corpus_matched": 28,
+  "baseline_confusion_matrix_unchanged": true,
+  "regulatory_snapshot_unchanged": true,
+  "live_development_cases": 6,
+  "metered_requests_including_diagnostic": 7,
+  "configured_token_value_usd": 0.0055083,
+  "billed_cost_usd": null,
+  "authority_cap_usd": 5,
+  "live_scripted_workflow": "completed",
+  "live_audit_verified": true,
+  "heldout_or_external_inference": false,
+  "offline_replay": "offline-replay.json"
+}

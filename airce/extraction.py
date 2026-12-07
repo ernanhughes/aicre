@@ -105,6 +105,8 @@ async def run_extraction(dossier, provider):
             "cost_usd": observation.cost_usd if observation else None,
             "request_sha256": observation.request_hash if observation else None,
         })
+        if invalid_response and invalid_response.diagnostic:
+            attempts[-1]["provider_diagnostic"] = invalid_response.diagnostic
         if call is not None or blocked:
             break
     return call, attempts

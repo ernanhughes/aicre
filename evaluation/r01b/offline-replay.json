@@ -1,0 +1,22 @@
+{
+  "mode": "cassette",
+  "response_origin": "recorded_http",
+  "live_model_called": false,
+  "workflow_status": "completed",
+  "scripted_role_actions": true,
+  "approved_outcome": "HIGH_RISK",
+  "audit_verified": true,
+  "grounded_model_fact_keys_used": [
+    "ai_is_product_or_safety_component",
+    "ai_system",
+    "annex_iii_use",
+    "exclusion",
+    "material_influence",
+    "other_prohibitions_screened_absent",
+    "scope",
+    "untargeted_facial_image_scraping_for_recognition_database",
+    "workplace_or_education_emotion_inference"
+  ],
+  "operator_attestation_keys": [],
+  "decision_replay": true
+}

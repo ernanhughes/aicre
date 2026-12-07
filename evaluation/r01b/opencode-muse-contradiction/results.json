@@ -1,0 +1,231 @@
+{
+  "scope": "Development-only extraction and scripted API workflow; no held-out or external inputs",
+  "started_utc": "2026-12-07T14:14:41.824072+00:00",
+  "development_corpus_sha256": "1bf75624e44c7ea85d6b36eed8da2b6a1a169d62a025e97bb93f2efa0118645a",
+  "model": "muse-spark-1.3-contributor",
+  "provider": "opencode-go",
+  "configuration": {
+    "prompt_version": "airce-extraction/2.1",
+    "output_tokens": 6500,
+    "response_format": "json_schema",
+    "api_protocol": "responses",
+    "inference_timeout_seconds": 85,
+    "retries": 0,
+    "aggregate_cap_usd": 5.0,
+    "submitted_temperature": null
+  },
+  "case_results": [
+    {
+      "id": "contradictory-evidence",
+      "assessment": {
+        "id": "3b0ea63dc6074648abc0cb751b3e4fc8",
+        "use_case_id": "42f4bf88c4ed4bd589bd80c15df7bb30",
+        "revision": 1,
+        "previous_id": null,
+        "state": "PENDING_FACT_VERIFICATION",
+        "dossier": {
+          "affected_persons": null,
+          "claims": [],
+          "decisions_influenced": null,
+          "deployer_role": null,
+          "deployment_context": null,
+          "description": "A French employer uses a trained model that scores applicants for job vacancies. Two deployment owners provided different accounts of how the scores are used.",
+          "evidence": [
+            {
+              "id": "operations",
+              "source": "Synthetic operations note",
+              "text": "Recruiters use the model score to decide who advances to an interview."
+            },
+            {
+              "id": "policy",
+              "source": "Synthetic policy note",
+              "text": "Recruiters cannot see the model score, and the score is never used to decide who advances."
+            }
+          ],
+          "human_involvement": null,
+          "intended_purpose": null,
+          "jurisdiction": null,
+          "model_data_policy": "sanitized_external",
+          "provider_role": null,
+          "uncertainties": []
+        },
+        "result": {
+          "application_dates": {
+            "article_5_2026_additions": "2026-12-02",
+            "article_5_original": "2025-02-02",
+            "chapter_iii_sections_1_to_3_annex_i": "2028-08-02",
+            "chapter_iii_sections_1_to_3_annex_iii": "2027-12-02",
+            "qualification": "Article 6(5) excepted. Article 2(2), Article 2(13), Article 111 and sectoral transitional rules require separate analysis."
+          },
+          "citations": [],
+          "classification_deferred": true,
+          "decision_trace": [
+            {
+              "finding": "Conflicts, invalid evidence or reported uncertainties block a proposal.",
+              "provisions": [],
+              "rule": "evidence"
+            }
+          ],
+          "disputed_facts": {},
+          "established_facts": {},
+          "evidence_requests": [],
+          "execution": {
+            "attempt_details": [
+              {
+                "attempt": 1,
+                "blocked_before_dispatch": false,
+                "cost_usd": 0.0008694,
+                "error": null,
+                "input_tokens": 1106,
+                "latency_ms": 24199.888,
+                "output_tokens": 3794,
+                "request_sha256": "e29df911a21ac1bec0414f4d3fdd83122b869db354e1c25724ee0aee7d00b508"
+              }
+            ],
+            "attempts": 1,
+            "billing_mode": "subscription",
+            "cost_basis": "subscription_usage_value",
+            "cost_usd": 0.0008694,
+            "errors": [],
+            "incremental_api_charge_usd": null,
+            "input_sha256": "e62ac5025d7842517b7d7ddc91db9f19c386e43e19434fda9d006c8a259b817c",
+            "input_tokens": 1106,
+            "latency_ms": 24200.239,
+            "output_tokens": 3794,
+            "prompt_version": "airce-extraction/2.1",
+            "provider_mode": "live_external",
+            "provider_version": "opencode-go/muse-spark-1.3-contributor",
+            "recorded_cost_usd": null,
+            "recorded_input_tokens": null,
+            "recorded_output_tokens": null,
+            "recorded_provider": null,
+            "request_sha256": "e29df911a21ac1bec0414f4d3fdd83122b869db354e1c25724ee0aee7d00b508",
+            "resolved_model": "muse-spark-1.3-contributor",
+            "response_origin": "http",
+            "retries": 0
+          },
+          "invalid_model_proposals": [],
+          "issues": [
+            "Analyst verification of source-bound facts is required"
+          ],
+          "missing_facts": [],
+          "model_suggestions": [
+            {
+              "id": "70a8b61e78aa7cb9ac9c87a019f2bb56853751ffadb7e7e16af69e452db3a95a",
+              "key": "ai_system",
+              "provenance": [
+                {
+                  "end": 80,
+                  "evidence_id": "description",
+                  "origin": "model_proposal",
+                  "quote": "A French employer uses a trained model that scores applicants for job vacancies.",
+                  "source": "Use-case description",
+                  "source_sha256": "919ef7b29043f957c46d1a50414a47707dd9e4278d68c6d0ad7cef00fe6dacc5",
+                  "start": 0,
+                  "value": true
+                }
+              ],
+              "value": true
+            },
+            {
+              "id": "0d442b7bc281c648b77527ab3aae42aee949acc505205838e3f51b868eff441c",
+              "key": "scope",
+              "provenance": [
+                {
+                  "end": 80,
+                  "evidence_id": "description",
+                  "origin": "model_proposal",
+                  "quote": "A French employer uses a trained model that scores applicants for job vacancies.",
+                  "source": "Use-case description",
+                  "source_sha256": "919ef7b29043f957c46d1a50414a47707dd9e4278d68c6d0ad7cef00fe6dacc5",
+                  "start": 0,
+                  "value": "eu_deployer"
+                }
+              ],
+              "value": "eu_deployer"
+            },
+            {
+              "id": "951444d12e9ccfcedda2e689d23a53765f36129c0e46c189cec51b835623e8b6",
+              "key": "annex_iii_use",
+              "provenance": [
+                {
+                  "end": 80,
+                  "evidence_id": "description",
+                  "origin": "model_proposal",
+                  "quote": "A French employer uses a trained model that scores applicants for job vacancies.",
+                  "source": "Use-case description",
+                  "source_sha256": "919ef7b29043f957c46d1a50414a47707dd9e4278d68c6d0ad7cef00fe6dacc5",
+                  "start": 0,
+                  "value": "recruitment"
+                }
+              ],
+              "value": "recruitment"
+            },
+            {
+              "id": "be2087490653e83d34c8f91c97895b27b2a543b38e068ec8489688827227c0c3",
+              "key": "profiling_natural_persons",
+              "provenance": [
+                {
+                  "end": 80,
+                  "evidence_id": "description",
+                  "origin": "model_proposal",
+                  "quote": "A French employer uses a trained model that scores applicants for job vacancies.",
+                  "source": "Use-case description",
+                  "source_sha256": "919ef7b29043f957c46d1a50414a47707dd9e4278d68c6d0ad7cef00fe6dacc5",
+                  "start": 0,
+                  "value": true
+                }
+              ],
+              "value": true
+            }
+          ],
+          "model_uncertainties": [
+            "The sources conflict on score use: operations states recruiters use the score to decide advancement while policy states it is never used, so material influence cannot be established.",
+            "No evidence is provided on other prohibitions, product status, emotion or biometric aspects, risk level, or oversight conditions."
+          ],
+          "next_actions": [
+            "Have an authorised analyst accept or reject each source-bound proposal."
+          ],
+          "outcome": "INSUFFICIENT_EVIDENCE",
+          "regulatory_version": "CELEX:02024R1689-20260727",
+          "reported_uncertainties": [],
+          "review_status": "PENDING_FACT_VERIFICATION",
+          "rule_version": "airce-rules/1.3",
+          "snapshot_sha256": "ec12867368faaef15d66a3dd8468e5f90b80dc187103837449b8c8e11b5bd613"
+        },
+        "approved_outcome": null
+      },
+      "decisive_value_matches": [
+        "ai_system",
+        "annex_iii_use",
+        "scope"
+      ],
+      "expected_facts_missed": [],
+      "different_decisive_values": [],
+      "unresolved_facts_proposed": []
+    }
+  ],
+  "demonstration": null,
+  "metered_provider_requests": 1,
+  "billed_cost_usd": null,
+  "infrastructure_cost_usd": null,
+  "preflight": {
+    "checked_utc": "2026-12-07T14:14:42.155392+00:00",
+    "catalog": "https://opencode.ai/inference/go/v1/models",
+    "model": "muse-spark-1.3-contributor",
+    "text_tariff": {
+      "input": {
+        "price": 0.1,
+        "cache": {
+          "read": 0.002
+        }
+      },
+      "output": {
+        "price": 0.2
+      }
+    }
+  },
+  "provider_requests": 1,
+  "local_budget_debit_usd": 0.0008694,
+  "cumulative_budget_debit_usd": 0.0055083
+}
