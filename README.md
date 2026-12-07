@@ -12,6 +12,11 @@ verify and approve — every step recorded, replayable, and auditable.
 This project is an independent engineering demonstration. It is not
 affiliated with or endorsed by Modulos.
 
+> 📖 **Documentation Wiki:** https://github.com/ernanhughes/aicre/wiki — the
+> product manual (same canonical source as `docs/help/`, also served offline
+> in the app), organised for browsing: getting started, user guide,
+> intelligence and evaluation, engineering, security, and the Modulos review.
+
 ## Product preview
 
 ![AIRCE overview — offline demonstration with one-click start](docs/screenshots/01-overview.png)
@@ -221,6 +226,7 @@ earlier Docker Desktop suspicion was incorrect — recorded here honestly.
 
 ## Documentation
 
+- 📖 [Documentation Wiki](https://github.com/ernanhughes/aicre/wiki) — start here for the browsable product manual.
 - [Help center](docs/help/) — task-oriented product manual (also served
   in-app and packaged for the Wiki).
 - [API examples](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) ·
