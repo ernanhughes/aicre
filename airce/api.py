@@ -342,6 +342,10 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None, pro
 
 
 def app_factory():
+    if is_demo_mode():
+        # Demo mode always uses an isolated database and the offline fixture
+        # provider, regardless of standard-mode environment variables.
+        return create_app()
     mode = os.getenv("AIRCE_PROVIDER", "fixture")
     path = os.getenv("AIRCE_DB", "airce.sqlite3")
     return create_app(path, profiles=load_profiles(path, mode))

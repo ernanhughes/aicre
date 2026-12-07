@@ -1,0 +1,23 @@
+# Keep the build context to source, contracts, docs and fixtures.
+# Never send local state, credentials, tooling or build output.
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+.git/
+.github/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*
+!./.env.example
+airce.sqlite3
+docs/screenshots/
+evaluation/r02/runs/
+*.log
+.DS_Store

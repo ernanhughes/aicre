@@ -1,0 +1,65 @@
+# AIRCE Compose entry points.
+#
+# Default (verified): offline demonstration on loopback. No API key, no paid
+# inference, no host database required.
+#
+#     docker compose up --build
+#
+#   then open http://127.0.0.1:8000/app/
+#
+# Optional profiles below are documented but NOT qualified: the backend is
+# currently SQLite-only, so the postgres profile has no supported server
+# counterpart yet (see R05). They are included to show the intended shape,
+# not as working deployments.
+services:
+  airce-demo:
+    build: .
+    image: airce:demo
+    environment:
+      AIRCE_MODE: demo
+      AIRCE_PROVIDER: fixture
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  # PENDING (R05): requires a Postgres-backed Store implementation, which does
+  # not exist yet. Included for shape only; do not treat as supported.
+  airce-standard:
+    profiles: ["standard"]
+    build: .
+    image: airce:standard
+    environment:
+      AIRCE_DB: /data/airce.sqlite3
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - airce-data:/data
+
+  # PENDING (R05): database service for the future Postgres-backed deployment.
+  # No AIRCE backend connects to it yet.
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16.6-bookworm
+    environment:
+      POSTGRES_DB: airce
+      POSTGRES_USER: airce
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - airce-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airce -d airce"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  airce-data:
+  airce-pgdata:
+
+secrets:
+  postgres_password:
+    file: ./secrets.example/postgres_password.example

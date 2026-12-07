@@ -38,8 +38,11 @@ def is_loopback_host(host):
 
 
 def demo_db_path():
+    # Only honour an absolute override: some launch shells start without the
+    # usual TEMP/TMP variables, and a relative demo path could otherwise land
+    # inside the repository. The Python temp directory is always absolute.
     override = os.getenv("AIRCE_DEMO_DB")
-    if override:
+    if override and os.path.isabs(override):
         return override
     return str(Path(tempfile.gettempdir()) / "airce-demo.sqlite3")
 
