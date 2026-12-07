@@ -269,7 +269,7 @@ export function AssessmentComposer({
                   value={item.id}
                   onChange={(event) => updateEvidence(index, { id: event.target.value })}
                   maxLength={60}
-                  pattern="[a-zA-Z0-9_-]{1,60}"
+                  pattern="[-A-Za-z0-9_]{1,60}"
                   placeholder="source_1"
                 />
               </label>

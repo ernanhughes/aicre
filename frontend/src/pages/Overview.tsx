@@ -10,8 +10,11 @@ import {
   formatNumber,
   prettyLabel,
 } from "../components";
+import { useState } from "react";
 import { HISTORICAL_EVIDENCE } from "../evidence";
-import type { ApiSnapshot, PageId } from "../types";
+import type { DemoStatus } from "../api";
+import type { ApiSnapshot, PageId, Role } from "../types";
+import { DemoPanel, GuidedTour } from "./DemoPanel";
 
 export function OverviewPage({
   snapshot,
@@ -21,6 +24,13 @@ export function OverviewPage({
   onConnect,
   onNavigate,
   onRefresh,
+  demoStatus,
+  demoRoles,
+  demoBusy,
+  activeRole,
+  onStartDemo,
+  onSwitchRole,
+  onResetDemo,
 }: {
   snapshot: ApiSnapshot | null;
   connected: boolean;
@@ -29,7 +39,15 @@ export function OverviewPage({
   onConnect: () => void;
   onNavigate: (page: PageId) => void;
   onRefresh: () => void;
+  demoStatus: DemoStatus | null;
+  demoRoles: Record<string, { subject: string; token: string }> | null;
+  demoBusy: boolean;
+  activeRole: Role | null;
+  onStartDemo: () => void;
+  onSwitchRole: (role: Role) => void;
+  onResetDemo: () => void;
 }) {
+  const [tourOpen, setTourOpen] = useState(false);
   const queueCount = (state: string) =>
     snapshot?.assessments.filter((item) => item.state === state).length ?? null;
   const providerCount = snapshot ? Object.keys(snapshot.provider.profiles).length : null;
@@ -56,6 +74,21 @@ export function OverviewPage({
           )
         }
       />
+
+      <DemoPanel
+        demoStatus={demoStatus}
+        demoRoles={demoRoles}
+        demoBusy={demoBusy}
+        connected={connected}
+        activeRole={activeRole}
+        onStartDemo={onStartDemo}
+        onSwitchRole={onSwitchRole}
+        onResetDemo={onResetDemo}
+        onTour={() => setTourOpen(true)}
+      />
+      {tourOpen && (
+        <GuidedTour onNavigate={onNavigate} onClose={() => setTourOpen(false)} demoActive={Boolean(demoRoles)} />
+      )}
 
       <section className="overview-hero">
         <div className="overview-hero__main">

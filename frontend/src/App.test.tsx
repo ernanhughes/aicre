@@ -9,14 +9,19 @@ afterEach(() => {
 });
 
 describe("AIRCE standalone workbench", () => {
-  it("starts without making API requests and marks live inventory unavailable", () => {
-    const fetch = vi.spyOn(globalThis, "fetch");
+  it("starts without authenticated requests and marks live inventory unavailable", () => {
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("not found", { status: 404 }),
+    );
     render(<App />);
 
     expect(screen.getByRole("heading", { name: "Overview" })).toBeTruthy();
     expect(screen.getByText("Live counts unavailable")).toBeTruthy();
     expect(screen.getByText("Unavailable · connect to query")).toBeTruthy();
-    expect(fetch).not.toHaveBeenCalled();
+    const authed = fetch.mock.calls.filter(([, options]) =>
+      (options?.headers as Record<string, string> | undefined)?.Authorization,
+    );
+    expect(authed).toHaveLength(0);
   });
 
   it("keeps all external scenarios prepared and avoids inferred violation claims", () => {
@@ -50,7 +55,9 @@ describe("AIRCE standalone workbench", () => {
   });
 
   it("plays the recorded workflow offline and labels scripted actions honestly", () => {
-    const fetch = vi.spyOn(globalThis, "fetch");
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("not found", { status: 404 }),
+    );
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Assessments" }));
 
@@ -58,7 +65,10 @@ describe("AIRCE standalone workbench", () => {
     fireEvent.click(screen.getByRole("button", { name: /Analyst verification/ }));
     expect(screen.getByText("Recorded analyst actions were scripted")).toBeTruthy();
     expect(screen.getByText("Not human review")).toBeTruthy();
-    expect(fetch).not.toHaveBeenCalled();
+    const authed = fetch.mock.calls.filter(([, options]) =>
+      (options?.headers as Record<string, string> | undefined)?.Authorization,
+    );
+    expect(authed).toHaveLength(0);
   });
 
   it("shows the recorded cost totals without presenting them as invoice spend", () => {

@@ -46,6 +46,31 @@ export interface ApiClient {
   providerSettings(): Promise<ProviderSettings>;
   selectProvider(profile: string): Promise<ProviderSettings>;
   testProvider(): Promise<Record<string, unknown>>;
+  demoStatus(): Promise<DemoStatus>;
+  demoBootstrap(): Promise<DemoBootstrap>;
+  demoReset(): Promise<DemoReset>;
+}
+
+export interface DemoStatus {
+  mode: string;
+  demo: boolean;
+  provider: string;
+  paid_inference_enabled: boolean;
+  database_isolated: boolean;
+  use_cases: number;
+  identities_generated: boolean;
+}
+
+export interface DemoBootstrap {
+  mode: string;
+  roles: Record<string, { subject: string; token: string }>;
+  cases: Array<{ id: string; name: string }>;
+}
+
+export interface DemoReset {
+  mode: string;
+  reset: boolean;
+  cases: Array<{ id: string; name: string }>;
 }
 
 function endpoint(base: string, path: string): string {
@@ -137,7 +162,24 @@ export function createApiClient(connection: Connection): ApiClient {
         headers: { "Content-Type": "application/json" },
       }),
     testProvider: () => request("/settings/provider/connection-test", json({})),
+    demoStatus: () => request("/demo/status"),
+    demoBootstrap: () => request("/demo/bootstrap", json({})),
+    demoReset: () => request("/demo/reset", json({})),
   };
+}
+
+export async function fetchDemoStatus(apiBase: string): Promise<DemoStatus | null> {
+  const cleanBase = apiBase.trim().replace(/\/+$/, "");
+  try {
+    const response = await fetch(`${cleanBase}/demo/status`, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as DemoStatus;
+  } catch {
+    return null;
+  }
 }
 
 export function safeErrorMessage(error: unknown): string {

@@ -1,5 +1,13 @@
-import { useCallback, useMemo, useState } from "react";
-import { ApiError, createApiClient, safeErrorMessage, secureApiBase } from "./api";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  ApiError,
+  createApiClient,
+  fetchDemoStatus,
+  safeErrorMessage,
+  secureApiBase,
+  type DemoBootstrap,
+  type DemoStatus,
+} from "./api";
 import {
   Badge,
   Button,
@@ -98,6 +106,9 @@ function App() {
   const [connectionError, setConnectionError] = useState("");
   const [toast, setToast] = useState<{ message: string; tone: Tone } | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [demoStatus, setDemoStatus] = useState<DemoStatus | null>(null);
+  const [demoRoles, setDemoRoles] = useState<DemoBootstrap["roles"] | null>(null);
+  const [demoBusy, setDemoBusy] = useState(false);
 
   const client = useMemo(
     () => (connection ? createApiClient(connection) : null),
@@ -185,6 +196,57 @@ function App() {
     setConnectionError("");
     setToast({ message: "Disconnected. The in-memory API token was cleared.", tone: "neutral" });
   };
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchDemoStatus(window.location.origin).then((status) => {
+      if (!cancelled) setDemoStatus(status);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const startDemo = useCallback(async () => {
+    setDemoBusy(true);
+    setConnectionError("");
+    try {
+      const base = window.location.origin;
+      const api = createApiClient({ apiBase: base, token: "demo-bootstrap", role: "editor" });
+      const bootstrap = await api.demoBootstrap();
+      setDemoRoles(bootstrap.roles);
+      const editor = bootstrap.roles.editor;
+      await establishConnection({ apiBase: base, token: editor.token, role: "editor" });
+      setToast({ message: "Demonstration ready. Signed in as Editor.", tone: "good" });
+    } catch (error) {
+      setConnectionError(safeErrorMessage(error));
+    } finally {
+      setDemoBusy(false);
+    }
+  }, [establishConnection]);
+
+  const switchDemoRole = useCallback(
+    async (role: Role) => {
+      if (!demoRoles || !demoRoles[role]) return;
+      const entry = demoRoles[role];
+      await establishConnection({ apiBase: window.location.origin, token: entry.token, role });
+    },
+    [demoRoles, establishConnection],
+  );
+
+  const resetDemo = useCallback(async () => {
+    if (!client) return;
+    setDemoBusy(true);
+    try {
+      await client.demoReset();
+      await refreshSnapshot();
+      setToast({ message: "Demonstration data reset to the curated examples.", tone: "good" });
+    } catch (error) {
+      setToast({ message: safeErrorMessage(error), tone: "warning" });
+    } finally {
+      setDemoBusy(false);
+    }
+  }, [client, refreshSnapshot]);
 
   const navigate = (nextPage: PageId) => {
     setPage(nextPage);
@@ -326,6 +388,13 @@ function App() {
               onConnect={() => setConnectionOpen(true)}
               onNavigate={navigate}
               onRefresh={refreshSnapshot}
+              demoStatus={demoStatus}
+              demoRoles={demoRoles}
+              demoBusy={demoBusy}
+              activeRole={connection?.role ?? null}
+              onStartDemo={startDemo}
+              onSwitchRole={switchDemoRole}
+              onResetDemo={resetDemo}
             />
           )}
           {page === "assessments" && (

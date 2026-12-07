@@ -270,6 +270,27 @@ export function SettingsPage({
             </Panel>
           </div>
 
+          <Panel
+            title="Optional live-model setup"
+            subtitle="Only for owner-authorised runs. The demonstration works without this."
+            className="live-setup-panel"
+          >
+            <ol className="live-setup-steps">
+              <li>Select an available provider profile configured on the server.</li>
+              <li>Obtain an API key from that provider; never paste it into a dossier.</li>
+              <li>Store the key in the server environment only (e.g. AIRCE_LLM_API_KEY).</li>
+              <li>Select the model and confirm billing mode in the profile list above.</li>
+              <li>Run the metadata-only connection test; it must not submit dossier evidence.</li>
+              <li>Review provider data-disclosure and retention terms before any extraction.</li>
+              <li>Set run and aggregate budgets in the server configuration.</li>
+              <li>Explicitly enable authorised inference server-side; the browser never calls a model directly.</li>
+            </ol>
+            <p className="microcopy">
+              A connection test never generates a completion. Paid R02/EXT-01 runs additionally
+              require frozen labels, workload entitlement and separate run authorization.
+            </p>
+          </Panel>
+
           {snapshot.provider.unsupported_harnesses.length > 0 && (
             <Panel
               title="Unsupported provider harnesses"

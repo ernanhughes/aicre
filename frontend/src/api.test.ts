@@ -36,4 +36,10 @@ describe("API client boundaries", () => {
     expect(secureApiBase("http://api.example.org")).toBeNull();
     expect(secureApiBase("https://api.example.org/v1")).toBe("https://api.example.org");
   });
+
+  it("treats demo status as unavailable outside demo mode", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("no demo", { status: 404 }));
+    const { fetchDemoStatus } = await import("./api");
+    expect(await fetchDemoStatus("http://127.0.0.1:8000")).toBeNull();
+  });
 });

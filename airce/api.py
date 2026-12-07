@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from .contracts import Dossier, Draft, EvidenceRequest, ProviderSelection, Review, UseCase
+from .demo import demo_db_path, generate_demo_identities, is_demo_mode, is_loopback_host, seed_demo_data
 from .extraction import FixtureProvider, assess
 from .knowledge import Knowledge, KnowledgeError, RULES_VERSION
 from .metrics import summarize
@@ -42,10 +43,28 @@ def configured_identities():
 
 
 def create_app(path=None, *, identities=None, provider=None, knowledge=None, profiles=None):
+    demo = is_demo_mode()
+    demo_tokens = None
+    if demo:
+        path = path or demo_db_path()
+        # Demo mode is offline-only: fixture provider, isolated database.
+        profiles = {"default": FixtureProvider()}
+        knowledge = knowledge or Knowledge()
+        if identities is None and not os.getenv("AIRCE_IDENTITIES"):
+            generated, demo_tokens = generate_demo_identities()
+            identities = {
+                token: Actor(identity["subject"], identity["role"])
+                for token, identity in generated.items()
+            }
+        else:
+            identities = configured_identities() if identities is None else identities
+    else:
+        profiles = profiles or {"default": provider or FixtureProvider()}
+        knowledge = knowledge or Knowledge()
+        identities = configured_identities() if identities is None else identities
     store = Store(path or os.getenv("AIRCE_DB", "airce.sqlite3"))
-    profiles = profiles or {"default": provider or FixtureProvider()}
-    knowledge = knowledge or Knowledge()
-    identities = configured_identities() if identities is None else identities
+    if demo:
+        print(f"AIRCE demo mode: isolated database at {store.path}; paid inference disabled.")
     credentials = {fingerprint(token): actor for token, actor in identities.items()}
     app = FastAPI(title="AIRCE · AI Risk Classification & Evidence Workbench", version="1.1")
     bearer = HTTPBearer(auto_error=False)
@@ -222,6 +241,59 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None, pro
                 "SELECT count(*) FROM audit WHERE json_extract(payload, '$.details.requested_outcome_for_revision') IS NOT NULL"
             ).fetchone()[0]
         return summarize(assessments, events, active_sha)
+
+    @app.get("/healthz", include_in_schema=False)
+    def healthz():
+        return {"status": "ok", "mode": "demo" if demo else "standard"}
+
+    def demo_guard(request: Request):
+        if not demo:
+            raise HTTPException(404, "Demonstration mode is not enabled")
+        host = (request.client.host if request.client else "") or ""
+        if not is_loopback_host(host):
+            raise HTTPException(403, "Demonstration endpoints require loopback access")
+        return True
+
+    @app.get("/demo/status")
+    def demo_status():
+        if not demo:
+            raise HTTPException(404, "Demonstration mode is not enabled")
+        with store.transaction() as db:
+            count = db.execute("SELECT count(*) FROM use_cases").fetchone()[0]
+        return {
+            "mode": "demo",
+            "demo": True,
+            "provider": "fixture/offline-recorded",
+            "paid_inference_enabled": False,
+            "database_isolated": True,
+            "use_cases": count,
+            "identities_generated": demo_tokens is not None,
+        }
+
+    @app.post("/demo/bootstrap", status_code=201)
+    def demo_bootstrap(request: Request):
+        demo_guard(request)
+        if demo_tokens is None:
+            raise HTTPException(409, "Demonstration identities were server-configured; bootstrap is unavailable")
+        cases = seed_demo_data(store)
+        roles = {
+            actor.role: {"subject": actor.subject, "token": token}
+            for token, actor in identities.items()
+        }
+        return {"mode": "demo", "roles": roles, "cases": cases}
+
+    @app.post("/demo/reset")
+    def demo_reset(request: Request):
+        demo_guard(request)
+        database = Path(store.path)
+        for suffix in ("", "-wal", "-shm"):
+            try:
+                (database.parent / (database.name + suffix)).unlink(missing_ok=True)
+            except OSError:
+                pass
+        Store(store.path)  # recreate schema on the isolated demo database
+        cases = seed_demo_data(store)
+        return {"mode": "demo", "reset": True, "cases": cases}
 
     frontend_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
     frontend_index = frontend_dist / "index.html"
