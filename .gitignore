@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AIRCE local state
+*.sqlite3-wal
+*.sqlite3-shm

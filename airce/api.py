@@ -1,0 +1,125 @@
+import json
+import os
+import time
+from collections import Counter
+from dataclasses import dataclass
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from starlette.concurrency import run_in_threadpool
+
+from .contracts import Dossier, Draft, EvidenceRequest, Review, UseCase
+from .extraction import FixtureProvider, OpenAIProvider, assess
+from .knowledge import Knowledge, KnowledgeError
+from .metrics import summarize
+from .store import Store, WorkflowError, fingerprint
+
+
+@dataclass(frozen=True)
+class Actor:
+    subject: str
+    role: str
+
+
+def configured_identities():
+    identities = json.loads(os.getenv("AIRCE_IDENTITIES", "{}"))
+    tokens = {}
+    for subject, identity in identities.items():
+        token = identity["token"]
+        role = identity["role"]
+        if role not in {"editor", "reviewer"} or len(token) < 32 or token in tokens or not subject:
+            raise ValueError("Configure distinct editor/reviewer bearer tokens of at least 32 characters")
+        tokens[token] = Actor(subject, role)
+    return tokens
+
+
+def create_app(path=None, *, identities=None, provider=None, knowledge=None):
+    store = Store(path or os.getenv("AIRCE_DB", "airce.sqlite3"))
+    provider = provider or FixtureProvider()
+    knowledge = knowledge or Knowledge()
+    identities = configured_identities() if identities is None else identities
+    credentials = {fingerprint(token): actor for token, actor in identities.items()}
+    app = FastAPI(title="AI Risk Classification Engine", version="1.0")
+    bearer = HTTPBearer(auto_error=False)
+
+    def authenticated(token: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
+        actor = credentials.get(fingerprint(token.credentials)) if token else None
+        if actor is None:
+            raise HTTPException(401, "Valid credentials required", headers={"WWW-Authenticate": "Bearer"})
+        return actor
+
+    def editor(actor: Annotated[Actor, Depends(authenticated)]):
+        if actor.role != "editor":
+            raise HTTPException(403, "Editor authority required")
+        return actor
+
+    def reviewer(actor: Annotated[Actor, Depends(authenticated)]):
+        if actor.role != "reviewer":
+            raise HTTPException(403, "Reviewer authority required")
+        return actor
+
+    @app.exception_handler(WorkflowError)
+    def workflow_error(request: Request, error: WorkflowError):
+        return JSONResponse({"detail": str(error)}, status_code=error.status)
+
+    @app.post("/use-cases", status_code=201)
+    def new_use_case(body: UseCase, actor: Annotated[Actor, Depends(editor)]):
+        return store.create_use_case(body.name, actor.subject)
+
+    @app.post("/use-cases/{use_case_id}/assessments", status_code=201)
+    def new_assessment(use_case_id: str, body: Draft, actor: Annotated[Actor, Depends(editor)]):
+        return store.create_draft(use_case_id, body, actor.subject)
+
+    @app.post("/assessments/{assessment_id}/run")
+    async def run(assessment_id: str, actor: Annotated[Actor, Depends(editor)]):
+        run_id, payload = await run_in_threadpool(store.start, assessment_id, actor.subject, time.time())
+        result = await assess(Dossier.model_validate(payload), knowledge, provider)
+        return await run_in_threadpool(store.finish, assessment_id, run_id, result, actor.subject)
+
+    @app.get("/assessments/{assessment_id}")
+    def get_assessment(assessment_id: str, actor: Annotated[Actor, Depends(authenticated)]):
+        return store.get(assessment_id)
+
+    @app.post("/assessments/{assessment_id}/evidence-requests")
+    def request_evidence(assessment_id: str, body: EvidenceRequest, actor: Annotated[Actor, Depends(reviewer)]):
+        return store.review_transition(assessment_id, actor.subject, "AWAITING_EVIDENCE", body.rationale)
+
+    @app.post("/assessments/{assessment_id}/reviews")
+    def review(assessment_id: str, body: Review, actor: Annotated[Actor, Depends(reviewer)]):
+        return store.review_transition(assessment_id, actor.subject, body.decision, body.rationale)
+
+    @app.get("/use-cases/{use_case_id}/history")
+    def history(use_case_id: str, actor: Annotated[Actor, Depends(authenticated)]):
+        return store.history(use_case_id)
+
+    @app.get("/audit/verify")
+    def verify(actor: Annotated[Actor, Depends(reviewer)]):
+        return store.verify_audit()
+
+    @app.get("/metrics")
+    def metrics(actor: Annotated[Actor, Depends(reviewer)]):
+        try:
+            active_sha = knowledge.load()["sha256"]
+        except KnowledgeError:
+            active_sha = None
+        with store.transaction() as db:
+            rows = db.execute("SELECT id, use_case_id, revision, state, result FROM assessments")
+            assessments = [dict(row) | {"result": json.loads(row["result"]) if row["result"] else None}
+                           for row in rows]
+            events = Counter({row["action"]: row["count"] for row in db.execute(
+                "SELECT json_extract(payload, '$.action') AS action, count(*) AS count FROM audit GROUP BY action"
+            )})
+        return summarize(assessments, events, active_sha)
+
+    return app
+
+
+def app_factory():
+    provider = None
+    if os.getenv("AIRCE_PROVIDER") == "openai":
+        if os.getenv("AIRCE_AUTHORIZE_PAID_CALLS") != "yes":
+            raise RuntimeError("Explicit operator authorisation is required to enable paid extraction")
+        provider = OpenAIProvider(os.environ["AIRCE_OPENAI_API_KEY"], os.environ["AIRCE_OPENAI_MODEL"])
+    return create_app(provider=provider)

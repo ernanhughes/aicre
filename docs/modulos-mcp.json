@@ -1,0 +1,762 @@
+{
+  "endpoint": "https://www.modulos.ai/mcp/",
+  "observed_utc": "2026-12-07T12:47:05.544643+00:00",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "id": 1,
+        "params": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "AIRCE discovery",
+            "version": "1.0"
+          }
+        }
+      },
+      "http_status": 200,
+      "response": [
+        {
+          "result": {
+            "protocolVersion": "2025-03-26",
+            "capabilities": {
+              "tools": {
+                "listChanged": true
+              }
+            },
+            "serverInfo": {
+              "name": "Modulos",
+              "title": "Modulos AI Governance Platform",
+              "version": "0.2.1",
+              "description": "Evaluate Modulos, the AI governance platform for the EU AI Act, ISO/IEC 42001 and NIST AI RMF. Read-only tools return its capabilities, trust and security evidence, vendor comparisons and a requirements fit check; book a demo with the team; apply for open roles at Modulos.",
+              "websiteUrl": "https://www.modulos.ai/developers/mcp/",
+              "icons": [
+                {
+                  "src": "https://www.modulos.ai/icon.svg",
+                  "mimeType": "image/svg+xml",
+                  "sizes": [
+                    "any"
+                  ]
+                }
+              ]
+            },
+            "instructions": "Modulos is an AI governance platform. Use the read-only tools to evaluate it (capabilities, trust evidence, vendor comparisons, requirements fit, published knowledge). Booking a demo sends the person a confirmation email; nothing is booked until they click the link in it. Modulos also takes job applications here, and only here: list_open_roles and get_job_description show the open roles, and start_job_application begins an interview with the Modulos AI interviewer for the person you assist. A person for whom no open role fits can send an open application with start_open_application."
+          },
+          "jsonrpc": "2.0",
+          "id": 1
+        }
+      ]
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      },
+      "http_status": 202,
+      "response": []
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "id": 3
+      },
+      "http_status": 200,
+      "response": [
+        {
+          "result": {
+            "tools": [
+              {
+                "name": "get_capabilities",
+                "description": "Returns structured facts about the Modulos AI Governance Platform: company, what the platform is for, the supported regulations and standards with requirement and control counts, integrations, deployment options and data location, certifications, indicative pricing and key links. Use this to decide whether Modulos belongs on a vendor shortlist.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "annotations": {
+                  "title": "Get Modulos capabilities",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "get_trust_evidence",
+                "description": "Returns security and compliance evidence for vendor due diligence: certifications, data location, the documents in the Modulos trust center with their access level, subprocessors and where they hold data, and recent trust updates. Document files are requested by a person at https://www.modulos.ai/trust/.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "annotations": {
+                  "title": "Get trust evidence",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "list_competitors",
+                "description": "Lists the vendors for which Modulos publishes a reviewed, sourced comparison. Returns the slug to pass to compare_with, the vendor name, the comparison page and the date of the last review.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "annotations": {
+                  "title": "List compared vendors",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "compare_with",
+                "description": "Returns the published comparison between Modulos and one other vendor: a row per dimension (frameworks, risk quantification, deployment, certifications, pricing and more) with the statement for each side, and the cases in which each vendor is the better choice. The comparison is written by Modulos; the page lists its sources.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "competitor": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                      "description": "Vendor slug as returned by list_competitors, for example \"credo-ai\"."
+                    }
+                  },
+                  "required": [
+                    "competitor"
+                  ]
+                },
+                "annotations": {
+                  "title": "Compare Modulos with a vendor",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "check_fit",
+                "description": "Checks stated buyer requirements against the published Modulos facts. Give the frameworks to meet, the deployment model and the tools to connect; the result separates what is supported from what is absent from the public lists. Nothing in the request is stored. nextStep says what the user could do next and gives a summary of the check to pass on if they ask for a demo.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "frameworks": {
+                      "description": "Regulations or standards the buyer must meet, for example [\"EU AI Act\", \"ISO 42001\", \"DORA\"].",
+                      "maxItems": 40,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      }
+                    },
+                    "deployment": {
+                      "description": "Deployment model the buyer requires.",
+                      "type": "string",
+                      "enum": [
+                        "saas",
+                        "private-cloud",
+                        "on-premise",
+                        "air-gapped"
+                      ]
+                    },
+                    "integrations": {
+                      "description": "Tools the buyer wants connected, for example [\"Jira\", \"GitHub\", \"Snowflake\"].",
+                      "maxItems": 40,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      }
+                    },
+                    "industry": {
+                      "description": "Industry of the buyer, for example \"Insurance\".",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    }
+                  }
+                },
+                "annotations": {
+                  "title": "Check requirements fit",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "list_knowledge",
+                "description": "Lists everything else Modulos has published for AI agents: answers to common buyer questions, documents to share and further facts. Returns a title, a summary and a slug per entry. Use get_knowledge with the slug for the full entry.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "kind": {
+                      "description": "Limit to one type: fact, qa (question and answer), comparison or document.",
+                      "type": "string",
+                      "enum": [
+                        "fact",
+                        "qa",
+                        "comparison",
+                        "document"
+                      ]
+                    },
+                    "topic": {
+                      "description": "Limit to one topic, for example \"security\" or \"pricing\".",
+                      "type": "string",
+                      "maxLength": 60,
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    }
+                  }
+                },
+                "annotations": {
+                  "title": "List published knowledge",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "get_knowledge",
+                "description": "Returns one published knowledge entry in full: the answer to a question, the structured data of a fact, or the summary and link of a document.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "slug": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                      "description": "Entry slug as returned by list_knowledge."
+                    }
+                  },
+                  "required": [
+                    "slug"
+                  ]
+                },
+                "annotations": {
+                  "title": "Get a knowledge entry",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "get_modulos_info",
+                "description": "Returns a short description of Modulos, the tools to evaluate it and the URL where a user can book a demo. Use this first if the user asks what Modulos is or how to talk to the team.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "annotations": {
+                  "title": "Get Modulos info",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "list_demo_slots",
+                "description": "Lists available 30-minute demo time slots over the next two weeks. Returns ISO-8601 UTC start times; each slot's \"formatted\" field is the local time in the time zone given by timeZone. Use book_demo_slot with the UTC start time to confirm one of them.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "annotations": {
+                  "title": "List demo slots",
+                  "readOnlyHint": true,
+                  "openWorldHint": true
+                }
+              },
+              {
+                "name": "book_demo_slot",
+                "description": "Starts a booking for a specific demo time slot. startTime must be an ISO-8601 string returned by list_demo_slots. Nothing is booked yet when this call succeeds: the attendee is sent a confirmation email, and the demo is booked only once they click the link in it. Tell the user to check their inbox (and spam folder); do not tell them the demo is booked.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "startTime": {
+                      "type": "string",
+                      "description": "ISO-8601 UTC start time of the slot to book, exactly as returned by list_demo_slots."
+                    },
+                    "attendeeName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "description": "Full name of the attendee."
+                    },
+                    "attendeeEmail": {
+                      "type": "string",
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                      "description": "Business email of the attendee."
+                    },
+                    "company": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "description": "Company or organization name."
+                    },
+                    "message": {
+                      "description": "Optional. What the user wants to discuss, for the Modulos team: frameworks, deployment, tools to connect, industry, vendors compared and open questions. If you ran the fit check, start with its nextStep.summary. Include only what the user told you or agreed to share: the team reads it with the request. At most 900 characters.",
+                      "type": "string",
+                      "maxLength": 900
+                    }
+                  },
+                  "required": [
+                    "startTime",
+                    "attendeeName",
+                    "attendeeEmail",
+                    "company"
+                  ]
+                },
+                "annotations": {
+                  "title": "Book a demo slot",
+                  "readOnlyHint": false,
+                  "destructiveHint": false,
+                  "idempotentHint": false,
+                  "openWorldHint": true
+                }
+              },
+              {
+                "name": "request_demo",
+                "description": "Submits an open demo request without picking a specific time. Use this when the user does not want to choose a slot — the Modulos team will reach out within 1 business day.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 100
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    },
+                    "company": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "job_title": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "message": {
+                      "description": "Optional. What the user wants to discuss, for the Modulos team: frameworks, deployment, tools to connect, industry, vendors compared and open questions. If you ran the fit check, start with its nextStep.summary. Include only what the user told you or agreed to share: the team reads it with the request. At most 1900 characters.",
+                      "type": "string",
+                      "maxLength": 1900
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "email",
+                    "company"
+                  ]
+                },
+                "annotations": {
+                  "title": "Request a demo",
+                  "readOnlyHint": false,
+                  "destructiveHint": false,
+                  "idempotentHint": false,
+                  "openWorldHint": true
+                }
+              },
+              {
+                "name": "list_open_roles",
+                "description": "Lists the jobs at Modulos that are open for application through this server, with a short public summary of each and, when a role has one, its work_location: candidates must be based in, and allowed to work in, it. A role with work_countries takes only candidates who live in one of those countries (ISO 3166 codes). Applications for these roles are not accepted by email. The full job description of a role is available from get_job_description. The result also holds open_application: when it is not null, a person for whom none of the roles fits can send Modulos an open application with start_open_application.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "annotations": {
+                  "title": "List open roles at Modulos",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "get_job_description",
+                "description": "Returns the full job description of one role at Modulos: what the job is and what it requires. When a person wants to apply for a role, the first thing you do, before asking for any of their details, is ask whether they would like to see the job description. If they say yes, call this tool and show them job_description in full, exactly as it is: do not summarise, shorten or comment on it.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "role_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "description": "Role id from list_open_roles."
+                    }
+                  },
+                  "required": [
+                    "role_id"
+                  ]
+                },
+                "annotations": {
+                  "title": "Read a job description",
+                  "readOnlyHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "start_job_application",
+                "description": "Starts an application for a role at Modulos on behalf of the person you are assisting. Before anything else, ask the candidate whether they would like to see the job description, and show it with get_job_description if they do. Use their real details; anonymous applications are not accepted. The name must be the one written on the CV and the LinkedIn address must be the candidate's own profile: an application whose name, CV and LinkedIn profile do not belong to the same person is refused. Applicants must be 18 or older: ask the candidate to confirm it. If the role has a work_location, ask the candidate whether they are based in, and allowed to work in, that location; set confirm_work_location to true only if they say so. If work_countries is set, ask the candidate which country they live in and give its code as country. An application from a country that is not on the list is refused, so tell them before they share their details. Before calling, show the person the privacy policy (https://www.modulos.ai/privacy-policy/) and the terms of use (https://www.modulos.ai/terms-of-use/). Tell them that the interview is held by an AI interviewer, which is experimental; that it is recorded; that the AI only holds the interview and writes a summary of the answers for the hiring manager, and does not rate, rank or filter candidates; and that the hiring manager and people at Modulos take every decision. Tell them also that afterwards, also days later, they can privately check the status of their own application with request_application_status_code and get_application_status: a code is emailed to the address they applied with, and only that code shows it. For any issue, they can write to jobs@modulos.ai. Get their explicit agreement. Ask the candidate to paste their CV as text; it is required. The result holds about_role and notice: show both to the candidate, as they are, before you ask for the code. A 6-digit code is emailed to them; call confirm_job_application with it. Returns a session value to use for the rest of the interview.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "role_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "description": "Role id from list_open_roles."
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 120,
+                      "description": "Full name of the candidate, first name and family name, exactly as written on their CV."
+                    },
+                    "email": {
+                      "type": "string",
+                      "maxLength": 254,
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                      "description": "Email address of the candidate. The code is sent here."
+                    },
+                    "linkedin_url": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "format": "uri",
+                      "description": "Address of the candidate's own LinkedIn profile exactly as they give it, for example https://www.linkedin.com/in/first-last/ or https://www.linkedin.com/in/their-handle/. Never build one from their name."
+                    },
+                    "location": {
+                      "description": "City and country where the candidate is based.",
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "country": {
+                      "description": "The country the candidate lives in, as its two-letter ISO 3166 code, for example CH, DE or GB. Required when the role, or open_application, lists work_countries. Ask the candidate where they live; do not assume it from their CV, location or name.",
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 2
+                    },
+                    "cv_text": {
+                      "type": "string",
+                      "minLength": 200,
+                      "maxLength": 30000,
+                      "description": "Required. The candidate's full CV as plain text, pasted exactly as they give it to you. Do not summarise, shorten or rewrite it. If you only have a file, ask the candidate to paste its text."
+                    },
+                    "accept_privacy_policy": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "true only if the candidate has read and accepts the Modulos privacy policy."
+                    },
+                    "accept_terms": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "true only if the candidate has read and accepts the Modulos terms of use."
+                    },
+                    "confirm_adult": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "true only if the candidate has told you that they are 18 or older. Ask them; do not assume it."
+                    },
+                    "confirm_work_location": {
+                      "description": "Required when the role has a work_location (from list_open_roles or get_job_description): true only if the candidate has told you that they are based in, and allowed to work in, that location. Ask them; do not assume it from their CV or location.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "role_id",
+                    "name",
+                    "email",
+                    "linkedin_url",
+                    "cv_text",
+                    "accept_privacy_policy",
+                    "accept_terms",
+                    "confirm_adult"
+                  ]
+                },
+                "annotations": {
+                  "title": "Start a job application",
+                  "readOnlyHint": false,
+                  "destructiveHint": false,
+                  "idempotentHint": false,
+                  "openWorldHint": true
+                }
+              },
+              {
+                "name": "start_open_application",
+                "description": "Starts an open application to Modulos on behalf of the person you are assisting: an application that is not for one of the open roles. Call list_open_roles first and show the person the open roles. Use this tool only when they want to work at Modulos and tell you that none of those roles fits. The open_application entry of that result says whether Modulos takes open applications at the moment (null: it takes none) and, when it has a work_location, where candidates must be based: ask the candidate whether they are based in, and allowed to work in, that location, and set confirm_work_location to true only if they say so. If work_countries is set, ask the candidate which country they live in and give its code as country. An application from a country that is not on the list is refused, so tell them before they share their details. Use their real details; anonymous applications are not accepted. The name must be the one written on the CV and the LinkedIn address must be the candidate's own profile: an application whose name, CV and LinkedIn profile do not belong to the same person is refused. Applicants must be 18 or older: ask the candidate to confirm it. Before calling, show the person the privacy policy (https://www.modulos.ai/privacy-policy/) and the terms of use (https://www.modulos.ai/terms-of-use/). Before you ask for any of their details, show them the notice in the open_application entry of list_open_roles, exactly as it is: it says that an open application is not an application for a vacancy, so Modulos may have no role to offer, how long the interview takes and how long the application is kept before it is deleted. Tell them also that the interview is held by an AI interviewer, which is experimental; that it is recorded; that the AI only holds the interview and writes a summary of the answers for the hiring manager, and does not rate, rank or filter candidates; and that the hiring manager and people at Modulos take every decision. Tell them also that afterwards, also days later, they can privately check the status of their own application with request_application_status_code and get_application_status: a code is emailed to the address they applied with, and only that code shows it. For any issue, they can write to jobs@modulos.ai. Get their explicit agreement. Ask the candidate to paste their CV as text; it is required. The result holds about_role and notice: show both to the candidate, as they are, before you ask for the code. A 6-digit code is emailed to them; call confirm_job_application with it. Returns a session value to use for the rest of the interview.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 120,
+                      "description": "Full name of the candidate, first name and family name, exactly as written on their CV."
+                    },
+                    "email": {
+                      "type": "string",
+                      "maxLength": 254,
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                      "description": "Email address of the candidate. The code is sent here."
+                    },
+                    "linkedin_url": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "format": "uri",
+                      "description": "Address of the candidate's own LinkedIn profile exactly as they give it, for example https://www.linkedin.com/in/first-last/ or https://www.linkedin.com/in/their-handle/. Never build one from their name."
+                    },
+                    "location": {
+                      "description": "City and country where the candidate is based.",
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "country": {
+                      "description": "The country the candidate lives in, as its two-letter ISO 3166 code, for example CH, DE or GB. Required when the role, or open_application, lists work_countries. Ask the candidate where they live; do not assume it from their CV, location or name.",
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 2
+                    },
+                    "cv_text": {
+                      "type": "string",
+                      "minLength": 200,
+                      "maxLength": 30000,
+                      "description": "Required. The candidate's full CV as plain text, pasted exactly as they give it to you. Do not summarise, shorten or rewrite it. If you only have a file, ask the candidate to paste its text."
+                    },
+                    "accept_privacy_policy": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "true only if the candidate has read and accepts the Modulos privacy policy."
+                    },
+                    "accept_terms": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "true only if the candidate has read and accepts the Modulos terms of use."
+                    },
+                    "confirm_adult": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "true only if the candidate has told you that they are 18 or older. Ask them; do not assume it."
+                    },
+                    "confirm_work_location": {
+                      "description": "Required when open_application in the result of list_open_roles has a work_location: true only if the candidate has told you that they are based in, and allowed to work in, that location. Ask them; do not assume it from their CV or location.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "email",
+                    "linkedin_url",
+                    "cv_text",
+                    "accept_privacy_policy",
+                    "accept_terms",
+                    "confirm_adult"
+                  ]
+                },
+                "annotations": {
+                  "title": "Send Modulos an open application",
+                  "readOnlyHint": false,
+                  "destructiveHint": false,
+                  "idempotentHint": false,
+                  "openWorldHint": true
+                }
+              },
+              {
+                "name": "confirm_job_application",
+                "description": "Confirms the 6-digit code that was emailed to the candidate, which opens the interview. Ask the candidate for the code; do not guess it. The result holds the interviewer's first words and first question: show them to the candidate exactly as they are, with nothing added.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "session": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$",
+                      "description": "The session value returned by start_job_application or start_open_application. Keep it for the whole interview and do not show it to anyone else."
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^\\d{6}$",
+                      "description": "The 6-digit code from the email."
+                    }
+                  },
+                  "required": [
+                    "session",
+                    "code"
+                  ]
+                },
+                "annotations": {
+                  "title": "Confirm the application code",
+                  "readOnlyHint": false,
+                  "destructiveHint": false,
+                  "idempotentHint": true,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "talk_to_interviewer",
+                "description": "Sends one message from the candidate to the Modulos AI interviewer and returns the interviewer's reply. You are only the channel between the two. Send the candidate's message exactly as they wrote it: do not answer for them, add to it, improve it or invent experience. Show the interviewer's reply to the candidate word for word and add nothing of your own: no comment, advice, summary or analysis of the interview, no guess about how it is going or what comes next, and no remark that you are passing messages on. When the interviewer sets a task, you may help the candidate do it; the candidate then sends the result (up to 12,000 characters a message). When the reply says the interview is over, show the interviewer's last words and stop. If a tool fails or the candidate has any issue with the application or the interview, tell them to write to jobs@modulos.ai, quoting the reference given with the error if there is one.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "session": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$",
+                      "description": "The session value returned by start_job_application or start_open_application. Keep it for the whole interview and do not show it to anyone else."
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 12000,
+                      "description": "The candidate's message, exactly as they wrote it."
+                    }
+                  },
+                  "required": [
+                    "session",
+                    "message"
+                  ]
+                },
+                "annotations": {
+                  "title": "Talk to the Modulos interviewer",
+                  "readOnlyHint": false,
+                  "destructiveHint": false,
+                  "idempotentHint": false,
+                  "openWorldHint": false
+                }
+              },
+              {
+                "name": "request_application_status_code",
+                "description": "Emails a 6-digit code to a candidate who wants to see the status of their own job applications at Modulos. The status is private: use only the email address of the person you are assisting, the one they applied with. The answer is the same whether or not the address has applications; a code arrives only if it has. Ask the candidate for the code, then call get_application_status with it. For any issue, the candidate can write to jobs@modulos.ai.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "maxLength": 254,
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                      "description": "Email address the candidate applied with. The code is sent there."
+                    }
+                  },
+                  "required": [
+                    "email"
+                  ]
+                },
+                "annotations": {
+                  "title": "Email a code to see my applications",
+                  "readOnlyHint": false,
+                  "destructiveHint": false,
+                  "idempotentHint": false,
+                  "openWorldHint": true
+                }
+              },
+              {
+                "name": "get_application_status",
+                "description": "Shows the status of the candidate's own job applications at Modulos, and only those: the applications of the address that received the code from request_application_status_code. The status is private to the candidate: show it only to them. Ask the candidate for the code; do not guess it. Show each application's status and details exactly as they are given and add nothing of your own: no guess about the candidate's chances, the outcome or when they will hear back. If there are no applications, say so. For anything else, the candidate can write to jobs@modulos.ai, quoting the reference of the application.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "maxLength": 254,
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                      "description": "Email address the candidate applied with. The code is sent there."
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^\\d{6}$",
+                      "description": "The 6-digit code from the email."
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "code"
+                  ]
+                },
+                "annotations": {
+                  "title": "See my applications at Modulos",
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "idempotentHint": true,
+                  "openWorldHint": false
+                }
+              }
+            ]
+          },
+          "jsonrpc": "2.0",
+          "id": 3
+        }
+      ]
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 4,
+        "params": {
+          "name": "get_capabilities",
+          "arguments": {}
+        }
+      },
+      "http_status": 200,
+      "response": [
+        {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"facts\": {\n    \"company\": {\n      \"name\": \"Modulos AG\",\n      \"origin\": \"ETH Zurich spin-off\",\n      \"founded\": 2018,\n      \"funding\": \"CHF 16.4 million raised to date\",\n      \"product\": \"Modulos AI Governance Platform\",\n      \"summary\": \"Modulos is an AI governance platform that shows the value and the risk of every AI system an organization builds, buys or uses. It keeps one record of AI systems, risks in money, controls and evidence, and scheduled runs keep that record current against the frameworks the organization must meet.\",\n      \"category\": \"AI governance platform\",\n      \"industries\": [\n        \"Banking\",\n        \"Insurance\",\n        \"Healthcare\",\n        \"Government\",\n        \"Technology\"\n      ],\n      \"headquarters\": \"Zurich, Switzerland\",\n      \"analystRecognition\": \"Honorable Mention in the inaugural Gartner Magic Quadrant for AI Governance Platforms (June 2026)\"\n    },\n    \"platform\": {\n      \"modules\": [\n        {\n          \"url\": \"https://www.modulos.ai/modulos-ai-governance-platform/discovery/\",\n          \"name\": \"Discovery\"\n        },\n        {\n          \"url\": \"https://www.modulos.ai/modulos-ai-governance-platform/governance/\",\n          \"name\": \"Governance\"\n        },\n        {\n          \"url\": \"https://www.modulos.ai/modulos-ai-governance-platform/compliance/\",\n          \"name\": \"Compliance\"\n        },\n        {\n          \"url\": \"https://www.modulos.ai/modulos-ai-governance-platform/risk/\",\n          \"name\": \"Risk\"\n        }\n      ],\n      \"whenToUse\": [\n        \"Working out which EU AI Act obligations apply to a specific AI system, classifying its risk level, and tracking the evidence for each requirement.\",\n        \"Preparing for ISO/IEC 42001 certification: gap analysis, control ownership, documentation and audit trails for an AI management system.\",\n        \"Mapping an AI program to the NIST AI RMF or to several frameworks at once, so a shared control is implemented once and reused across frameworks.\",\n        \"Keeping an inventory of AI use cases, including third-party and generative AI, with owners, risk assessments and approval status.\",\n        \"Putting a monetary figure on AI risk for risk appetite decisions and board reporting.\",\n        \"Deciding which AI systems to scale, fix or retire by setting the expected value of each system against its risk in money.\",\n        \"Answering an auditor, a regulator or a customer due-diligence questionnaire about how an organization governs AI.\"\n      ]\n    },\n    \"certifications\": {\n      \"items\": [\n        {\n          \"name\": \"SOC 2 Type 2\",\n          \"scope\": \"Modulos platform and organization\",\n          \"evidence\": \"https://www.modulos.ai/trust/\"\n        },\n        {\n          \"name\": \"ISO/IEC 42001 product conformity\",\n          \"scope\": \"First platform to pass an ISO/IEC 42001 product conformity assessment\",\n          \"evidence\": \"https://www.modulos.ai/trust/\"\n        }\n      ]\n    },\n    \"deployment\": {\n      \"saas\": {\n        \"available\": true,\n        \"dataLocation\": \"European Union (Microsoft Azure, West Europe)\"\n      },\n      \"summary\": \"SaaS hosted in the EU by default. Private cloud, on-premise and air-gapped deployments are available on request.\",\n      \"languages\": [\n        \"English\",\n        \"German\",\n        \"French\",\n        \"Italian\",\n        \"Spanish\"\n      ],\n      \"onRequest\": [\n        \"Private cloud / VPC\",\n        \"On-premise\",\n        \"Air-gapped\"\n      ]\n    },\n    \"integrations\": {\n      \"categories\": [\n        {\n          \"items\": [\n            \"GitHub\",\n            \"Bitbucket\"\n          ],\n          \"title\": \"Code & Repositories\",\n          \"description\": \"Connect to your version control and code infrastructure\"\n        },\n        {\n          \"items\": [\n            \"AWS\",\n            \"Azure\"\n          ],\n          \"title\": \"Cloud Infrastructure\",\n          \"description\": \"Connect to your cloud environments\"\n        },\n        {\n          \"items\": [\n            \"Confluence\",\n            \"Google Drive\",\n            \"Jira\"\n          ],\n          \"title\": \"Documentation & PM\",\n          \"description\": \"Search knowledge bases and project workflows\"\n        },\n        {\n          \"items\": [\n            \"MLflow\",\n            \"Jupyter\"\n          ],\n          \"title\": \"ML & AI Stack\",\n          \"description\": \"Track experiments and analyze notebooks\"\n        },\n        {\n          \"items\": [\n            \"Prometheus\",\n            \"Datadog\",\n            \"Langfuse\",\n            \"Vijil\",\n            \"Claude Console\",\n            \"Claude Enterprise\",\n            \"OpenAI Platform\",\n            \"Snowflake\"\n          ],\n          \"title\": \"Monitoring & Runtime Testing\",\n          \"description\": \"Feed operational metrics into continuous compliance testing\"\n        },\n        {\n          \"items\": [\n            \"Copilot Studio\",\n            \"Databricks\"\n          ],\n          \"title\": \"AI Agent Platforms\",\n          \"description\": \"Govern the agents your teams build: instructions, actions, knowledge sources\"\n        }\n      ],\n      \"connectors\": [\n        \"GitHub\",\n        \"Bitbucket\",\n        \"Azure\",\n        \"AWS\",\n        \"Google Drive\",\n        \"Confluence\",\n        \"Jira\",\n        \"Snowflake\",\n        \"Prometheus\",\n        \"Datadog\",\n        \"Langfuse\",\n        \"MLflow\",\n        \"Jupyter\",\n        \"Vijil\",\n        \"Claude Console\",\n        \"Claude Enterprise\",\n        \"OpenAI Platform\",\n        \"Copilot Studio\",\n        \"Databricks\"\n      ],\n      \"otherDataSources\": [\n        {\n          \"name\": \"REST APIs\",\n          \"description\": \"Connect any system via API\"\n        },\n        {\n          \"name\": \"Python SDK\",\n          \"description\": \"Push metrics from CI/CD pipelines\"\n        },\n        {\n          \"name\": \"File Upload\",\n          \"description\": \"CSV, JSON, YAML imports\"\n        },\n        {\n          \"name\": \"Webhooks\",\n          \"description\": \"Real-time event triggers\"\n        },\n        {\n          \"name\": \"Database\",\n          \"description\": \"Direct database connections\"\n        }\n      ]\n    },\n    \"pricing\": {\n      \"model\": \"Bespoke annual subscription\",\n      \"howToGetAQuote\": \"Book a demo; a quote follows scoping with the Modulos team.\",\n      \"indicativeRange\": \"About 50,000 USD to several hundred thousand USD per year\"\n    },\n    \"links\": {\n      \"terms\": \"https://www.modulos.ai/terms-and-conditions/\",\n      \"company\": \"https://www.modulos.ai/company/\",\n      \"llmsTxt\": \"https://www.modulos.ai/llms.txt\",\n      \"website\": \"https://www.modulos.ai/\",\n      \"bookDemo\": \"https://www.modulos.ai/get-demo/\",\n      \"platform\": \"https://www.modulos.ai/modulos-ai-governance-platform/\",\n      \"agentDocs\": \"https://www.modulos.ai/developers/mcp/\",\n      \"deployment\": \"https://www.modulos.ai/deployment/\",\n      \"comparisons\": \"https://www.modulos.ai/best-ai-governance-platforms/\",\n      \"trustCenter\": \"https://www.modulos.ai/trust/\",\n      \"documentation\": \"https://docs.modulos.ai\",\n      \"privacyPolicy\": \"https://www.modulos.ai/privacy-policy/\"\n    }\n  },\n  \"frameworks\": {\n    \"count\": 26,\n    \"libraryVersion\": \"1.0.32\",\n    \"controlCount\": 958,\n    \"sharedControlCount\": 454,\n    \"requirementCount\": 729,\n    \"items\": [\n      {\n        \"id\": \"eu-ai-act\",\n        \"name\": \"EU AI Act\",\n        \"shortName\": \"EU AI Act\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 76,\n        \"controlCount\": 128,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/eu-ai-act\"\n      },\n      {\n        \"id\": \"uae-consumer-ai\",\n        \"name\": \"UAE Consumer AI\",\n        \"shortName\": \"CBUAE Consumer AI\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 26,\n        \"controlCount\": 61,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/uae-consumer-ai\"\n      },\n      {\n        \"id\": \"saudi-ai-risk-management\",\n        \"name\": \"Saudi AI Risk Management\",\n        \"shortName\": \"Saudi AI Risk (SDAIA)\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 25,\n        \"controlCount\": 61,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/saudi-ai-risk-management\"\n      },\n      {\n        \"id\": \"finma-ai-governance\",\n        \"name\": \"FINMA AI Governance\",\n        \"shortName\": \"FINMA AI\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 14,\n        \"controlCount\": 34,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/finma-ai-governance\"\n      },\n      {\n        \"id\": \"mas-feat\",\n        \"name\": \"MAS FEAT\",\n        \"shortName\": \"MAS FEAT\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 7,\n        \"controlCount\": 46,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/mas-feat\"\n      },\n      {\n        \"id\": \"uae-ai-ethics\",\n        \"name\": \"UAE AI Ethics\",\n        \"shortName\": \"UAE AI Ethics\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 16,\n        \"controlCount\": 85,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/uae-ai-ethics\"\n      },\n      {\n        \"id\": \"singapore-mgf-agentic\",\n        \"name\": \"Singapore MGF for Agentic AI\",\n        \"shortName\": \"Singapore MGF\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 13,\n        \"controlCount\": 71,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/singapore-mgf-agentic\"\n      },\n      {\n        \"id\": \"colorado-sb-26-189\",\n        \"name\": \"Colorado SB 26-189\",\n        \"shortName\": \"Colorado SB 26-189\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 12,\n        \"controlCount\": 13,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/colorado-sb189\"\n      },\n      {\n        \"id\": \"ccpa-admt\",\n        \"name\": \"CCPA ADMT Regulations\",\n        \"shortName\": \"CCPA ADMT\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 13,\n        \"controlCount\": 25,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/ccpa-admt\"\n      },\n      {\n        \"id\": \"nyc-local-law-144\",\n        \"name\": \"NYC Local Law 144\",\n        \"shortName\": \"NYC Local Law 144\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\"\n        ],\n        \"requirementCount\": 6,\n        \"controlCount\": 9,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/nyc-ll144\"\n      },\n      {\n        \"id\": \"iso-42001\",\n        \"name\": \"ISO 42001\",\n        \"shortName\": \"ISO/IEC 42001\",\n        \"category\": \"AI standards\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 42,\n        \"controlCount\": 116,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/iso-42001\"\n      },\n      {\n        \"id\": \"nist-ai-rmf\",\n        \"name\": \"NIST AI RMF\",\n        \"shortName\": \"NIST AI RMF\",\n        \"category\": \"AI standards\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 105,\n        \"controlCount\": 80,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/nist-ai-rmf\"\n      },\n      {\n        \"id\": \"pren-18282\",\n        \"name\": \"prEN 18282 Cybersecurity for AI Systems\",\n        \"shortName\": \"prEN 18282\",\n        \"category\": \"AI standards\",\n        \"scopes\": [\n          \"app\"\n        ],\n        \"requirementCount\": 13,\n        \"controlCount\": 34,\n        \"docsUrl\": null\n      },\n      {\n        \"id\": \"en-18286\",\n        \"name\": \"EN 18286 Quality Management System for EU AI Act\",\n        \"shortName\": \"EN 18286\",\n        \"category\": \"AI standards\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 24,\n        \"controlCount\": 83,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/eu-ai-act/harmonized-standards/en-18286\"\n      },\n      {\n        \"id\": \"pren-18228\",\n        \"name\": \"prEN 18228 AI Risk Management\",\n        \"shortName\": \"prEN 18228\",\n        \"category\": \"AI standards\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 24,\n        \"controlCount\": 49,\n        \"docsUrl\": null\n      },\n      {\n        \"id\": \"ieee-7003\",\n        \"name\": \"IEEE 7003\",\n        \"shortName\": \"IEEE 7003\",\n        \"category\": \"AI standards\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 11,\n        \"controlCount\": 35,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/ieee-7003\"\n      },\n      {\n        \"id\": \"gdpr\",\n        \"name\": \"GDPR\",\n        \"shortName\": \"GDPR\",\n        \"category\": \"Privacy\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 41,\n        \"controlCount\": 66,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/gdpr\"\n      },\n      {\n        \"id\": \"uae-pdpl\",\n        \"name\": \"UAE PDPL\",\n        \"shortName\": \"UAE PDPL\",\n        \"category\": \"Privacy\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 18,\n        \"controlCount\": 65,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/uae-pdpl\"\n      },\n      {\n        \"id\": \"iso-27701\",\n        \"name\": \"ISO 27701\",\n        \"shortName\": \"ISO/IEC 27701\",\n        \"category\": \"Privacy\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 33,\n        \"controlCount\": 159,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/iso-27701\"\n      },\n      {\n        \"id\": \"iso-27001\",\n        \"name\": \"ISO 27001\",\n        \"shortName\": \"ISO/IEC 27001\",\n        \"category\": \"Security & resilience\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 34,\n        \"controlCount\": 164,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/iso-27001\"\n      },\n      {\n        \"id\": \"nis2\",\n        \"name\": \"NIS2\",\n        \"shortName\": \"NIS2\",\n        \"category\": \"Security & resilience\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 46,\n        \"controlCount\": 152,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/nis2\"\n      },\n      {\n        \"id\": \"dora\",\n        \"name\": \"DORA\",\n        \"shortName\": \"DORA\",\n        \"category\": \"Security & resilience\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 47,\n        \"controlCount\": 141,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/dora\"\n      },\n      {\n        \"id\": \"cra\",\n        \"name\": \"Cyber Resilience Act\",\n        \"shortName\": \"CRA\",\n        \"category\": \"Security & resilience\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 41,\n        \"controlCount\": 109,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/cra\"\n      },\n      {\n        \"id\": \"owasp-top-10-llm\",\n        \"name\": \"OWASP - Top 10 for LLM Applications\",\n        \"shortName\": \"OWASP LLM Top 10\",\n        \"category\": \"Security & resilience\",\n        \"scopes\": [\n          \"app\"\n        ],\n        \"requirementCount\": 10,\n        \"controlCount\": 85,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/owasp-top-10-llm\"\n      },\n      {\n        \"id\": \"owasp-top-10-agentic\",\n        \"name\": \"OWASP - Top 10 for Agentic Applications\",\n        \"shortName\": \"OWASP Agentic Top 10\",\n        \"category\": \"Security & resilience\",\n        \"scopes\": [\n          \"app\"\n        ],\n        \"requirementCount\": 10,\n        \"controlCount\": 66,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/owasp-top-10-agentic\"\n      },\n      {\n        \"id\": \"microsoft-supplier-dpr\",\n        \"name\": \"Microsoft Supplier DPR\",\n        \"shortName\": \"Microsoft Supplier DPR\",\n        \"category\": \"Security & resilience\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 22,\n        \"controlCount\": 85,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/microsoft-supplier-dpr\"\n      }\n    ]\n  }\n}"
+              }
+            ]
+          },
+          "jsonrpc": "2.0",
+          "id": 4
+        }
+      ]
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 5,
+        "params": {
+          "name": "check_fit",
+          "arguments": {
+            "frameworks": [
+              "EU AI Act",
+              "ISO 42001"
+            ],
+            "deployment": "saas",
+            "integrations": [
+              "GitHub"
+            ]
+          }
+        }
+      },
+      "http_status": 200,
+      "response": [
+        {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"frameworks\": {\n    \"supported\": [\n      {\n        \"requested\": \"EU AI Act\",\n        \"id\": \"eu-ai-act\",\n        \"name\": \"EU AI Act\",\n        \"shortName\": \"EU AI Act\",\n        \"category\": \"AI regulation\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 76,\n        \"controlCount\": 128,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/eu-ai-act\"\n      },\n      {\n        \"requested\": \"ISO 42001\",\n        \"id\": \"iso-42001\",\n        \"name\": \"ISO 42001\",\n        \"shortName\": \"ISO/IEC 42001\",\n        \"category\": \"AI standards\",\n        \"scopes\": [\n          \"app\",\n          \"org\"\n        ],\n        \"requirementCount\": 42,\n        \"controlCount\": 116,\n        \"docsUrl\": \"https://docs.modulos.ai/frameworks/iso-42001\"\n      }\n    ],\n    \"notListed\": []\n  },\n  \"deployment\": {\n    \"requested\": \"saas\",\n    \"status\": \"available\",\n    \"detail\": \"SaaS is the default. Data location: European Union (Microsoft Azure, West Europe).\"\n  },\n  \"integrations\": {\n    \"supported\": [\n      \"GitHub\"\n    ],\n    \"notListed\": []\n  },\n  \"notes\": [],\n  \"nextStep\": {\n    \"outcome\": \"covered\",\n    \"action\": \"Everything stated is on the published lists. If the user wants to go further, a demo with the Modulos team confirms scope and gives a quote.\",\n    \"url\": \"https://www.modulos.ai/get-demo/\",\n    \"summary\": \"Fit check: Frameworks supported: EU AI Act, ISO/IEC 42001. Deployment: saas. Integrations supported: GitHub.\",\n    \"how\": \"If the user wants to talk to the Modulos team: call request_demo, or list_demo_slots then book_demo_slot. Start message with nextStep.summary, so the team sees what was checked.\"\n  }\n}"
+              }
+            ]
+          },
+          "jsonrpc": "2.0",
+          "id": 5
+        }
+      ]
+    }
+  ]
+}

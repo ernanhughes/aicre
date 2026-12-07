@@ -1,0 +1,75 @@
+{
+  "version": "CELEX:02024R1689-20260727",
+  "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727",
+  "original": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+  "amendment": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+  "references": {
+    "5": "Prohibited AI practices",
+    "113": "Entry into application",
+    "2(1)": "Scope and Union nexus",
+    "2(2)": "Limited scope for Section B products",
+    "2(3)": "Exclusive military, defence or national security",
+    "2(6)": "Sole scientific research and development",
+    "2(8)": "Pre-market R&D and real-world testing boundary",
+    "3(1)": "AI system definition",
+    "3(39)": "Emotion recognition definition",
+    "3(52)": "Profiling definition",
+    "5(1)(e)": "Untargeted facial-image scraping",
+    "5(1)(f)": "Emotion inference in the workplace and education",
+    "6(1)": "Product route and mandatory third-party assessment",
+    "6(1a)-(1c)": "Safety component and conformity qualifications",
+    "6(2)": "Annex III route",
+    "6(3)": "Exception conditions and profiling override",
+    "6(4)": "Provider documentation and registration",
+    "49(2)": "Registration for an Annex III exception",
+    "Annex I": "Union product harmonisation legislation",
+    "Annex I.A.11": "Medical Devices Regulation (EU) 2017/745",
+    "Annex I.A.12": "In Vitro Diagnostic Medical Devices Regulation (EU) 2017/746",
+    "Annex I.B.21": "Machinery Regulation (EU) 2023/1230",
+    "Annex III": "Listed intended uses",
+    "Annex III.1(c)": "Emotion recognition where legally permitted",
+    "Annex III.3(a)": "Education access, admission or assignment",
+    "Annex III.4(a)": "Recruitment or selection",
+    "Annex III.4(b)": "Specified worker management or evaluation",
+    "Annex III.5(b)": "Natural-person creditworthiness, with financial-fraud exclusion"
+  },
+  "coverage": {
+    "scope": [
+      "eu_market",
+      "eu_deployer",
+      "third_country_union_output",
+      "no_union_nexus"
+    ],
+    "exclusions": [
+      "none",
+      "exclusive_defence",
+      "sole_scientific_rd",
+      "pre_market_non_real_world_rd"
+    ],
+    "article_5_automated": [
+      "5(1)(e)",
+      "5(1)(f)"
+    ],
+    "article_5_manual_remainder": "Evidence-backed screening attestation required. Other suspected practices, including 2026 additions, require counsel and result in abstention.",
+    "annex_i": {
+      "2017/745": "Annex I.A.11",
+      "2017/746": "Annex I.A.12",
+      "2023/1230": "Annex I.B.21"
+    },
+    "annex_iii": {
+      "emotion_recognition": "Annex III.1(c)",
+      "education_admission": "Annex III.3(a)",
+      "recruitment": "Annex III.4(a)",
+      "worker_management": "Annex III.4(b)",
+      "personal_credit": "Annex III.5(b)"
+    },
+    "unsupported": "Other scope and Annex scenarios, mixed intended purposes, multiple applicable product laws, and unresolved other Article 5 or Annex III screening require specialist review. Use unsupported explicitly. The prototype does not adjudicate Article 50, sectoral law or general compliance."
+  },
+  "application_dates": {
+    "article_5_original": "2025-02-02",
+    "article_5_2026_additions": "2026-12-02",
+    "chapter_iii_sections_1_to_3_annex_iii": "2027-12-02",
+    "chapter_iii_sections_1_to_3_annex_i": "2028-08-02",
+    "qualification": "Article 6(5) excepted. Article 2(2), Article 2(13), Article 111 and sectoral transitional rules require separate analysis."
+  }
+}
