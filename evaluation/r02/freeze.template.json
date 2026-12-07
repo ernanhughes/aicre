@@ -1,0 +1,53 @@
+{
+  "schema_version": "airce.r02-freeze/1",
+  "benchmark_id": "AIRCE-R02",
+  "status": "template_not_frozen",
+  "frozen": false,
+  "heldout_case_file": "cases/heldout.frozen.json",
+  "heldout_label_file": "labels/heldout.frozen.json",
+  "frozen_files": null,
+  "heldout_dossier_sha256": null,
+  "corpus_and_label_hashes": null,
+  "configuration_sha256": null,
+  "prompt_sha256": null,
+  "rules_source_sha256": null,
+  "api_source_sha256": null,
+  "extraction_source_sha256": null,
+  "evidence_source_sha256": null,
+  "contracts_source_sha256": null,
+  "store_source_sha256": null,
+  "requests_source_sha256": null,
+  "model_records_source_sha256": null,
+  "regulatory_snapshot_sha256": "ec12867368faaef15d66a3dd8468e5f90b80dc187103837449b8c8e11b5bd613",
+  "providers_source_sha256": null,
+  "knowledge_source_sha256": null,
+  "evaluation_runner_sha256": null,
+  "evaluation_metrics_sha256": null,
+  "evaluation_plan_sha256": null,
+  "corpus_builder_sha256": null,
+  "configuration_identity_sha256": null,
+  "execution_gate_sha256": null,
+  "result_contracts_sha256": null,
+  "owner_label_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_utc": null,
+    "decision_record": null
+  },
+  "independent_design_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_utc": null,
+    "decision_record": null
+  },
+  "model_workload_entitlement": {
+    "status": "unverified",
+    "provider_confirmation": null,
+    "account_model_entitlement": null
+  },
+  "data_disclosure_approval": {
+    "status": "pending",
+    "Muse_training_opt_in_confirmed": false,
+    "DeepSeek_region_and_retention_confirmed": false
+  }
+}

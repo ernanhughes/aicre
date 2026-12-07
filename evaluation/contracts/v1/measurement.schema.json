@@ -1,0 +1,197 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "input_tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Tokens"
+    },
+    "output_tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Tokens"
+    },
+    "recorded_input_tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recorded Input Tokens"
+    },
+    "recorded_output_tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recorded Output Tokens"
+    },
+    "latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latency Ms"
+    },
+    "pipeline_latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pipeline Latency Ms"
+    },
+    "latency_basis": {
+      "default": "not_available",
+      "enum": [
+        "provider_request",
+        "local_replay",
+        "not_available"
+      ],
+      "title": "Latency Basis",
+      "type": "string"
+    },
+    "calculated_token_value_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calculated Token Value Usd"
+    },
+    "conservative_budget_value_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Conservative Budget Value Usd"
+    },
+    "provider_reported_charge_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Reported Charge Usd"
+    },
+    "provider_reported_list_cost_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Reported List Cost Usd"
+    },
+    "subscription_allowance_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subscription Allowance Usd"
+    },
+    "independently_verified_invoice_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Independently Verified Invoice Usd"
+    },
+    "billing_source": {
+      "default": "unknown",
+      "enum": [
+        "go",
+        "go-plus",
+        "balance",
+        "byok",
+        "free",
+        "unknown"
+      ],
+      "title": "Billing Source",
+      "type": "string"
+    },
+    "billing_evidence": {
+      "default": "not_available",
+      "enum": [
+        "provider_reported",
+        "invoice_verified",
+        "not_available"
+      ],
+      "title": "Billing Evidence",
+      "type": "string"
+    }
+  },
+  "title": "MeasurementV1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

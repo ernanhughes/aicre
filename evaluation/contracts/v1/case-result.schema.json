@@ -1,0 +1,743 @@
+{
+  "$defs": {
+    "ExtractionFailureV1": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "preflight",
+            "dispatch",
+            "response",
+            "parse",
+            "validation",
+            "replay",
+            "policy"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "enum": [
+                "accept_all_grounded",
+                "oracle_review"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policy"
+        },
+        "attempt": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt"
+        },
+        "incomplete_response": {
+          "default": false,
+          "title": "Incomplete Response",
+          "type": "boolean"
+        },
+        "provider_diagnostic": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Diagnostic"
+        },
+        "blocked_before_dispatch": {
+          "default": false,
+          "title": "Blocked Before Dispatch",
+          "type": "boolean"
+        },
+        "request_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Sha256"
+        }
+      },
+      "required": [
+        "code",
+        "stage"
+      ],
+      "title": "ExtractionFailureV1",
+      "type": "object"
+    },
+    "FactProposalV1": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceEvidenceV1"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "accepted_policies": {
+          "items": {
+            "enum": [
+              "accept_all_grounded",
+              "oracle_review"
+            ],
+            "type": "string"
+          },
+          "title": "Accepted Policies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "title": "FactProposalV1",
+      "type": "object"
+    },
+    "MeasurementV1": {
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "recorded_input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded Input Tokens"
+        },
+        "recorded_output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded Output Tokens"
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Ms"
+        },
+        "pipeline_latency_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipeline Latency Ms"
+        },
+        "latency_basis": {
+          "default": "not_available",
+          "enum": [
+            "provider_request",
+            "local_replay",
+            "not_available"
+          ],
+          "title": "Latency Basis",
+          "type": "string"
+        },
+        "calculated_token_value_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calculated Token Value Usd"
+        },
+        "conservative_budget_value_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conservative Budget Value Usd"
+        },
+        "provider_reported_charge_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Reported Charge Usd"
+        },
+        "provider_reported_list_cost_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Reported List Cost Usd"
+        },
+        "subscription_allowance_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subscription Allowance Usd"
+        },
+        "independently_verified_invoice_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Independently Verified Invoice Usd"
+        },
+        "billing_source": {
+          "default": "unknown",
+          "enum": [
+            "go",
+            "go-plus",
+            "balance",
+            "byok",
+            "free",
+            "unknown"
+          ],
+          "title": "Billing Source",
+          "type": "string"
+        },
+        "billing_evidence": {
+          "default": "not_available",
+          "enum": [
+            "provider_reported",
+            "invoice_verified",
+            "not_available"
+          ],
+          "title": "Billing Evidence",
+          "type": "string"
+        }
+      },
+      "title": "MeasurementV1",
+      "type": "object"
+    },
+    "PolicyOutcomeV1": {
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "enum": [
+            "accept_all_grounded",
+            "oracle_review"
+          ],
+          "title": "Policy",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "blocked",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "OUT_OF_SCOPE",
+                "POTENTIALLY_PROHIBITED",
+                "HIGH_RISK",
+                "ARTICLE_6_EXCEPTION_CANDIDATE",
+                "NOT_HIGH_RISK",
+                "INSUFFICIENT_EVIDENCE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Outcome"
+        },
+        "accepted_fact_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Accepted Fact Keys",
+          "type": "array"
+        },
+        "rejected_fact_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rejected Fact Keys",
+          "type": "array"
+        },
+        "scripted_policy_actions": {
+          "default": true,
+          "title": "Scripted Policy Actions",
+          "type": "boolean"
+        },
+        "independent_human_adjudication": {
+          "default": false,
+          "title": "Independent Human Adjudication",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy",
+        "status",
+        "outcome"
+      ],
+      "title": "PolicyOutcomeV1",
+      "type": "object"
+    },
+    "SourceEvidenceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_label": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Source Label",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "synthetic",
+            "public_repository",
+            "hypothetical_deployment",
+            "controlled_synthetic"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sha256"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "upstream_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upstream Commit"
+        },
+        "structural_grounding": {
+          "default": "not_checked",
+          "enum": [
+            "verified",
+            "invalid",
+            "not_checked"
+          ],
+          "title": "Structural Grounding",
+          "type": "string"
+        },
+        "semantic_support": {
+          "default": "not_adjudicated",
+          "enum": [
+            "supported",
+            "unsupported",
+            "uncertain",
+            "not_adjudicated"
+          ],
+          "title": "Semantic Support",
+          "type": "string"
+        },
+        "adjudication_basis": {
+          "default": "none",
+          "enum": [
+            "independent_review",
+            "oracle_label",
+            "none"
+          ],
+          "title": "Adjudication Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_label",
+        "source_kind",
+        "quote"
+      ],
+      "title": "SourceEvidenceV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "airce.case-result/1",
+      "default": "airce.case-result/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "benchmark_id": {
+      "title": "Benchmark Id",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "heldout",
+        "external"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "execution_id": {
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "repetition": {
+      "minimum": 1,
+      "title": "Repetition",
+      "type": "integer"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "provider_id": {
+      "title": "Provider Id",
+      "type": "string"
+    },
+    "configuration_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Configuration Sha256",
+      "type": "string"
+    },
+    "prompt_version": {
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "rule_version": {
+      "title": "Rule Version",
+      "type": "string"
+    },
+    "regulatory_snapshot_version": {
+      "title": "Regulatory Snapshot Version",
+      "type": "string"
+    },
+    "regulatory_snapshot_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Regulatory Snapshot Sha256",
+      "type": "string"
+    },
+    "response_origin": {
+      "enum": [
+        "http",
+        "recorded_http",
+        "synthetic",
+        "unknown"
+      ],
+      "title": "Response Origin",
+      "type": "string"
+    },
+    "observed_outcome": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed Outcome"
+    },
+    "expected_outcome": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Outcome"
+    },
+    "decisive_fact_precision": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decisive Fact Precision"
+    },
+    "decisive_fact_recall": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decisive Fact Recall"
+    },
+    "proposals": {
+      "items": {
+        "$ref": "#/$defs/FactProposalV1"
+      },
+      "title": "Proposals",
+      "type": "array"
+    },
+    "policy_outcomes": {
+      "items": {
+        "$ref": "#/$defs/PolicyOutcomeV1"
+      },
+      "title": "Policy Outcomes",
+      "type": "array"
+    },
+    "source_evidence": {
+      "items": {
+        "$ref": "#/$defs/SourceEvidenceV1"
+      },
+      "title": "Source Evidence",
+      "type": "array"
+    },
+    "extraction_failures": {
+      "items": {
+        "$ref": "#/$defs/ExtractionFailureV1"
+      },
+      "title": "Extraction Failures",
+      "type": "array"
+    },
+    "measurements": {
+      "$ref": "#/$defs/MeasurementV1"
+    },
+    "cassette_records": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Cassette Records",
+      "type": "array"
+    },
+    "label_status": {
+      "enum": [
+        "proposed",
+        "owner_reviewed",
+        "frozen",
+        "not_applicable"
+      ],
+      "title": "Label Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "benchmark_id",
+    "case_id",
+    "split",
+    "execution_id",
+    "repetition",
+    "model_id",
+    "provider_id",
+    "configuration_sha256",
+    "prompt_version",
+    "rule_version",
+    "regulatory_snapshot_version",
+    "regulatory_snapshot_sha256",
+    "response_origin",
+    "measurements",
+    "label_status"
+  ],
+  "title": "CaseResultV1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

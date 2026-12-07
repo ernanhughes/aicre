@@ -1,0 +1,29 @@
+{
+  "schema_version": "airce.r02-run-authorization/1",
+  "benchmark_id": "AIRCE-R02",
+  "status": "template_not_authorized",
+  "owner_authorized_limit_usd": 5.0,
+  "run_approval": {
+    "status": "pending",
+    "owner": null,
+    "approved_utc": null,
+    "scope": null,
+    "maximum_spend_usd": null
+  },
+  "provider_workload_eligibility": {
+    "status": "unverified",
+    "evidence_url_or_record": null
+  },
+  "account_specific_entitlement": {
+    "status": "unverified",
+    "models": []
+  },
+  "data_disclosure": {
+    "status": "pending",
+    "synthetic_only_confirmed": false,
+    "Muse_training_terms_approved": false,
+    "DeepSeek_region_and_retention_approved": false
+  },
+  "budget_estimate_sha256": null,
+  "freeze_sha256": null
+}

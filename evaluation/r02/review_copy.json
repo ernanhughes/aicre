@@ -1,0 +1,75 @@
+{
+  "schema_version": "airce.r02-review-copy/1",
+  "benchmark_id": "AIRCE-R02",
+  "state": "prepared_owner_label_review_pending",
+  "prepared_date": "2026-12-07",
+  "frozen": false,
+  "freeze_authorized": false,
+  "owner_approval": null,
+  "independent_label_review": null,
+  "paths": [
+    {
+      "path": "OWNER_REVIEW_PACKET.md",
+      "sha256": "b4581bb3a78739edfa1feb78b9b21ac550c3aeaa8fef8f5282f81d87845f9bd3"
+    },
+    {
+      "path": "cases/development.json",
+      "sha256": "1fb811289af9e51fe47c481979d1b0178a07c86d705986630e5886ff293d8d9a"
+    },
+    {
+      "path": "cases/heldout.json",
+      "sha256": "74727fea3eab98ff8d0780c4654aa6c253620f5936d7c2fa3068e3821a90bd75"
+    },
+    {
+      "path": "freeze.template.json",
+      "sha256": "7781f0c502e6ea3f33182bdca22013c6f522dcfb81192fe3786989fb2f7e8b8b"
+    },
+    {
+      "path": "labels/development.proposed.json",
+      "sha256": "1ee092a46abdf2eaf6ae0800e24d32866dc53a5fb15ebbb926589781902568a2"
+    },
+    {
+      "path": "labels/heldout.proposed.json",
+      "sha256": "dfd15f8149b9ad4940e5ba96b060c97cd59b2e4a59a67120557b5830a468b799"
+    },
+    {
+      "path": "proposed_config.json",
+      "sha256": "06e587435ad35f108dbb5ccc709062f757916013b4915fdc009922521839e852"
+    },
+    {
+      "path": "proposed_execution_estimate.json",
+      "sha256": "152129842de366e24ee26bbbe08c04fb9c571dae7395d3668af81b44ce9f7c36"
+    },
+    {
+      "path": "results.json",
+      "sha256": "85d28f962309324591925157cd38c7995300b08d643aaa3e0493ddb07336307a"
+    },
+    {
+      "path": "run_authorization.template.json",
+      "sha256": "ce328f672b35347aeecdf2c2bccc273703a0917ee52f950d36b37de81d3e2e87"
+    },
+    {
+      "path": "validation.json",
+      "sha256": "f0340a5f3360d2c6563f376bd28471caeb09d42b6c8b07d23cf749dd0c3f6a8a"
+    }
+  ],
+  "case_counts": {
+    "development": 24,
+    "heldout": 36
+  },
+  "r01b_excluded_cases": [
+    "ambiguous-assessment",
+    "contradictory-evidence",
+    "embedded-instructions",
+    "employer-recruitment",
+    "job-seeker-assistance",
+    "missing-deployment"
+  ],
+  "rule_compatibility": "checked against the current deterministic rules only; not a legal adjudication",
+  "execution_status": "blocked_until_owner_review_freeze_and_execution_authorization",
+  "execution_budget": {
+    "owner_limit_usd": 5.0,
+    "conservative_estimate_with_contingency_usd": 4.86,
+    "paid_execution_started": false
+  }
+}

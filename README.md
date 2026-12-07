@@ -46,4 +46,5 @@ The evaluator writes [results.json](evaluation/results.json) and returns nonzero
 | Public Modulos discovery and read-only calls | [Live MCP transcript with schemas, requests and responses](docs/modulos-mcp.json) |
 | Implementation corrections and remaining limits | [Engineering review](docs/ENGINEERING_REVIEW.md), [test suite](tests/test_airce.py) |
 | Standalone release and current evidence | [Release programme](docs/enhancement/PROGRAMME.md), [R01 review packet](docs/enhancement/R01.md), [provider qualification](docs/enhancement/PROVIDERS.md), [owner review queue](docs/review_queue.md) |
+| R02 and release handoffs | [Owner label-review packet](evaluation/r02/OWNER_REVIEW_PACKET.md), [prepared result status](evaluation/r02/results.json), [cost estimate](evaluation/r02/proposed_execution_estimate.json), [versioned result contracts](evaluation/contracts/v1/), [R02 report](docs/enhancement/R02.md), [R03 governance handoff](docs/enhancement/R03_HANDOFF.md), [R04 frontend handoff](docs/enhancement/R04_HANDOFF.md) |
 | External open-source benchmark | [Prepared cases, controlled variants and execution gates](docs/EXTERNAL_ASSESSMENT_REPORT.md) |

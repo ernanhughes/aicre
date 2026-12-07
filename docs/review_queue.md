@@ -14,13 +14,14 @@ This queue gives the owner diffs and verification points to inspect. A technical
 | `ff65ff0` · AIRCE-R01 | [Review packet](enhancement/R01.md), [workflow evidence](enhancement/r01-demo.json), [provider qualification](enhancement/PROVIDERS.md), and [failure evidence](enhancement/r01-local-smoke.json). | Owner accepted the bounded engineering scope on 7 December 2026. Successful live extraction remains an R01B gate. |
 | `2e07bc7` · AIRCE-EXT-01 | [Source, dossier and reference pack](EXTERNAL_ASSESSMENT_REPORT.md). | Review the hypothetical scenarios, source gaps, provisional outcomes and the fair-treatment criteria before freeze. |
 | AIRCE-R01B · live intelligence | [Live experiment, limits and independent review packet](enhancement/R01B.md). | Inspect the live quotes and their acceptance trail, including the initial contradiction failure. Confirm that scripted reviewer actions are labelled and that R02 and EXT-01 remain gated. |
+| AIRCE-R02 · comparative intelligence | [Owner label-review packet](../evaluation/r02/OWNER_REVIEW_PACKET.md), [budget and config](../evaluation/r02/proposed_execution_estimate.json), [current result status](../evaluation/r02/results.json), and [R02 handoff](enhancement/R02.md). | Review all proposed facts, legal citations, acceptable uncertainty and the 25 held-out false-clearance opportunities. Confirm provider workload entitlement and data policy. The USD 5 ceiling is authorized, but no held-out labels are frozen and no R02 inference has run. |
 
 ## Decisions awaiting owner record
 
 - **AIRCE-02A** — Technical verdict is conditional go. Review the preserved revision and note any corrections.
 - **R01B** — Review actual model proposals, development failures and the walkthrough evidence. Any metered run requires separate approval.
 - **EXT-01** — Approve the candidate sources and reference assessments, then record the freeze and authorised execution mode.
-- **R02** — Adjudicate and freeze the held-out labels, then approve any actual paid-run estimate.
+- **R02** — Review the draft corpus and cost estimate. Independently approve and freeze labels/configuration, confirm provider entitlement and disclosure policy, then authorize the held-out run.
 - **R03** — Decide and record the unresolved Section B and Article 5 ordering after reviewing the legal packet.
 - **R06** — Record personal engineering choices, select independent release review and decide any distribution once evidence is complete.
 

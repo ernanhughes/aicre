@@ -1,5 +1,6 @@
 import ipaddress
 import json
+import math
 import os
 import re
 from dataclasses import dataclass, field
@@ -77,10 +78,14 @@ class Call:
     recorded_provider: str | None = None
     recorded_input_tokens: int | None = None
     recorded_output_tokens: int | None = None
+    provider_reported_charge_usd: float | None = None
+    provider_reported_list_cost_usd: float | None = None
+    provider_reported_allowance_usd: float | None = None
+    provider_billing_source: str | None = None
 
 
 class InvalidModelResponse(ValueError):
-    def __init__(self, error, usage, cost, request_hash, diagnostic=None):
+    def __init__(self, error, usage, cost, request_hash, diagnostic=None, billing=None):
         self.blocked = isinstance(error, ProviderBlocked)
         self.code = error.code if self.blocked else type(error).__name__
         self.input_tokens = usage.prompt_tokens
@@ -88,7 +93,42 @@ class InvalidModelResponse(ValueError):
         self.cost_usd = cost
         self.request_hash = request_hash
         self.diagnostic = diagnostic
+        self.response_origin = "http"
+        billing = billing or {}
+        self.provider_reported_charge_usd = billing.get("provider_reported_charge_usd")
+        self.provider_reported_list_cost_usd = billing.get("provider_reported_list_cost_usd")
+        self.provider_reported_allowance_usd = billing.get("provider_reported_allowance_usd")
+        self.provider_billing_source = billing.get("provider_billing_source")
         super().__init__("Model response failed validation")
+
+
+def usage_billing(raw_usage):
+    """Keep provider-declared billing signals distinct from AIRCE's token-price calculation."""
+    if not isinstance(raw_usage, dict):
+        return {}
+    opencode = raw_usage.get("opencode")
+    opencode = opencode if isinstance(opencode, dict) else {}
+
+    def nonnegative_number(value):
+        if type(value) not in {int, float}:
+            return None
+        try:
+            number = float(value)
+        except (OverflowError, ValueError):
+            return None
+        if not math.isfinite(number) or number < 0:
+            return None
+        return number
+
+    source = opencode.get("billing_source")
+    if not isinstance(source, str) or source not in {"free", "balance", "go", "go-plus", "byok"}:
+        source = None
+    return {
+        "provider_reported_charge_usd": nonnegative_number(raw_usage.get("cost")),
+        "provider_reported_list_cost_usd": nonnegative_number(opencode.get("list_cost")),
+        "provider_reported_allowance_usd": nonnegative_number(opencode.get("allowance")),
+        "provider_billing_source": source,
+    }
 
 
 def prompt():
@@ -173,12 +213,20 @@ def parse_response(response, usage, *, cost_usd=None, request_hash=None, origin=
             uncertainties.append(item.strip())
         else:
             invalid.append({"key": None, "reason": "malformed_uncertainty"})
-    usage = TokenUsage.model_validate(usage)
+    billing = usage_billing(usage)
+    usage = TokenUsage.model_validate({
+        "prompt_tokens": usage.get("prompt_tokens", usage.get("input_tokens")),
+        "completion_tokens": usage.get("completion_tokens", usage.get("output_tokens")),
+    })
     resolved_model = response.get("resolved_model")
     if not isinstance(resolved_model, str) or not MODEL_NAME.fullmatch(resolved_model):
         resolved_model = None
     return Call(Extraction(claims=claims, uncertainties=uncertainties), usage.prompt_tokens,
-                usage.completion_tokens, cost_usd, resolved_model, invalid, request_hash, origin)
+                usage.completion_tokens, cost_usd, resolved_model, invalid, request_hash, origin,
+                provider_reported_charge_usd=billing.get("provider_reported_charge_usd"),
+                provider_reported_list_cost_usd=billing.get("provider_reported_list_cost_usd"),
+                provider_reported_allowance_usd=billing.get("provider_reported_allowance_usd"),
+                provider_billing_source=billing.get("provider_billing_source"))
 
 
 def checked_endpoint(base_url, local, protocol="chat"):
@@ -342,6 +390,7 @@ class ChatCompletionsProvider:
             raw_usage = {}
         if not isinstance(raw_usage, dict):
             raise ValueError("Invalid token usage")
+        billing = usage_billing(raw_usage)
         usage = TokenUsage.model_validate({
             "prompt_tokens": raw_usage.get("prompt_tokens", raw_usage.get("input_tokens")),
             "completion_tokens": raw_usage.get("completion_tokens", raw_usage.get("output_tokens")),
@@ -356,7 +405,8 @@ class ChatCompletionsProvider:
                         "resolved_model": data.get("model")}
             if self.api_key and self.api_key in canonical_json(response):
                 raise ProviderBlocked("model_response_contains_credential")
-            call = parse_response(response, usage.model_dump(), cost_usd=cost, request_hash=request_hash, origin="http")
+            call = parse_response(response, usage.model_dump() | billing, cost_usd=cost,
+                                  request_hash=request_hash, origin="http")
         except (ValueError, KeyError, TypeError, IndexError) as error:
             diagnostic = None
             if self.api_protocol == "responses":
@@ -367,13 +417,14 @@ class ChatCompletionsProvider:
                     diagnostic = {"response_status": status}
                     if reason in {"max_output_tokens", "content_filter"}:
                         diagnostic["incomplete_reason"] = reason
-            raise InvalidModelResponse(error, usage, cost, request_hash, diagnostic) from error
+            raise InvalidModelResponse(error, usage, cost, request_hash, diagnostic, billing) from error
         if self.cassette:
             if not exportable or not safe_input:
                 call.invalid.append({"key": None, "reason": "recording_requires_sanitized_dossier"})
             else:
                 try:
-                    self.cassette.write(self.model, self.prompt_version, request_hash, response, usage.model_dump(),
+                    self.cassette.write(self.model, self.prompt_version, request_hash, response,
+                                        usage.model_dump() | billing,
                                         provenance="recorded_http", cost_usd=cost, source_provider=self.version)
                 except (ProviderBlocked, OSError):
                     call.invalid.append({"key": None, "reason": "cassette_recording_failed"})

@@ -104,6 +104,17 @@ async def run_extraction(dossier, provider):
             "output_tokens": observation.output_tokens if observation else None,
             "cost_usd": observation.cost_usd if observation else None,
             "request_sha256": observation.request_hash if observation else None,
+            "response_origin": observation.response_origin if observation else None,
+            "provider_reported_charge_usd": (
+                observation.provider_reported_charge_usd if observation else None
+            ),
+            "provider_reported_list_cost_usd": (
+                observation.provider_reported_list_cost_usd if observation else None
+            ),
+            "provider_reported_allowance_usd": (
+                observation.provider_reported_allowance_usd if observation else None
+            ),
+            "provider_billing_source": observation.provider_billing_source if observation else None,
         })
         if invalid_response and invalid_response.diagnostic:
             attempts[-1]["provider_diagnostic"] = invalid_response.diagnostic
@@ -182,6 +193,17 @@ async def assess(dossier, knowledge, provider, *, verified=None, bind_proposals=
         observed = [item[key] for item in executed if item[key] is not None]
         complete_cost = key != "cost_usd" or len(observed) == len(executed)
         totals[key] = (sum(observed) if observed and complete_cost else None) if attempts else 0
+
+    def reported_total(key, origin):
+        matching = [item for item in executed if item["response_origin"] == origin]
+        if not matching or any(item[key] is None for item in matching):
+            return None
+        return sum(item[key] for item in matching)
+
+    http_billing_sources = {
+        item["provider_billing_source"] for item in executed
+        if item["response_origin"] == "http" and item["provider_billing_source"] is not None
+    }
     latest_request = next((item["request_sha256"] for item in reversed(executed) if item["request_sha256"]), None)
     runtime = {
         "input_sha256": digest(dossier.model_dump(mode="json")),
@@ -196,6 +218,20 @@ async def assess(dossier, knowledge, provider, *, verified=None, bind_proposals=
             else "configured_token_tariff" if isinstance(provider, ChatCompletionsProvider)
             else "offline"
         ) if totals["cost_usd"] is not None else "unknown",
+        "provider_reported_charge_usd": reported_total("provider_reported_charge_usd", "http"),
+        "recorded_provider_reported_charge_usd": reported_total("provider_reported_charge_usd", "recorded_http"),
+        "provider_reported_list_cost_usd": reported_total("provider_reported_list_cost_usd", "http"),
+        "provider_reported_allowance_usd": reported_total("provider_reported_allowance_usd", "http"),
+        "provider_billing_source": next(iter(http_billing_sources)) if len(http_billing_sources) == 1 else None,
+        "billing_evidence": (
+            "provider_reported"
+            if any(any(item[field] is not None for field in (
+                "provider_reported_charge_usd",
+                "provider_reported_list_cost_usd",
+                "provider_reported_allowance_usd",
+            )) for item in executed)
+            else "not_available"
+        ),
         "incremental_api_charge_usd": None,
         "attempt_details": attempts, "request_sha256": latest_request,
         "response_origin": call.response_origin if call else None,
