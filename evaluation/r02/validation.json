@@ -1,0 +1,13 @@
+{
+  "schema_version": "airce.r02-corpus-validation/1",
+  "status": "valid_draft_owner_review_pending",
+  "frozen": false,
+  "development_cases": 24,
+  "heldout_cases": 36,
+  "total_cases": 60,
+  "heldout_false_clearance_opportunities": 25,
+  "r01b_cases_reused": 0,
+  "rule_compatibility_failures": 0,
+  "legal_review_status": "pending",
+  "independent_label_review_status": "pending"
+}
