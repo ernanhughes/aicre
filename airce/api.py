@@ -4,11 +4,13 @@ import os
 import time
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from .contracts import Dossier, Draft, EvidenceRequest, ProviderSelection, Review, UseCase
@@ -85,6 +87,14 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None, pro
     @app.post("/use-cases", status_code=201)
     def new_use_case(body: UseCase, actor: Annotated[Actor, Depends(editor)]):
         return store.create_use_case(body.name, actor.subject)
+
+    @app.get("/use-cases")
+    def list_use_cases(actor: Annotated[Actor, Depends(authenticated)]):
+        return store.list_use_cases()
+
+    @app.get("/assessments")
+    def list_assessments(actor: Annotated[Actor, Depends(authenticated)]):
+        return store.list_assessments()
 
     @app.post("/use-cases/{use_case_id}/assessments", status_code=201)
     def new_assessment(use_case_id: str, body: Draft, actor: Annotated[Actor, Depends(editor)]):
@@ -212,6 +222,49 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None, pro
                 "SELECT count(*) FROM audit WHERE json_extract(payload, '$.details.requested_outcome_for_revision') IS NOT NULL"
             ).fetchone()[0]
         return summarize(assessments, events, active_sha)
+
+    frontend_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+    frontend_index = frontend_dist / "index.html"
+    repository_root = Path(__file__).resolve().parent.parent
+    documentation = repository_root / "docs"
+    r01b_evidence = repository_root / "evaluation" / "r01b"
+    if documentation.is_dir():
+        app.mount(
+            "/reference/docs",
+            StaticFiles(directory=documentation),
+            name="reference-docs",
+        )
+    if r01b_evidence.is_dir():
+        app.mount(
+            "/reference/r01b",
+            StaticFiles(directory=r01b_evidence),
+            name="r01b-evidence",
+        )
+
+    if frontend_index.is_file():
+        frontend_assets = frontend_dist / "assets"
+        if frontend_assets.is_dir():
+            app.mount(
+                "/app/assets",
+                StaticFiles(directory=frontend_assets),
+                name="frontend-assets",
+            )
+
+        @app.get("/", include_in_schema=False)
+        def frontend_root():
+            return RedirectResponse("/app/")
+
+        @app.get("/app", include_in_schema=False)
+        def frontend_redirect():
+            return RedirectResponse("/app/")
+
+        @app.get("/app/", include_in_schema=False)
+        def frontend_index_page():
+            return FileResponse(frontend_index)
+
+        @app.get("/app/{full_path:path}", include_in_schema=False)
+        def frontend_route(full_path: str):
+            return FileResponse(frontend_index)
 
     return app
 

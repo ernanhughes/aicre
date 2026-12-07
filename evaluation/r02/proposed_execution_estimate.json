@@ -1,0 +1,74 @@
+{
+  "schema_version": "airce.r02-execution-estimate/1",
+  "benchmark_id": "AIRCE-R02",
+  "status": "estimate_only_execution_blocked",
+  "prepared_date": "2026-12-07",
+  "heldout_dossier_sha256": "be11337b26217ef9600058f1e155ff6f1c8aa0b69abeedc66124a080c84424ef",
+  "scope": "Held-out set only: 36 cases × 3 repetitions × 2 models. Development inference is excluded.",
+  "live_model_requests": 216,
+  "policy_replays_per_response": [
+    "accept_all_grounded",
+    "oracle_review"
+  ],
+  "note": "One live extraction response is replayed through both policy workflows. Policy replay does not make an additional model request. Each held-out execution has its own cassette directory.",
+  "models": [
+    {
+      "model_id": "muse-spark-1.3-contributor",
+      "heldout_requests": 108,
+      "maximum_request_content_bytes": 6331,
+      "request_context_cap_bytes": 8000,
+      "input_token_estimate": "one token per UTF-8 byte plus 256 tokens per request; intentionally conservative",
+      "output_token_limit_per_request": 6500,
+      "cache_discount_applied": false,
+      "published_base_token_value_usd": 0.2082933,
+      "maximum_published_rate_multiplier": 1.0,
+      "conservative_token_value_usd": 0.2082933
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "heldout_requests": 108,
+      "maximum_request_content_bytes": 6331,
+      "request_context_cap_bytes": 8000,
+      "input_token_estimate": "one token per UTF-8 byte plus 256 tokens per request; intentionally conservative",
+      "output_token_limit_per_request": 6500,
+      "cache_discount_applied": false,
+      "published_base_token_value_usd": 1.83805578,
+      "maximum_published_rate_multiplier": 2.0,
+      "conservative_token_value_usd": 3.67611156
+    }
+  ],
+  "published_base_token_value_usd": 2.04634908,
+  "conservative_token_value_usd": 3.88440486,
+  "contingency_percent": 25.0,
+  "contingency_usd": 0.971101215,
+  "conservative_estimate_with_contingency_usd": 4.86,
+  "owner_authorized_limit_usd": 5.0,
+  "headroom_usd": 0.14,
+  "limit_check": "within_owner_limit",
+  "actual_provider_invoice_usd": null,
+  "actual_subscription_allowance_debit_usd": null,
+  "source_urls": {
+    "live_model_catalog": "https://opencode.ai/inference/go/v1/models",
+    "Go_entitlement_privacy_and_usage_terms": "https://opencode.ai/docs/console/go/",
+    "inference_usage_and_cost_fields": "https://opencode.ai/docs/console/api/inference"
+  },
+  "assumptions": [
+    "Only the 216 held-out extraction requests are budgeted; no separately metered development runs.",
+    "Every response is charged at the full 6,500-token output ceiling.",
+    "Every request input is costed as one token per UTF-8 byte plus the provider adapter's 256-token reserve.",
+    "No prompt-cache discount is applied.",
+    "DeepSeek V4 Pro is costed at twice its published base rate for the catalogued peak multiplier.",
+    "The 25% contingency is additional to the conservative rate calculation.",
+    "This is token-value exposure, not independently verified invoice expenditure.",
+    "The owner's USD 5 authorization does not verify provider entitlement or approve dossier disclosure."
+  ],
+  "unresolved_execution_gates": [
+    "Independent owner review and freeze of held-out labels.",
+    "Independent technical review of the frozen corpus and measurement configuration.",
+    "Written confirmation that the OpenCode Go workload terms permit AIRCE synthetic dossier extraction.",
+    "Confirmation of account-specific model entitlement and remaining allowance for both models.",
+    "Owner approval of Muse training disclosure and DeepSeek region/retention settings.",
+    "Separate run authorization against the frozen hashes."
+  ],
+  "configuration_sha256": "5a6ce43037cd3f1e2afdf0c431068e1b84e75202876e7bc9e9de7126c55f7926"
+}

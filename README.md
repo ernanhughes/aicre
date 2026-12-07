@@ -24,6 +24,26 @@ $server = Start-Job -ArgumentList $PWD.Path -ScriptBlock {
 
 Open [local API documentation](http://127.0.0.1:8000/docs) once startup completes. Use `Receive-Job $server -Keep` to see the startup log. The [API examples](docs/API.md) run in the same PowerShell session and cover structured intake and evidence requests. Use `Stop-Job $server` to stop the server. The default database is `airce.sqlite3`. Set `AIRCE_DB` before startup to choose another file. Without configured identities, the API denies access to data and workflow endpoints.
 
+## Workbench UI
+
+The React/TypeScript workbench runs separately during development and is served by FastAPI after a production build:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the Vite URL shown in the terminal. The development server proxies API requests to `http://127.0.0.1:8000`. To build the standalone UI into `frontend/dist` and serve it from the API, run:
+
+```powershell
+npm run build
+```
+
+Then open `http://127.0.0.1:8000/app/`. The recorded R01B cassette walk-through is available in read-only mode without an API token or provider traffic. Live workspace operations require an API token configured for an existing AIRCE role. The UI keeps that token in memory only; provider credentials remain server-side.
+
+For a bounded offline performance check with no model traffic, run `python -m evaluation.load_test --assessments 20` from the repository root. It uses an isolated temporary database and the fixture provider only.
+
 Run `python -m evaluation.demo_workflow` with the project environment to exercise synthetic cassette replay, source verification, a targeted evidence request, a new revision and authorised approval entirely offline. See [R01 configuration and verification](docs/enhancement/R01.md) for local and external OpenAI-compatible endpoints and the role-specific workflow.
 
 ## Evaluate

@@ -101,6 +101,41 @@ class Store:
             self.append(db, actor, "USE_CASE_CREATED", use_case_id=use_case_id, details={"name_sha256": fingerprint(name)})
         return {"id": use_case_id, "name": name}
 
+    def list_use_cases(self):
+        with self.transaction() as db:
+            rows = db.execute(
+                "SELECT u.id, u.name, count(a.id) AS assessment_count, "
+                "(SELECT latest.state FROM assessments AS latest WHERE latest.use_case_id=u.id "
+                "ORDER BY latest.revision DESC LIMIT 1) AS latest_assessment_state "
+                "FROM use_cases AS u LEFT JOIN assessments AS a ON a.use_case_id=u.id "
+                "GROUP BY u.id, u.name ORDER BY u.name COLLATE NOCASE, u.id"
+            )
+            return [dict(row) for row in rows]
+
+    def list_assessments(self):
+        with self.transaction() as db:
+            rows = db.execute(
+                "SELECT id, use_case_id, revision, state, result FROM assessments "
+                "ORDER BY use_case_id, revision DESC"
+            )
+            summaries = []
+            for row in rows:
+                result = json.loads(row["result"]) if row["result"] else None
+                summaries.append({
+                    "id": row["id"],
+                    "use_case_id": row["use_case_id"],
+                    "revision": row["revision"],
+                    "state": row["state"],
+                    "proposed_outcome": result.get("outcome") if result else None,
+                    "classification_deferred": (
+                        bool(result.get("classification_deferred", False)) if result else None
+                    ),
+                    "approved_outcome": (
+                        result.get("outcome") if result and row["state"] == "APPROVED" else None
+                    ),
+                })
+            return summaries
+
     def selected_provider(self):
         with self.transaction() as db:
             if not self.verify_in_transaction(db)["valid"]:

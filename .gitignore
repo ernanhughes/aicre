@@ -226,3 +226,6 @@ __marimo__/
 # AIRCE local state
 *.sqlite3-wal
 *.sqlite3-shm
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/

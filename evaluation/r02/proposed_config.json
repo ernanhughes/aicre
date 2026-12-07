@@ -1,0 +1,107 @@
+{
+  "schema_version": "airce.r02-proposed-config/1",
+  "benchmark_id": "AIRCE-R02",
+  "status": "proposal_not_frozen",
+  "shared": {
+    "prompt_version": "airce-extraction/2.1",
+    "rule_version": "airce-rules/1.3",
+    "regulatory_snapshot": "CELEX:02024R1689-20260727",
+    "regulatory_snapshot_sha256": "ec12867368faaef15d66a3dd8468e5f90b80dc187103837449b8c8e11b5bd613",
+    "response_format": "json_schema",
+    "output_field": "max_completion_tokens",
+    "context_bytes": 8000,
+    "output_tokens": 6500,
+    "timeout_seconds": 85,
+    "retries": 0,
+    "temperature": null,
+    "reasoning_effort": null,
+    "temperature_and_reasoning_note": "Provider defaults are retained; they must be confirmed and frozen for each model before held-out runs.",
+    "heldout_repetitions_per_model": 3,
+    "policy_evaluation": "Both policies use the same captured extraction response; no second live call.",
+    "development_live_runs_included": false
+  },
+  "frozen_artifacts": {
+    "source_bound_prompt_sha256": "fc5fcc8c4470d25bddf36fce1bac7f980725448a2f7b4503f1b989877e30bea1",
+    "rules_source_sha256": "255fccb581ae4c9d7c6c8dde4c1d2c0827aaf5e0138461b0fcff5add82bce330",
+    "api_source_sha256": "37136a8dbfebae59c93d57ef9a295778147a0aeb997b15a5e1526005d2337922",
+    "extraction_source_sha256": "5fcd70e296d6544d68c9760276be845a8eb7b73a864777dd0c7a92638b9e3aee",
+    "evidence_source_sha256": "1dd6bef5988d33b2b5880b8709e278460e28387d084ad24b95fc26a66fb3bb96",
+    "contracts_source_sha256": "9246f386f53eea3dd6549611061be905be1e0529a5d42ef4eb302d9c96d7c47c",
+    "store_source_sha256": "5038ac1e2470975b2621cf3db4e00ee981ff32b14241c272ee0d26eaa97dc048",
+    "requests_source_sha256": "d01ea444c20147ba569d815e3204ce25e48261347f487cf43610faed5940d401",
+    "model_records_source_sha256": "57440f4a6b672c8244c80ebc9c930d35020a00b0a723aa173c74ace2518f850c",
+    "providers_source_sha256": "a71a1ad6991bc08a7dc9afbf092d5c411f2515163e1149e48370b6b3a922e963",
+    "knowledge_source_sha256": "f3c3429c0c71bea9fd145e3e107f0c0a3356be1d34bb9ecf1d95a8633ace5482",
+    "regulatory_snapshot_sha256": "ec12867368faaef15d66a3dd8468e5f90b80dc187103837449b8c8e11b5bd613",
+    "evaluation_runner_sha256": "a447beb2bb04619d32a921f0f09424a717bd7b36f98e302469b1dd008e9a0d22",
+    "evaluation_metrics_sha256": "d539c2400cb5e702fb60cf8167f52914c2fa710b1b9f8508288cab36308872af",
+    "evaluation_plan_sha256": "2659cecfac9352514a6dd027d1941e4c50caf61f11b6e66445fa084b4fbb2b41",
+    "corpus_builder_sha256": "03aff72c33d434cc6914bf914c9e68b38d1d867efe43261176e92e7a61727a82",
+    "configuration_identity_sha256": "30c475591f5705bd9a58c0f8e7a89308f05a5e9ac964660e2b1f37eeb8852141",
+    "execution_gate_sha256": "19036c409c759c200fa9aaf0286ba06557f0b550953eeb7286c5f203b4d0e549",
+    "result_contracts_sha256": "13349b2e3ffe25be8ec5d17a5f160f1bd13f0af0ce4ea04da04c6f87c62a3232"
+  },
+  "models": [
+    {
+      "id": "muse-spark-1.3-contributor",
+      "display_name": "Muse Spark 1.3 Contributor",
+      "provider_id": "opencode-go",
+      "role": "economical_baseline",
+      "reference_strength_basis": "R01B live baseline; no claim of independent accuracy.",
+      "api_protocol": "responses",
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.2,
+      "peak_multiplier": 1.0,
+      "published_go_monthly_usage_usd": {
+        "go": 60,
+        "go-plus": 120,
+        "go-teams_per_member": 65
+      },
+      "training_on_prompts_and_completions": true,
+      "zero_data_retention": false,
+      "privacy_controls": [
+        "Workspace owner/admin must enable paid endpoints that train on request data.",
+        "Availability is region-limited."
+      ],
+      "model_catalog_url": "https://opencode.ai/inference/go/v1/models",
+      "availability_checked_date": "2026-12-07",
+      "availability": "present_in_authenticated_OpenCode_Go_model_list",
+      "account_specific_model_entitlement": "model_id_listed; account plan tier and remaining model allowance not confirmed"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "display_name": "DeepSeek V4 Pro",
+      "provider_id": "opencode-go",
+      "role": "stronger_reference_candidate",
+      "reference_strength_basis": "Listed by the provider as its flagship reasoning model; this is a vendor description, not an AIRCE-measured capability claim.",
+      "api_protocol": "chat",
+      "input_usd_per_million": 0.66,
+      "output_usd_per_million": 1.98,
+      "peak_multiplier": 2.0,
+      "published_go_monthly_usage_usd": {
+        "go": 15,
+        "go-plus": 60,
+        "go-teams_per_member": 20
+      },
+      "training_on_prompts_and_completions": false,
+      "zero_data_retention": true,
+      "privacy_controls": [
+        "The workspace must permit the Global region for this model.",
+        "The provider's published zero-retention arrangement is time-bounded and must be reconfirmed."
+      ],
+      "model_catalog_url": "https://opencode.ai/inference/go/v1/models",
+      "availability_checked_date": "2026-12-07",
+      "availability": "present_in_authenticated_OpenCode_Go_model_list",
+      "account_specific_model_entitlement": "model_id_listed; account plan tier and remaining model allowance not confirmed"
+    }
+  ],
+  "freeze_state": {
+    "owner_label_review": "pending",
+    "model_workload_entitlement": "unverified",
+    "data_disclosure_approval": "pending",
+    "independent_technical_review": "pending",
+    "heldout_freeze": false,
+    "paid_execution": false
+  },
+  "configuration_sha256": "5a6ce43037cd3f1e2afdf0c431068e1b84e75202876e7bc9e9de7126c55f7926"
+}

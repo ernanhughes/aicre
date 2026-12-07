@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Code",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "preflight",
+        "dispatch",
+        "response",
+        "parse",
+        "validation",
+        "replay",
+        "policy"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "policy": {
+      "anyOf": [
+        {
+          "enum": [
+            "accept_all_grounded",
+            "oracle_review"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Policy"
+    },
+    "attempt": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attempt"
+    },
+    "incomplete_response": {
+      "default": false,
+      "title": "Incomplete Response",
+      "type": "boolean"
+    },
+    "provider_diagnostic": {
+      "anyOf": [
+        {
+          "maxLength": 240,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Diagnostic"
+    },
+    "blocked_before_dispatch": {
+      "default": false,
+      "title": "Blocked Before Dispatch",
+      "type": "boolean"
+    },
+    "request_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Sha256"
+    }
+  },
+  "required": [
+    "code",
+    "stage"
+  ],
+  "title": "ExtractionFailureV1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

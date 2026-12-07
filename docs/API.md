@@ -10,6 +10,10 @@ $reviewer = @{ Authorization = "Bearer $env:AIRCE_REVIEWER_TOKEN" }
 $case = Invoke-RestMethod "$base/use-cases" -Method Post -Headers $editor `
   -ContentType 'application/json' -Body '{"name":"Recruitment ranking"}'
 
+# Read-only workspace inventory (available to any authenticated role).
+Invoke-RestMethod "$base/use-cases" -Headers $reviewer
+Invoke-RestMethod "$base/assessments" -Headers $reviewer
+
 $dossier = @{ description = 'Our EU-based employer uses AI to rank job applicants in recruitment. Ranking materially influences interview selection. It is not a product safety component or product. Article 2 exclusions and Article 5 practices were screened and found inapplicable.' }
 $draftBody = @{ dossier = $dossier } | ConvertTo-Json -Depth 10
 $draft = Invoke-RestMethod "$base/use-cases/$($case.id)/assessments" -Method Post `

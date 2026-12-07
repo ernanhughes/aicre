@@ -84,6 +84,56 @@ def test_only_authenticated_reviewer_can_approve(client):
     assert [event["actor"] for event in events if event["action"] == "APPROVED"] == ["reviewer-1"]
 
 
+def test_authenticated_inventory_lists_use_cases_and_redacted_assessment_summaries(client):
+    pending = draft(client)
+    completed = run(client, pending)
+
+    assert client.get("/use-cases").status_code == 401
+    assert client.get("/assessments").status_code == 401
+
+    use_cases = client.get("/use-cases", headers=EDITOR)
+    assessments = client.get("/assessments", headers=REVIEWER)
+    assert use_cases.status_code == assessments.status_code == 200
+    assert use_cases.json() == [{
+        "id": pending["use_case_id"],
+        "name": "Hiring workflow",
+        "assessment_count": 1,
+        "latest_assessment_state": "PENDING_REVIEW",
+    }]
+    assert assessments.json() == [{
+        "id": completed["id"],
+        "use_case_id": completed["use_case_id"],
+        "revision": 1,
+        "state": "PENDING_REVIEW",
+        "proposed_outcome": "HIGH_RISK",
+        "classification_deferred": False,
+        "approved_outcome": None,
+    }]
+    assert "dossier" not in assessments.json()[0]
+    assert client.get("/use-cases", headers=REVIEWER).json() == use_cases.json()
+
+
+def test_inventory_reports_real_empty_state_and_revision_counts(client):
+    assert client.get("/use-cases", headers=EDITOR).json() == []
+    assert client.get("/assessments", headers=EDITOR).json() == []
+
+    first = draft(client)
+    completed = run(client, first)
+    assert review(client, completed).status_code == 200
+    second = client.post(
+        f"/use-cases/{first['use_case_id']}/assessments",
+        headers=EDITOR,
+        json={"previous_assessment_id": first["id"], "dossier": {}},
+    ).json()
+    inventory = client.get("/use-cases", headers=EDITOR).json()
+    assessments = client.get("/assessments", headers=EDITOR).json()
+    assert inventory[0]["assessment_count"] == 2
+    assert inventory[0]["latest_assessment_state"] == "DRAFT"
+    assert [item["revision"] for item in assessments] == [2, 1]
+    assert assessments[0]["classification_deferred"] is None
+    assert assessments[1]["proposed_outcome"] == completed["result"]["outcome"]
+
+
 def test_concurrent_review_has_one_winner(client):
     pending = run(client, draft(client))
 

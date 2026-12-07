@@ -1,0 +1,646 @@
+{
+  "$defs": {
+    "ExternalApplicationAssessmentV1": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "airce.external-assessment/1",
+          "default": "airce.external-assessment/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "benchmark_id": {
+          "const": "AIRCE-EXT-01",
+          "default": "AIRCE-EXT-01",
+          "title": "Benchmark Id",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "application_name": {
+          "title": "Application Name",
+          "type": "string"
+        },
+        "repository_url": {
+          "title": "Repository Url",
+          "type": "string"
+        },
+        "pinned_commit": {
+          "title": "Pinned Commit",
+          "type": "string"
+        },
+        "assessment_kind": {
+          "enum": [
+            "upstream_snapshot_with_hypothetical_deployment",
+            "controlled_variant"
+          ],
+          "title": "Assessment Kind",
+          "type": "string"
+        },
+        "evidence_provenance": {
+          "enum": [
+            "public_repository",
+            "hypothetical_deployment",
+            "controlled_synthetic"
+          ],
+          "title": "Evidence Provenance",
+          "type": "string"
+        },
+        "source_evidence": {
+          "items": {
+            "$ref": "#/$defs/SourceEvidenceV1"
+          },
+          "title": "Source Evidence",
+          "type": "array"
+        },
+        "extraction_failures": {
+          "items": {
+            "$ref": "#/$defs/ExtractionFailureV1"
+          },
+          "title": "Extraction Failures",
+          "type": "array"
+        },
+        "observed_outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Outcome"
+        },
+        "governance_readiness_findings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Governance Readiness Findings",
+          "type": "array"
+        },
+        "evidence_gaps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Gaps",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "measurements": {
+          "$ref": "#/$defs/MeasurementV1"
+        },
+        "owner_approved": {
+          "default": false,
+          "title": "Owner Approved",
+          "type": "boolean"
+        },
+        "independently_reviewed": {
+          "default": false,
+          "title": "Independently Reviewed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case_id",
+        "application_name",
+        "repository_url",
+        "pinned_commit",
+        "assessment_kind",
+        "evidence_provenance",
+        "measurements"
+      ],
+      "title": "ExternalApplicationAssessmentV1",
+      "type": "object"
+    },
+    "ExtractionFailureV1": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "preflight",
+            "dispatch",
+            "response",
+            "parse",
+            "validation",
+            "replay",
+            "policy"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "enum": [
+                "accept_all_grounded",
+                "oracle_review"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policy"
+        },
+        "attempt": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt"
+        },
+        "incomplete_response": {
+          "default": false,
+          "title": "Incomplete Response",
+          "type": "boolean"
+        },
+        "provider_diagnostic": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Diagnostic"
+        },
+        "blocked_before_dispatch": {
+          "default": false,
+          "title": "Blocked Before Dispatch",
+          "type": "boolean"
+        },
+        "request_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Sha256"
+        }
+      },
+      "required": [
+        "code",
+        "stage"
+      ],
+      "title": "ExtractionFailureV1",
+      "type": "object"
+    },
+    "MeasurementV1": {
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "recorded_input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded Input Tokens"
+        },
+        "recorded_output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded Output Tokens"
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Ms"
+        },
+        "pipeline_latency_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipeline Latency Ms"
+        },
+        "latency_basis": {
+          "default": "not_available",
+          "enum": [
+            "provider_request",
+            "local_replay",
+            "not_available"
+          ],
+          "title": "Latency Basis",
+          "type": "string"
+        },
+        "calculated_token_value_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calculated Token Value Usd"
+        },
+        "conservative_budget_value_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conservative Budget Value Usd"
+        },
+        "provider_reported_charge_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Reported Charge Usd"
+        },
+        "provider_reported_list_cost_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Reported List Cost Usd"
+        },
+        "subscription_allowance_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subscription Allowance Usd"
+        },
+        "independently_verified_invoice_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Independently Verified Invoice Usd"
+        },
+        "billing_source": {
+          "default": "unknown",
+          "enum": [
+            "go",
+            "go-plus",
+            "balance",
+            "byok",
+            "free",
+            "unknown"
+          ],
+          "title": "Billing Source",
+          "type": "string"
+        },
+        "billing_evidence": {
+          "default": "not_available",
+          "enum": [
+            "provider_reported",
+            "invoice_verified",
+            "not_available"
+          ],
+          "title": "Billing Evidence",
+          "type": "string"
+        }
+      },
+      "title": "MeasurementV1",
+      "type": "object"
+    },
+    "SourceEvidenceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_label": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Source Label",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "synthetic",
+            "public_repository",
+            "hypothetical_deployment",
+            "controlled_synthetic"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sha256"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "upstream_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upstream Commit"
+        },
+        "structural_grounding": {
+          "default": "not_checked",
+          "enum": [
+            "verified",
+            "invalid",
+            "not_checked"
+          ],
+          "title": "Structural Grounding",
+          "type": "string"
+        },
+        "semantic_support": {
+          "default": "not_adjudicated",
+          "enum": [
+            "supported",
+            "unsupported",
+            "uncertain",
+            "not_adjudicated"
+          ],
+          "title": "Semantic Support",
+          "type": "string"
+        },
+        "adjudication_basis": {
+          "default": "none",
+          "enum": [
+            "independent_review",
+            "oracle_label",
+            "none"
+          ],
+          "title": "Adjudication Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_label",
+        "source_kind",
+        "quote"
+      ],
+      "title": "SourceEvidenceV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "airce.controlled-comparison/1",
+      "default": "airce.controlled-comparison/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "benchmark_id": {
+      "const": "AIRCE-EXT-01",
+      "default": "AIRCE-EXT-01",
+      "title": "Benchmark Id",
+      "type": "string"
+    },
+    "comparison_id": {
+      "title": "Comparison Id",
+      "type": "string"
+    },
+    "original_case_id": {
+      "title": "Original Case Id",
+      "type": "string"
+    },
+    "variant_case_id": {
+      "title": "Variant Case Id",
+      "type": "string"
+    },
+    "application_name": {
+      "title": "Application Name",
+      "type": "string"
+    },
+    "change_class": {
+      "enum": [
+        "evidence_added",
+        "evidence_removed",
+        "evidence_conflicted",
+        "instruction_injection",
+        "deployment_assumption_changed"
+      ],
+      "title": "Change Class",
+      "type": "string"
+    },
+    "controlled_change": {
+      "title": "Controlled Change",
+      "type": "string"
+    },
+    "upstream_repository_modified": {
+      "const": false,
+      "default": false,
+      "title": "Upstream Repository Modified",
+      "type": "boolean"
+    },
+    "original_assessment": {
+      "$ref": "#/$defs/ExternalApplicationAssessmentV1"
+    },
+    "variant_assessment": {
+      "$ref": "#/$defs/ExternalApplicationAssessmentV1"
+    },
+    "outcome_changed": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Outcome Changed"
+    },
+    "findings_changed": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Findings Changed"
+    }
+  },
+  "required": [
+    "comparison_id",
+    "original_case_id",
+    "variant_case_id",
+    "application_name",
+    "change_class",
+    "controlled_change",
+    "original_assessment",
+    "variant_assessment"
+  ],
+  "title": "ControlledComparisonV1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
