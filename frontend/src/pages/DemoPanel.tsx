@@ -51,7 +51,7 @@ export function DemoPanel({
       title="Demonstration mode"
       subtitle="Offline, loopback-only, isolated database. Fixture and recorded responses only; paid inference disabled."
       className="demo-panel"
-      action={<Badge tone="blue">Demo mode</Badge>}
+      action={<Badge tone="neutral">Offline demo</Badge>}
     >
       {!demoRoles ? (
         <div className="demo-start">
@@ -68,34 +68,50 @@ export function DemoPanel({
         </div>
       ) : (
         <div className="demo-roles">
-          <div className="demo-roles__heading">
-            <span>Explore the application as</span>
-            <Badge tone="good">Active: {activeRole ?? "none"}</Badge>
-          </div>
-          <div className="demo-roles__grid">
+          <div className="segmented" role="group" aria-label="Demonstration identity">
             {ROLES.map((item) => (
               <button
                 key={item.role}
-                className={`demo-role ${activeRole === item.role ? "demo-role--active" : ""}`}
+                type="button"
+                className={`segmented__item ${activeRole === item.role ? "segmented__item--active" : ""}`}
+                aria-pressed={activeRole === item.role}
                 onClick={() => onSwitchRole(item.role)}
               >
-                <strong>{item.label}</strong>
-                <small>{item.detail}</small>
+                {item.label}
               </button>
             ))}
           </div>
+          <p className="microcopy">
+            Active identity: <strong>{ROLES.find((item) => item.role === activeRole)?.label ?? "none"}</strong>
+            {" · "}
+            {ROLES.find((item) => item.role === activeRole)?.detail ?? "Select an identity to explore its permissions."}
+          </p>
           <div className="demo-actions">
-            <Button size="small" variant="secondary" icon="arrow" onClick={onTour}>
+            <Button size="small" variant="primary" icon="arrow" onClick={onTour}>
               Guided tour
             </Button>
-            <Button size="small" variant="quiet" icon="refresh" onClick={onResetDemo} disabled={demoBusy || !connected}>
+            <Button
+              size="small"
+              variant="secondary"
+              icon="refresh"
+              onClick={() => {
+                if (window.confirm("Reset the isolated demonstration database to its curated examples?")) {
+                  onResetDemo();
+                }
+              }}
+              disabled={demoBusy || !connected}
+            >
               Reset demo data
             </Button>
           </div>
-          <Notice tone="warning" title="Scripted identities, real enforcement">
-            Demo tokens are ephemeral and held in memory. Switching identity exercises the same
-            role checks as standard mode; an analyst still cannot approve their own verification.
-          </Notice>
+          <details className="demo-details">
+            <summary>How demo security works</summary>
+            <p className="microcopy">
+              Demo tokens are ephemeral and held in memory only. Switching identity exercises the
+              same backend role checks as standard mode; an analyst still cannot approve their own
+              verification. Reset affects only the isolated demonstration database.
+            </p>
+          </details>
         </div>
       )}
     </Panel>

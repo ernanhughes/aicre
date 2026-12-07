@@ -6671,3 +6671,97 @@ code {
     flex-direction: column;
   }
 }
+
+/* Demonstration panel: compact segmented identity selector reusing the
+   assessment-mode tab pattern, so demo controls match the product. */
+.demo-panel .segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  padding: 4px;
+  border: 1px solid #e5e8ee;
+  border-radius: 9px;
+  background: #eceff4;
+}
+
+.demo-panel .segmented__item {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #778294;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.demo-panel .segmented__item:hover {
+  color: #3d4960;
+}
+
+.demo-panel .segmented__item--active {
+  border-color: #e2e5eb;
+  background: #fff;
+  color: #3d4960;
+  box-shadow: 0 1px 3px rgb(22 33 55 / 5%);
+}
+
+.demo-panel .segmented__item:focus-visible {
+  outline: 2px solid #5b6cff;
+  outline-offset: 1px;
+}
+
+.demo-panel .demo-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.demo-panel .demo-details {
+  margin-top: 12px;
+}
+
+.demo-panel .demo-details > summary {
+  cursor: pointer;
+  color: #778294;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.guided-tour__body {
+  display: grid;
+  gap: 12px;
+}
+
+.guided-tour__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guided-tour__progress {
+  height: 4px;
+  border-radius: 99px;
+  background: #eceff4;
+  overflow: hidden;
+}
+
+.guided-tour__progress > i {
+  display: block;
+  height: 100%;
+  background: #5b6cff;
+}
+
+.guided-tour__note {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  color: #778294;
+}
