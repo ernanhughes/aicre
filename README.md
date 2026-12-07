@@ -1,70 +1,231 @@
-# AIRCE · AI Risk Classification & Evidence Workbench
+# AIRCE — AI Risk Classification & Evidence Workbench
 
-AIRCE is a standalone application for preparing and reviewing evidence-backed EU AI Act classifications. The preserved [interview baseline](docs/enhancement/BASELINE.md) and current [standalone release programme](docs/enhancement/PROGRAMME.md) record the original results and the work toward the Modulos follow-up.
+**From unstructured evidence to defensible AI governance decisions.**
 
-## Run locally
+AIRCE is a standalone follow-up implementation of the Modulos Senior AI
+Product Engineer practical exercise (Option B): *assess whether an AI use
+case is high-risk under the EU AI Act*. You describe an AI system in plain
+language; language-model intelligence proposes evidence-backed facts,
+deterministic rules derive the regulatory route, and authorised humans
+verify and approve — every step recorded, replayable, and auditable.
 
-Use Python 3.13 and PowerShell from the repository root.
+This project is an independent engineering demonstration. It is not
+affiliated with or endorsed by Modulos.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:AIRCE_EDITOR_TOKEN = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
-$env:AIRCE_REVIEWER_TOKEN = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
-$env:AIRCE_IDENTITIES = @{
-  'editor-demo' = @{ role = 'editor'; token = $env:AIRCE_EDITOR_TOKEN }
-  'reviewer-demo' = @{ role = 'reviewer'; token = $env:AIRCE_REVIEWER_TOKEN }
-} | ConvertTo-Json -Compress
-$server = Start-Job -ArgumentList $PWD.Path -ScriptBlock {
-  param($repo)
-  Set-Location -LiteralPath $repo
-  & .\.venv\Scripts\python.exe -m uvicorn airce.api:app_factory --factory --host 127.0.0.1 --port 8000
-}
+## Product preview
+
+![AIRCE overview — offline demonstration with one-click start](docs/screenshots/01-overview.png)
+
+A coherent governance product, not a dashboard: natural-language dossier
+intake, source-bound fact proposals, analyst verification, deterministic
+regulatory classification with legal citations, independent reviewer
+approval, evaluation, cost accounting, failure handling, and audit — all
+visible in one workbench, all qualification limits shown honestly.
+
+## Try it — one command, no API key
+
+```sh
+git clone https://github.com/ernanhughes/aicre.git
+cd aicre
+docker compose up --build
 ```
 
-Open [local API documentation](http://127.0.0.1:8000/docs) once startup completes. Use `Receive-Job $server -Keep` to see the startup log. The [API examples](docs/API.md) run in the same PowerShell session and cover structured intake and evidence requests. Use `Stop-Job $server` to stop the server. The default database is `airce.sqlite3`. Set `AIRCE_DB` before startup to choose another file. Without configured identities, the API denies access to data and workflow endpoints.
+Then open **http://127.0.0.1:8000/app/** and press **Start Demonstration**.
+The offline demo seeds itself: temporary identities (Editor, Analyst,
+Reviewer, Administrator), three curated example cases, and recorded model
+responses. Paid inference is disabled; no credentials leave your machine.
 
-## Workbench UI
+Without Docker: `./start-demo.sh` (or `.\start-demo.ps1` on Windows) with
+Python 3.13 and Node.js 22 installed. Details: [Quick start](docs/help/quickstart.md) ·
+[Docker installation](docs/help/docker.md) · [Troubleshooting](docs/help/deployment.md#troubleshooting).
 
-The React/TypeScript workbench runs separately during development and is served by FastAPI after a production build:
+## Guided walkthrough
 
-```powershell
-cd frontend
-npm ci
-npm run dev
+### 1 · Register an AI system and create a use case
+
+![Assessment inventory with three preloaded demo cases](docs/screenshots/02-assessments.png)
+
+*Problem:* governance starts with messy reality — a deployment someone
+describes in words. *AIRCE's answer:* a use-case inventory where each
+revision stores an immutable natural-language dossier plus supplied
+evidence. The demo ships three curated cases: a runnable draft, an
+abstention awaiting evidence, and an approved HIGH_RISK example.
+
+### 2 · Submit natural-language evidence
+
+![Submitted dossier with data-policy boundary](docs/screenshots/03-assessment-detail.png)
+
+*Problem:* free text hides the facts that determine the legal route.
+*AIRCE's answer:* the dossier carries a data-policy boundary
+(`local_only` vs reviewed `sanitized_external`). Nothing is inferred from
+silence — unknown facts stay unknown.
+
+### 3 · AI proposes source-bound facts; humans verify
+
+![Deterministic classification trace with resolved citations](docs/screenshots/04-classification-trace.png)
+
+*Problem:* language models hallucinate. *AIRCE's answer:* every proposal
+must quote a verbatim excerpt at a declared source; mismatched sources are
+rejected, and an analyst must accept or reject each proposal before any
+classification runs. Exact excerpt matching is structural grounding, not
+semantic proof — the UI says so explicitly.
+
+### 4 · Deterministic regulatory reasoning
+
+The trace above shows the versioned rule evaluation: scope → Article 5
+screening → Annex I/III routing → Article 6(3) conditions, each step
+resolved to pinned consolidated-regulation provisions. The model never
+classifies; the rules do, reproducibly (`POST /assessments/{id}/replay`
+reproduces any completed classification).
+
+### 5 · Independent human review and audit
+
+A reviewer subject distinct from the draft contributors approves or
+rejects with a rationale; the append-only audit chain verifies end to end.
+Analysts cannot approve their own verification — the API enforces it, and
+the demo lets you try (it refuses with 403).
+
+### 6 · External project assessments — prepared, not pretended
+
+![External projects with pinned revisions and controlled variants](docs/screenshots/07-external-projects.png)
+
+AIInterview, CandidLens and OfferPilot are pinned to exact commits with
+repository evidence, hypothetical deployment assumptions and controlled
+variants. Status: **prepared, awaiting owner review and freeze**. Missing
+public evidence is never presented as a deficiency, and no verdicts are
+invented. See [External project assessments](docs/help/external-projects.md).
+
+### 7 · Evaluation Lab — quality measured, gaps admitted
+
+![Evaluation Lab with regression, development matches and blocked held-out](docs/screenshots/05-evaluation-lab.png)
+
+- Rule-engine regression: **28/28** (developer-authored structured corpus).
+- Live development extraction (Muse Spark): **21/24** decisive facts; the
+  contradiction failure and its bounded rerun are preserved as evidence.
+- Held-out evaluation (36 cases): **blocked** — labels await independent
+  review and freeze. No unmeasured accuracy is reported.
+- Independent legal and production accuracy: **unmeasured**.
+
+### 8 · Cost Explorer — intelligence economics
+
+![Cost ledger separating calculated value from invoice spend](docs/screenshots/06-cost-explorer.png)
+
+Seven recorded development requests total **$0.00551 of calculated token
+value** — tariff arithmetic, explicitly not invoice expenditure (provider
+billing was never observed; subscription allowance never verified). The
+budget planner scopes the proposed 216-request held-out run ($4.86
+conservative) and cannot launchInference.
+
+### 9 · Engineering accountability
+
+![Engineering lineage, corrections and qualifications](docs/screenshots/09-engineering.png)
+
+Every correction links to evidence: invalid source identifiers rejected,
+malformed responses contained, output exhaustion preserved as diagnostics,
+budget enforcement tested, reviewer separation enforced — each with its
+regression test and review record. The independent R02 label review
+returned *changes requested*; its findings are tracked, not hidden.
+
+### 10 · Operations and failure recovery
+
+![Failure laboratory and offline load probe](docs/screenshots/10-operations.png)
+
+A failure laboratory documents ten scenarios (provider outage, malformed
+responses, invented references, budget exhaustion, contradictory evidence,
+…) with the expected safe response and the existing test or artifact that
+proves it. Fault injection, if ever exercised, is restricted to disposable
+databases. A bounded offline load probe (`python -m evaluation.load_test`)
+measures the deterministic path — local results only, never extrapolated.
+
+### 11 · Security and human authority
+
+![Security controls, disclosure boundary and integrity limits](docs/screenshots/08-security-audit.png)
+
+Role matrix with server-side enforcement, separation of duties, provider
+disclosure policy, secret handling (keys never reach the browser),
+injection resistance (untrusted text is data, never instruction), and audit
+verification — alongside explicitly unqualified controls: tenant
+isolation, audit anchoring, and production identity are **not implemented**.
+
+## Architecture
+
+The governing principle: **intelligence proposes, evidence supports, rules
+determine, authorised humans approve.**
+
+```mermaid
+flowchart LR
+    U[React workbench] -->|dossier + evidence| A[FastAPI API]
+    A --> P{Provider: fixture / cassette / loopback / external}
+    P -->|verbatim quotes| V[Evidence validation]
+    V -->|analyst-verified facts| R[Deterministic rules]
+    R -->|proposal + citations| H[Reviewer approval]
+    H --> S[(SQLite audit ledger)]
+    S --> M[Reviewer metrics]
 ```
 
-Open the Vite URL shown in the terminal. The development server proxies API requests to `http://127.0.0.1:8000`. To build the standalone UI into `frontend/dist` and serve it from the API, run:
+The frontend never calls a model; credentials stay server-side. The
+offline demo runs fixture/cassette providers only. Details:
+[Architecture](docs/help/architecture.md) · [Backend and database](docs/help/backend-database.md).
 
-```powershell
-npm run build
-```
+## Verification results
 
-Then open `http://127.0.0.1:8000/app/`. The recorded R01B cassette walk-through is available in read-only mode without an API token or provider traffic. Live workspace operations require an API token configured for an existing AIRCE role. The UI keeps that token in memory only; provider credentials remain server-side.
+Measured 2026-12-07 on `main`, all offline unless stated:
 
-For a bounded offline performance check with no model traffic, run `python -m evaluation.load_test --assessments 20` from the repository root. It uses an isolated temporary database and the fixture provider only.
-
-Run `python -m evaluation.demo_workflow` with the project environment to exercise synthetic cassette replay, source verification, a targeted evidence request, a new revision and authorised approval entirely offline. See [R01 configuration and verification](docs/enhancement/R01.md) for local and external OpenAI-compatible endpoints and the role-specific workflow.
-
-## Evaluate
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q --junitxml="$env:TEMP/airce-junit.xml"
-.\.venv\Scripts\python.exe -m evaluation.run --junit "$env:TEMP/airce-junit.xml"
-```
-
-The evaluator writes [results.json](evaluation/results.json) and returns nonzero if a measured gate fails. Use `--output` to write a separate report. The evaluation uses a [separate synthetic corpus](evaluation/corpus.json), with developer-authored labels. Timings cover the local assessment pipeline. Real-world legal accuracy requires independent adjudication.
-
-## Documentation and evidence
-
-| Topic | Repository references |
+| Check | Result |
 | --- | --- |
-| Interview submission and measured results | [Interview report](INTERVIEW.md), [evaluation results](evaluation/results.json), [synthetic corpus](evaluation/corpus.json) |
-| Interpretation, determination and reviewer authority | [Architecture and replay](docs/ARCHITECTURE.md), [API examples](docs/API.md) |
-| Supported legal routes and application dates | [Regulatory coverage](docs/REGULATORY.md), [pinned coverage manifest](airce/regulatory.json) |
-| Metrics, release gates and incident response | [Production monitoring and strategy](docs/PRODUCTION.md) |
-| Public Modulos discovery and read-only calls | [Live MCP transcript with schemas, requests and responses](docs/modulos-mcp.json) |
-| Implementation corrections and remaining limits | [Engineering review](docs/ENGINEERING_REVIEW.md), [test suite](tests/test_airce.py) |
-| Standalone release and current evidence | [Release programme](docs/enhancement/PROGRAMME.md), [R01 review packet](docs/enhancement/R01.md), [provider qualification](docs/enhancement/PROVIDERS.md), [owner review queue](docs/review_queue.md) |
-| R02 and release handoffs | [Owner label-review packet](evaluation/r02/OWNER_REVIEW_PACKET.md), [prepared result status](evaluation/r02/results.json), [cost estimate](evaluation/r02/proposed_execution_estimate.json), [versioned result contracts](evaluation/contracts/v1/), [R02 report](docs/enhancement/R02.md), [R03 governance handoff](docs/enhancement/R03_HANDOFF.md), [R04 frontend handoff](docs/enhancement/R04_HANDOFF.md) |
-| External open-source benchmark | [Prepared cases, controlled variants and execution gates](docs/EXTERNAL_ASSESSMENT_REPORT.md) |
+| Backend tests | 89 passed |
+| Frontend tests | 10 passed |
+| Deterministic rule regression (28 structured cases) | 28/28 |
+| Browser workflow (dossier → run → approve → audit) | Verified live |
+| Live development extraction (Muse Spark, 6 cases) | 21/24 decisive facts |
+| Offline cassette replay | Verified, no model traffic |
+| Docker image build (`airce:demo`, 235 MB) | Verified from clean context |
+| Demo container (healthy, non-root, auth enforced) | Verified in-container |
+| Host→container browser path | Verified after bind fix |
+| External benchmark (10 scenarios) | Prepared only, 0 runs |
+| Held-out evaluation (216 planned requests) | Blocked, 0 runs, $0 spent |
+| Independent legal / production accuracy | Unmeasured |
+
+Passing software tests are not presented as proof of regulatory accuracy.
+Docker host-port verification initially failed in this environment due to
+an app bug (uvicorn bound to container-loopback, which Docker-forwarded
+traffic never reaches); after the fix, host access is verified. The
+earlier Docker Desktop suspicion was incorrect — recorded here honestly.
+
+## Engineering capability index
+
+| Theme | Where to see it |
+| --- | --- |
+| End-to-end product engineering | Assessments walkthrough above; [workflow](docs/help/assessment-workflow.md) |
+| LLM evaluation | [Evaluation Lab](docs/help/evaluation-lab.md); 21/24 with preserved failures |
+| Intelligence economics | [Cost Explorer](docs/help/cost-explorer.md); $0.00551 measured |
+| Coding-agent accountability | [Engineering](docs/help/agent-accountability.md); ledger + review queue |
+| Backend architecture | [Architecture](docs/help/architecture.md); FastAPI + SQLite, versioned rules |
+| Performance | Offline load probe; local p50/p95 only, never extrapolated |
+| Regulatory workflows | Dossier → verification → trace → approval; [classification](docs/help/regulatory-classification.md) |
+| Failure diagnosis and recovery | [Failure recovery](docs/help/failure-recovery.md); 10-scenario lab |
+| Infrastructure and deployment | [Deployment](docs/help/deployment.md); Docker verified, Postgres pending |
+| Security and human authority | [Security](docs/help/security-boundaries.md); enforced separation of duties |
+
+## Known limitations
+
+- Demo only: fixture/cassette intelligence, SQLite, no tenant isolation,
+  no audit anchoring, no production identity, no Postgres backend.
+- R02 held-out labels are developer-authored proposals awaiting
+  independent review — the independent reviewer requested changes; nothing
+  is frozen and no comparative claims are made.
+- EXT-01 verdicts do not exist; public-evidence gaps are not findings.
+- Calculated token values are not invoices; subscription and billing
+  figures were never observed.
+- No production regulatory qualification is claimed.
+
+## Documentation
+
+- [Help center](docs/help/) — task-oriented product manual (also served
+  in-app and packaged for the Wiki).
+- [API examples](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) ·
+  [Regulatory coverage](docs/REGULATORY.md) · [Production strategy](docs/PRODUCTION.md)
+- [R01 review packet](docs/enhancement/R01.md) · [R01B evidence](docs/enhancement/R01B.md) ·
+  [R02 gate](docs/enhancement/R02.md) · [R04B qualification](docs/enhancement/R04B_PRODUCT_QUALIFICATION.md)
+- [Email presentation](docs/submission/modulos-presentation.html) ·
+  [PDF brochure](docs/submission/AIRCE-Product-Overview.pdf)

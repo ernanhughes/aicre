@@ -6765,3 +6765,77 @@ code {
   margin-top: 12px;
   color: #778294;
 }
+
+.help-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.help-group {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.help-group__label {
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #778294;
+}
+
+.help-topic {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #3d4960;
+  cursor: pointer;
+  font-size: 9px;
+  text-align: left;
+  width: 100%;
+}
+
+.help-topic:hover {
+  background: #f0f1f5;
+}
+
+.help-topic--active {
+  border-color: #e2e5eb;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(22 33 55 / 5%);
+}
+
+.help-article {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #e5e8ee;
+  border-radius: 6px;
+  background: #f8f9fb;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1.6;
+  color: #3d4960;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.help-footer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .help-layout {
+    grid-template-columns: 1fr;
+  }
+}

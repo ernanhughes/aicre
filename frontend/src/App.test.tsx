@@ -81,6 +81,14 @@ describe("AIRCE standalone workbench", () => {
     expect(screen.getByText("Proposal only — no R02 execution")).toBeTruthy();
   });
 
+  it("opens offline help rendered as plain text", async () => {
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("# Help home", { status: 200 }));
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Help" }));
+    expect(await screen.findByText("Help home", { selector: "h2" })).toBeTruthy();
+    expect(fetch).toHaveBeenCalledWith(expect.stringContaining("/reference/docs/help/index.md"), expect.anything());
+  });
+
   it("leaves Q10 unassigned in the engineering index", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Engineering" }));

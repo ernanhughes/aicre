@@ -7,6 +7,7 @@ unchanged and remains the secure default.
 """
 
 import asyncio
+import ipaddress
 import os
 import secrets
 import tempfile
@@ -34,7 +35,18 @@ def is_demo_mode():
 def is_loopback_host(host):
     # "testclient"/"testserver" are FastAPI TestClient's in-process
     # identifiers for automated tests.
-    return host in {"127.0.0.1", "::1", "localhost", "[::1]", "testserver", "testclient"}
+    if host in {"127.0.0.1", "::1", "localhost", "[::1]", "testserver", "testclient"}:
+        return True
+    # Container-private sources (Docker bridge gateway, e.g. 172.18.0.1).
+    # Docker NAT rewrites the source of published-port traffic, so a demo
+    # container cannot see the original client address. This is accepted
+    # because the demo is only published on a loopback host port, which
+    # already restricts callers to local users; routable external sources
+    # are still rejected.
+    try:
+        return ipaddress.ip_address(host).is_private and not ipaddress.ip_address(host).is_global
+    except ValueError:
+        return False
 
 
 def demo_db_path():

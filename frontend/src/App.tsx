@@ -25,6 +25,7 @@ import { EngineeringPage } from "./pages/Engineering";
 import { OperationsPage } from "./pages/Operations";
 import { SecurityAuditPage } from "./pages/SecurityAudit";
 import { SettingsPage } from "./pages/Settings";
+import { HelpPage } from "./pages/Help";
 
 interface NavigationItem {
   id: PageId;
@@ -42,6 +43,7 @@ const navigation: NavigationItem[] = [
   { id: "operations", label: "Operations", icon: "operations" },
   { id: "security", label: "Security & Audit", icon: "security" },
   { id: "settings", label: "Settings", icon: "settings" },
+  { id: "help", label: "Help", icon: "book" },
 ];
 
 const pageCopy: Record<PageId, { eyebrow: string; title: string; description: string }> = {
@@ -89,6 +91,11 @@ const pageCopy: Record<PageId, { eyebrow: string; title: string; description: st
     eyebrow: "AIRCE · Provider configuration",
     title: "Settings",
     description: "Inspect server-configured provider profiles. Credentials remain on the server.",
+  },
+  help: {
+    eyebrow: "AIRCE · Help",
+    title: "Help",
+    description: "The packaged product manual. Works offline; rendered as plain text, never executed.",
   },
 };
 
@@ -442,6 +449,7 @@ function App() {
               onToast={(message, tone = "good") => setToast({ message, tone })}
             />
           )}
+          {page === "help" && <HelpPage />}
         </main>
         <footer className="main-footer">
           <span>AIRCE engineering demonstration · historical evidence remains labelled</span>

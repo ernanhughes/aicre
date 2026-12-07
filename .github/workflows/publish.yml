@@ -1,0 +1,30 @@
+# Publish AIRCE demo images to GHCR. MANUAL dispatch only — creating this
+# file publishes nothing. Owner approval = explicitly running it.
+name: publish
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type PUBLISH to confirm a public image release'
+        required: true
+jobs:
+  publish:
+    if: inputs.confirm == 'PUBLISH'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: echo "IMAGE_TAG=ghcr.io/${{ github.repository }}:demo-$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+      - run: docker compose build
+      - run: |
+          docker tag airce-demo "$IMAGE_TAG"
+          docker push "$IMAGE_TAG"
+          echo "Published $IMAGE_TAG (demo only, not a production release)"

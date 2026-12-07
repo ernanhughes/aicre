@@ -32,6 +32,10 @@ COPY --from=frontend /build/frontend/dist ./frontend/dist
 RUN chown -R airce:airce /app
 USER airce
 EXPOSE 8000
+# NOTE: uvicorn must bind 0.0.0.0 *inside* the container: Docker forwards
+# host traffic to the container's eth0 address, which a 127.0.0.1-bound
+# socket never receives. Host exposure stays loopback-only because compose
+# publishes 127.0.0.1:8000 -> 8000.
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"
-CMD ["python", "-m", "uvicorn", "airce.api:app_factory", "--factory", "--host", "127.0.0.1", "--port", "8000"]
+CMD ["python", "-m", "uvicorn", "airce.api:app_factory", "--factory", "--host", "0.0.0.0", "--port", "8000"]

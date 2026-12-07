@@ -164,4 +164,5 @@ export type PageId =
   | "engineering"
   | "operations"
   | "security"
-  | "settings";
+  | "settings"
+  | "help";
