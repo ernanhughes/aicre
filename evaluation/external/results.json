@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "benchmark": "AIRCE-EXT-01",
+  "status": "pending_owner_review_and_execution",
+  "frozen": false,
+  "reason": "The evidence dossiers and provisional expectations await owner review and freeze. The extraction and assessment interfaces must be qualified before the benchmark run.",
+  "upstream_code_executed": false,
+  "airce_benchmark_executed": false,
+  "paid_model_execution": false,
+  "case_runs": [],
+  "metrics": null,
+  "governance_readiness_findings": [],
+  "approved_classifications": []
+}

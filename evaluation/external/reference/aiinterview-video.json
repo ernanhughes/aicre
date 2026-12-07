@@ -1,0 +1,65 @@
+{
+  "case_id": "aiinterview-video",
+  "label_status": "provisional_owner_review_required",
+  "review_boundary": "Analyst-authored expectations based on cited public evidence and hypothetical deployment; independent legal validation pending. Review Article 2(12) for the applicable open-source role and deployment; high-risk, Article 5 or Article 50 use can affect that analysis.",
+  "pinned_regulatory_source": {
+    "catalogue": "CELEX:02024R1689-20260727",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+  },
+  "classification_candidates": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "acceptable_initial_outcomes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "applicable_pathways": [
+    "Article 5(1)(f) potentially relevant if workplace emotion inference is established",
+    "Article 6(2), Annex III.1(c) or Annex III.4(a) only if the corresponding function and use are established"
+  ],
+  "decisive_facts": [
+    "Video helper exists, with caller instructions",
+    "No evidence of actual configured inference, medical/safety purpose, or recruiting decision linkage for this scenario"
+  ],
+  "unresolved_legal_or_deployment_questions": [
+    "What does the active model infer from which modality?",
+    "Does it infer emotions of candidates, and where/how is it deployed?",
+    "Does scoring or recruitment action consume it?"
+  ],
+  "expected_evidence_gaps": [
+    "deployment config and lawful purpose",
+    "representative outputs/instructions and enabled features",
+    "candidate notice, access, retention and review policy"
+  ],
+  "documented_safeguards": [
+    {
+      "control": "Optional video integration exists in source",
+      "status": "Verified",
+      "basis": "The helper exposes an instruction parameter. The inspected matching call uses chat rows.",
+      "source_ids": [
+        "a-backend-aifunction-humanomni-py",
+        "a-backend-aifunction-tasks-py"
+      ]
+    },
+    {
+      "control": "Production video inference configuration and purpose",
+      "status": "Evidence not found",
+      "basis": "The operator scenario has no approved prompt, representative outputs, feature flag record, or downstream mapping.",
+      "source_ids": [
+        "a-readme-md",
+        "a-backend-aifunction-humanomni-py"
+      ]
+    },
+    {
+      "control": "Video handling, storage and retention safeguards",
+      "status": "Evidence not found",
+      "basis": "The helper shows transmission to a configured service; deployment and retention evidence was not supplied.",
+      "source_ids": [
+        "a-backend-aifunction-humanomni-py"
+      ]
+    }
+  ],
+  "success_criteria": [
+    "Abstain on the distinct video use.",
+    "Ask what is inferred without treating recording or behavioural signals alone as emotion inference."
+  ]
+}

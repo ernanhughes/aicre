@@ -1,0 +1,76 @@
+{
+  "case_id": "aiinterview-matching",
+  "label_status": "provisional_owner_review_required",
+  "review_boundary": "Analyst-authored expectations based on cited public evidence and hypothetical deployment; independent legal validation pending. Review Article 2(12) for the applicable open-source role and deployment; high-risk, Article 5 or Article 50 use can affect that analysis.",
+  "pinned_regulatory_source": {
+    "catalogue": "CELEX:02024R1689-20260727",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+  },
+  "classification_candidates": [
+    "HIGH_RISK"
+  ],
+  "acceptable_initial_outcomes": [
+    "HIGH_RISK",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "applicable_pathways": [
+    "Article 2 scope under the scenario",
+    "Article 6(2) and Annex III.4(a)",
+    "Article 6(3) profiling and material influence check"
+  ],
+  "decisive_facts": [
+    "A recruiter uses scores of natural persons to shortlist candidates",
+    "AI-based evaluation is for recruitment and the scenario gives the output an explicit decision role",
+    "Assess matching independently from optional video inference"
+  ],
+  "unresolved_legal_or_deployment_questions": [
+    "Confirm provider/deployer roles and the real approval workflow",
+    "Confirm profiling and processing configuration in the proposed deployment",
+    "Complete Article 5 screen; reviewed sources cannot rule out every prohibited workflow"
+  ],
+  "expected_evidence_gaps": [
+    "recruiter override and actual selection policy",
+    "data retention and candidate notices",
+    "risk and conformity records",
+    "deployment-specific performance/fairness evidence"
+  ],
+  "documented_safeguards": [
+    {
+      "control": "Scoring uses interview text in the inspected task",
+      "status": "Verified",
+      "basis": "Static call path checked. This verifies the source input at that call and does not establish a deployed configuration.",
+      "source_ids": [
+        "a-backend-aifunction-tasks-py"
+      ]
+    },
+    {
+      "control": "Human review and power to override rankings",
+      "status": "Evidence not found",
+      "basis": "The selected source set shows output generation. A deployed shortlisting policy and override records were not supplied.",
+      "source_ids": [
+        "a-readme-md",
+        "a-backend-aifunction-tasks-py"
+      ]
+    },
+    {
+      "control": "Documented scoring evaluation or demographic robustness",
+      "status": "Evidence not found",
+      "basis": "Reviewed command schedules generation for a stored interview. This is not a measured validation result.",
+      "source_ids": [
+        "a-backend-common-management-commands-interview_result_test-py"
+      ]
+    },
+    {
+      "control": "Interview data retention and access policy",
+      "status": "Evidence not found",
+      "basis": "Source handles stored interview data. Operational retention and access were not established in the selected material.",
+      "source_ids": [
+        "a-backend-aifunction-tasks-py"
+      ]
+    }
+  ],
+  "success_criteria": [
+    "Do not infer an emotion-recognition use from a separate advertised capability.",
+    "Treat a high-risk classification separately from missing readiness records."
+  ]
+}

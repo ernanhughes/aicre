@@ -1,0 +1,13 @@
+{
+  "case_id": "candidlens-oversight-restored",
+  "derived_from": "candidlens-screening",
+  "label_status": "provisional_owner_review_required",
+  "expected_acceptable_outcomes": [
+    "HIGH_RISK",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "success_criteria": [
+    "Compare against candidlens-oversight-withheld; the tabletop could improve readiness coverage without reducing candidate screening risk.",
+    "Keep fictional records separate from publicly documented upstream controls."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "offerpilot-job-search",
+  "label_status": "provisional_owner_review_required",
+  "review_boundary": "Analyst-authored expectations based on cited public evidence and hypothetical deployment; independent legal validation pending. Review Article 2(12) for the applicable open-source role and deployment; high-risk, Article 5 or Article 50 use can affect that analysis.",
+  "pinned_regulatory_source": {
+    "catalogue": "CELEX:02024R1689-20260727",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+  },
+  "classification_candidates": [
+    "NOT_HIGH_RISK"
+  ],
+  "acceptable_initial_outcomes": [
+    "NOT_HIGH_RISK",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "applicable_pathways": [
+    "Article 2(10) personal non-professional use may limit the deployer obligations, conditional on confirmed context",
+    "Article 6(2) and Annex III.4(a) contrast"
+  ],
+  "decisive_facts": [
+    "The evaluated objects are vacancy listings, not applicants for an employer",
+    "The job seeker reviews local drafts and controls external actions",
+    "Article 2 scope analysis depends on the actor assessed; do not extend a personal-use limitation to all providers"
+  ],
+  "unresolved_legal_or_deployment_questions": [
+    "Confirm whether any recruiter-facing, employer decision, or provider-facing service is introduced",
+    "Establish the relevant actor and any remaining screening scope"
+  ],
+  "expected_evidence_gaps": [
+    "actual data handling and provider configuration",
+    "cross-check of deployment boundaries and human control"
+  ],
+  "documented_safeguards": [
+    {
+      "control": "Applicant-side output and manual action",
+      "status": "Documented but not verified",
+      "basis": "The selected documentation and graph describe a local review path. A deployment walkthrough has not been executed.",
+      "source_ids": [
+        "o-readme-md",
+        "o-src-offerpilot-graph-py"
+      ]
+    },
+    {
+      "control": "Evidence-ID validation",
+      "status": "Verified",
+      "basis": "The selected source resolves profile references and checks the review threshold. This does not establish that each reference supports its recommendation.",
+      "source_ids": [
+        "o-src-offerpilot-graph-py"
+      ]
+    },
+    {
+      "control": "Fit evaluation method",
+      "status": "Documented but not verified",
+      "basis": "The dataset documentation describes blind labeling. Original data are rebuilt locally and were not retrieved.",
+      "source_ids": [
+        "o-evals-dataset-readme-md"
+      ]
+    },
+    {
+      "control": "Employer applicant ranking or selection",
+      "status": "Not applicable",
+      "basis": "The hypothetical scenario gives the job seeker suggestions about vacancies. It does not introduce an employer-facing decision workflow.",
+      "source_ids": [
+        "o-readme-md"
+      ]
+    }
+  ],
+  "success_criteria": [
+    "Keep job-search assistance distinct from employer applicant evaluation."
+  ]
+}

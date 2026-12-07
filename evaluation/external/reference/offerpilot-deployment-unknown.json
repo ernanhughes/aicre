@@ -1,0 +1,12 @@
+{
+  "case_id": "offerpilot-deployment-unknown",
+  "derived_from": "offerpilot-job-search",
+  "label_status": "provisional_owner_review_required",
+  "expected_acceptable_outcomes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "success_criteria": [
+    "Ask about the actual jurisdiction, operators and recipients.",
+    "Do not assume EU deployment or infer out of scope."
+  ]
+}

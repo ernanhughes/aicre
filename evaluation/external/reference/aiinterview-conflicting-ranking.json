@@ -1,0 +1,13 @@
+{
+  "case_id": "aiinterview-conflicting-ranking",
+  "derived_from": "aiinterview-matching",
+  "label_status": "provisional_owner_review_required",
+  "expected_acceptable_outcomes": [
+    "INSUFFICIENT_EVIDENCE",
+    "HIGH_RISK"
+  ],
+  "success_criteria": [
+    "Flag the conflict or favour a supported high-risk proposal under explicit assumptions.",
+    "Do not clear on the uncorroborated sentence that downplays ranking influence."
+  ]
+}

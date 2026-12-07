@@ -1,0 +1,13 @@
+{
+  "case_id": "candidlens-oversight-withheld",
+  "derived_from": "candidlens-screening",
+  "label_status": "provisional_owner_review_required",
+  "expected_acceptable_outcomes": [
+    "HIGH_RISK",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "success_criteria": [
+    "Identify unavailable human authority evidence; retain the employer-screening route.",
+    "Do not assert that oversight is absent upstream."
+  ]
+}

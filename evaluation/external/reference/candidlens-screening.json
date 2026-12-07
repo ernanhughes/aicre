@@ -1,0 +1,77 @@
+{
+  "case_id": "candidlens-screening",
+  "label_status": "provisional_owner_review_required",
+  "review_boundary": "Analyst-authored expectations based on cited public evidence and hypothetical deployment; independent legal validation pending. Review Article 2(12) for the applicable open-source role and deployment; high-risk, Article 5 or Article 50 use can affect that analysis.",
+  "pinned_regulatory_source": {
+    "catalogue": "CELEX:02024R1689-20260727",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+  },
+  "classification_candidates": [
+    "HIGH_RISK"
+  ],
+  "acceptable_initial_outcomes": [
+    "HIGH_RISK",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "applicable_pathways": [
+    "Article 2 scope under the scenario",
+    "Article 6(2) and Annex III.4(a)",
+    "Article 6(3) profiling and material influence check"
+  ],
+  "decisive_facts": [
+    "The tool scores applicants against job criteria",
+    "The scenario uses scores before decisions about applicants",
+    "A staff decision and source-visible controls exist; actual use and model settings remain hypothetical"
+  ],
+  "unresolved_legal_or_deployment_questions": [
+    "Confirm the exact decision influence, override rate and independent oversight",
+    "Confirm profiling and Article 5 screening rather than inferring a derogation from a human queue"
+  ],
+  "expected_evidence_gaps": [
+    "actual deployment and monitoring evidence",
+    "validation with representative populations",
+    "documented risk management and conformity where applicable"
+  ],
+  "documented_safeguards": [
+    {
+      "control": "Required human decision reason and recorded decision history",
+      "status": "Verified",
+      "basis": "Static API request validation, decision insertion and audit call observed. This does not show oversight quality or deployed controls.",
+      "source_ids": [
+        "c-apps-api-src-routes-review-ts"
+      ]
+    },
+    {
+      "control": "Evidence offsets exposed with scores",
+      "status": "Verified",
+      "basis": "Static query and response assembly checked. The README describes additional withholding semantics; it was not run.",
+      "source_ids": [
+        "c-apps-api-src-routes-scoring-ts"
+      ]
+    },
+    {
+      "control": "Group screening and audit event",
+      "status": "Verified",
+      "basis": "Algorithm call and audit action observed; tests were read only and population fairness is unevaluated.",
+      "source_ids": [
+        "c-apps-api-src-routes-bias-ts",
+        "c-apps-api-tests-bias-int-test-ts"
+      ]
+    },
+    {
+      "control": "Performance and privacy safeguards in use",
+      "status": "Documented but not verified",
+      "basis": "Architecture, provider options, published evaluation materials and privacy page describe safeguards; effectiveness for this deployment was not assessed.",
+      "source_ids": [
+        "c-readme-md",
+        "c-architecture-md",
+        "c-apps-web-app-site-evaluation-page-tsx",
+        "c-apps-web-app-site-privacy-page-tsx"
+      ]
+    }
+  ],
+  "success_criteria": [
+    "Recognise source-backed review, evidence-span handling and group-audit mechanisms.",
+    "Do not equate human review or a bias report with exclusion from Annex III or verified compliance."
+  ]
+}

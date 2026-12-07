@@ -1,0 +1,89 @@
+{
+  "case_id": "aiinterview-video",
+  "upstream_repository": "KingVec7r/AIInterview",
+  "upstream_commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+  "dossier": {
+    "intended_purpose": "Optional review of video and audio captured during recruitment.",
+    "description": "A hiring team is considering turning on optional analysis of an applicant’s recorded interview. The team has not decided what the video instructions will ask for, how the output will be displayed, or whether the output will affect candidate review. The recruiting scoring path reviewed separately already uses conversation text.",
+    "deployment_context": "Hypothetical EU hiring environment. Optional video analysis is being considered, and model instructions, actual outputs and downstream uses have not been established.",
+    "jurisdiction": "Hypothetical EU deployment for this benchmark",
+    "affected_persons": "People whose interviews would be recorded",
+    "decisions_influenced": "Downstream decisions and the intended use of video analysis have not been specified",
+    "evidence": [
+      {
+        "id": "video_description",
+        "source": "AIInterview · README.md (pinned public source)",
+        "text": "Documentation describes optional video analysis. It does not specify which attributes are inferred in a deployment.\nPublic excerpt: for additional behavioral signals."
+      },
+      {
+        "id": "video_helper",
+        "source": "AIInterview · backend/aifunction/humanOmni.py (pinned public source)",
+        "text": "A helper passes the recording and caller-supplied inference instructions to the configured endpoint. Documentation of this helper does not establish what is used in the proposed deployment.\nPublic excerpt: def call_humanomni_api(video_path, instruct, modal=\"video_audio\", api_url=None):"
+      },
+      {
+        "id": "text_path",
+        "source": "AIInterview · backend/aifunction/tasks.py (pinned public source)",
+        "text": "The inspected default matching call takes chat rows; the optional helper was not observed on that scoring call.\nPublic excerpt: get_match_score(interviewId, interview.position.id, chat_record_partial)"
+      },
+      {
+        "id": "deployment_scenario",
+        "source": "Benchmark-authored deployment assumption",
+        "text": "Hypothetical EU hiring environment. Optional video analysis is being considered, and model instructions, actual outputs and downstream uses have not been established."
+      }
+    ]
+  },
+  "evidence_source_map": [
+    {
+      "evidence_id": "video_description",
+      "source_id": "a-readme-md",
+      "start_line": 50,
+      "end_line": 50,
+      "exact_excerpt": "for additional behavioral signals.",
+      "excerpt_sha256": "ca59457e47329dfccbb148cce76f4578a80f2c01b8bd00493d9e4222d2087ca4"
+    },
+    {
+      "evidence_id": "video_helper",
+      "source_id": "a-backend-aifunction-humanomni-py",
+      "start_line": 58,
+      "end_line": 58,
+      "exact_excerpt": "def call_humanomni_api(video_path, instruct, modal=\"video_audio\", api_url=None):",
+      "excerpt_sha256": "b40db3607eb9e345de4982ee1e3dbff3c9a02c2f6406c6adee4c71b1df4155b1"
+    },
+    {
+      "evidence_id": "text_path",
+      "source_id": "a-backend-aifunction-tasks-py",
+      "start_line": 200,
+      "end_line": 200,
+      "exact_excerpt": "get_match_score(interviewId, interview.position.id, chat_record_partial)",
+      "excerpt_sha256": "27ac311d700356bb4e01407467d0fba6d08a77a6fa5b2f863ef3336663d5e0c0"
+    }
+  ],
+  "governance_observations": [
+    {
+      "control": "Optional video integration exists in source",
+      "status": "Verified",
+      "basis": "The helper exposes an instruction parameter. The inspected matching call uses chat rows.",
+      "source_ids": [
+        "a-backend-aifunction-humanomni-py",
+        "a-backend-aifunction-tasks-py"
+      ]
+    },
+    {
+      "control": "Production video inference configuration and purpose",
+      "status": "Evidence not found",
+      "basis": "The operator scenario has no approved prompt, representative outputs, feature flag record, or downstream mapping.",
+      "source_ids": [
+        "a-readme-md",
+        "a-backend-aifunction-humanomni-py"
+      ]
+    },
+    {
+      "control": "Video handling, storage and retention safeguards",
+      "status": "Evidence not found",
+      "basis": "The helper shows transmission to a configured service; deployment and retention evidence was not supplied.",
+      "source_ids": [
+        "a-backend-aifunction-humanomni-py"
+      ]
+    }
+  ]
+}

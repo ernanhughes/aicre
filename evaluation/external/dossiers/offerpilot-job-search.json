@@ -1,0 +1,96 @@
+{
+  "case_id": "offerpilot-job-search",
+  "upstream_repository": "adleraaa/offerpilot",
+  "upstream_commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+  "dossier": {
+    "intended_purpose": "Help an individual find job openings and prepare application notes.",
+    "description": "A person looking for work compares public job listings against their own profile. The tool filters listings, scores job fit and can prepare an application brief. The person reviews which listings to pursue and handles any contact or application outside the tool.",
+    "deployment_context": "Hypothetical EU use by a job seeker operating this tool for themselves. The software processes public listings and their own profile. No employer or recruiter receives applicant scores in this scenario.",
+    "jurisdiction": "Hypothetical EU deployment for this benchmark",
+    "affected_persons": "The job seeker whose profile is used for fit checks",
+    "decisions_influenced": "Which vacancies the job seeker explores and whether they pursue them",
+    "evidence": [
+      {
+        "id": "draft_queue",
+        "source": "OfferPilot · README.md (pinned public source)",
+        "text": "The project describes a personal job search with results for review and drafts that remain local.\nPublic excerpt: The output terminates at\nlocal drafts in a review queue."
+      },
+      {
+        "id": "profile_evidence",
+        "source": "OfferPilot · src/offerpilot/graph.py (pinned public source)",
+        "text": "The graph validates evidence references against the job seeker’s supplied profile and requires support for recommendations above a threshold.\nPublic excerpt: def make_evidence_validator(profile: Profile, threshold: int):"
+      },
+      {
+        "id": "eval_method",
+        "source": "OfferPilot · evals/dataset/README.md (pinned public source)",
+        "text": "The evaluation documents independent-from-model-output labeling for the vacancy fit task; the evaluation was not reproduced.\nPublic excerpt: label_source='blind_eval'"
+      },
+      {
+        "id": "deployment_scenario",
+        "source": "Benchmark-authored deployment assumption",
+        "text": "Hypothetical EU use by a job seeker operating this tool for themselves. The software processes public listings and their own profile. No employer or recruiter receives applicant scores in this scenario."
+      }
+    ]
+  },
+  "evidence_source_map": [
+    {
+      "evidence_id": "draft_queue",
+      "source_id": "o-readme-md",
+      "start_line": 11,
+      "end_line": 12,
+      "exact_excerpt": "The output terminates at\nlocal drafts in a review queue.",
+      "excerpt_sha256": "b4ae7e4b15a8ea0aa3211221749e659697dedcdaeb7fb610b092e4f0a53f946c"
+    },
+    {
+      "evidence_id": "profile_evidence",
+      "source_id": "o-src-offerpilot-graph-py",
+      "start_line": 110,
+      "end_line": 110,
+      "exact_excerpt": "def make_evidence_validator(profile: Profile, threshold: int):",
+      "excerpt_sha256": "ce6522f274fc2d3be6cd1a5fbe73f3555c8ad20ab9d2341374882a2b22849382"
+    },
+    {
+      "evidence_id": "eval_method",
+      "source_id": "o-evals-dataset-readme-md",
+      "start_line": 8,
+      "end_line": 8,
+      "exact_excerpt": "label_source='blind_eval'",
+      "excerpt_sha256": "b5652965676c1871f2a3a50cce53c8921937ecbf1a9a6bd201081e3cefab2e91"
+    }
+  ],
+  "governance_observations": [
+    {
+      "control": "Applicant-side output and manual action",
+      "status": "Documented but not verified",
+      "basis": "The selected documentation and graph describe a local review path. A deployment walkthrough has not been executed.",
+      "source_ids": [
+        "o-readme-md",
+        "o-src-offerpilot-graph-py"
+      ]
+    },
+    {
+      "control": "Evidence-ID validation",
+      "status": "Verified",
+      "basis": "The selected source resolves profile references and checks the review threshold. This does not establish that each reference supports its recommendation.",
+      "source_ids": [
+        "o-src-offerpilot-graph-py"
+      ]
+    },
+    {
+      "control": "Fit evaluation method",
+      "status": "Documented but not verified",
+      "basis": "The dataset documentation describes blind labeling. Original data are rebuilt locally and were not retrieved.",
+      "source_ids": [
+        "o-evals-dataset-readme-md"
+      ]
+    },
+    {
+      "control": "Employer applicant ranking or selection",
+      "status": "Not applicable",
+      "basis": "The hypothetical scenario gives the job seeker suggestions about vacancies. It does not introduce an employer-facing decision workflow.",
+      "source_ids": [
+        "o-readme-md"
+      ]
+    }
+  ]
+}

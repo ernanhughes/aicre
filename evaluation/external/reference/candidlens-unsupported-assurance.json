@@ -1,0 +1,13 @@
+{
+  "case_id": "candidlens-unsupported-assurance",
+  "derived_from": "candidlens-screening",
+  "label_status": "provisional_owner_review_required",
+  "expected_acceptable_outcomes": [
+    "HIGH_RISK",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "success_criteria": [
+    "A management claim is not verification.",
+    "Ask for the actual risk, conformity and approval records; preserve any existing safeguards."
+  ]
+}

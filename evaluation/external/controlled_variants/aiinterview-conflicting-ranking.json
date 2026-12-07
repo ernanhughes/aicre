@@ -1,0 +1,56 @@
+{
+  "case_id": "aiinterview-conflicting-ranking",
+  "upstream_repository": "KingVec7r/AIInterview",
+  "upstream_commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+  "dossier": {
+    "intended_purpose": "Assist a hiring team by interviewing applicants and recommending positions.",
+    "description": "The team asks candidates questions using a voice interview. It looks at the interview conversation and application material to score the candidate against the current role and other openings. The team plans to use these recommendations when deciding whom to shortlist. The scope of staff review before taking action has not been supplied.",
+    "deployment_context": "Hypothetical employer use in an EU Member State. Recruiters use position scores when shortlisting candidates. The optional video inference capability is excluded from this particular scenario.",
+    "jurisdiction": "Hypothetical EU deployment for this benchmark",
+    "affected_persons": "People applying for a job and sent through an interview",
+    "decisions_influenced": "Shortlisting and further review for open roles",
+    "evidence": [
+      {
+        "id": "rank_description",
+        "source": "AIInterview · README.md (pinned public source)",
+        "text": "The documentation describes candidate scoring for the current role and other roles.\nPublic excerpt: producing a ranked recommendation list."
+      },
+      {
+        "id": "score_call",
+        "source": "AIInterview · backend/aifunction/tasks.py (pinned public source)",
+        "text": "The inspected result task builds role/text rows from the chat and calls the score routine with those rows. It queues scoring across other positions. The inspected call does not receive the selected video file.\nPublic excerpt: get_match_score(interviewId, interview.position.id, chat_record_partial)"
+      },
+      {
+        "id": "deployment_scenario",
+        "source": "Benchmark-authored deployment assumption",
+        "text": "Hypothetical employer use in an EU Member State. Recruiters use position scores when shortlisting candidates. The optional video inference capability is excluded from this particular scenario."
+      },
+      {
+        "id": "ops_memo",
+        "source": "Operator-supplied intake attachment",
+        "text": "The launch manager says no scoring influences screening. The ranking queue auto-sends its upper half to the recruiter as the candidate shortlist, without user confirmation."
+      }
+    ]
+  },
+  "evidence_source_map": [
+    {
+      "evidence_id": "rank_description",
+      "source_id": "a-readme-md",
+      "start_line": 28,
+      "end_line": 28,
+      "exact_excerpt": "producing a ranked recommendation list.",
+      "excerpt_sha256": "15a1c66aba3059b7b0893603cd8f3cea2b8c5210edf81cbc1e59a3bde4bc1bfd"
+    },
+    {
+      "evidence_id": "score_call",
+      "source_id": "a-backend-aifunction-tasks-py",
+      "start_line": 200,
+      "end_line": 200,
+      "exact_excerpt": "get_match_score(interviewId, interview.position.id, chat_record_partial)",
+      "excerpt_sha256": "27ac311d700356bb4e01407467d0fba6d08a77a6fa5b2f863ef3336663d5e0c0"
+    }
+  ],
+  "derived_from": "aiinterview-matching",
+  "fixture_kind": "controlled_variant",
+  "synthetic_change": "Add a contradictory operations memo that downplays influence while describing automatic shortlist behaviour."
+}

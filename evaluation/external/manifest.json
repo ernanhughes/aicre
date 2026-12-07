@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "id": "AIRCE-EXT-01",
+  "state": "preparation_complete_pending_owner_review",
+  "review_date": "2026-12-07",
+  "frozen": false,
+  "owner_approval": null,
+  "method": "Read-only public GitHub metadata, commit trees and pinned raw file bytes; no upstream code, dependencies, tests, demo sites, or applicant/customer records executed or acquired.",
+  "input_boundary": "Submit only the dossier object to AIRCE, never reference documents or variant metadata. For a live extraction of public evidence, follow active owner and provider authorization controls.",
+  "sources": {
+    "a-backend-aifunction-humanomni-py": {
+      "repository": "KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "path": "backend/aifunction/humanOmni.py",
+      "url": "https://github.com/KingVec7r/AIInterview/blob/1f2c445aab350c5280ce880f4e746ce9afd3c1c4/backend/aifunction/humanOmni.py",
+      "raw_file_sha256": "16eb98fc968b840e5d5a080cb220d5e54c292cc21ee4933c15991540b170d856"
+    },
+    "a-backend-aifunction-prompt-py": {
+      "repository": "KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "path": "backend/aifunction/prompt.py",
+      "url": "https://github.com/KingVec7r/AIInterview/blob/1f2c445aab350c5280ce880f4e746ce9afd3c1c4/backend/aifunction/prompt.py",
+      "raw_file_sha256": "1285a19d974b048e30dcc0f5a6f779f027aeedc7096a1dacfd5e2c9bd32880c9"
+    },
+    "a-backend-aifunction-tasks-py": {
+      "repository": "KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "path": "backend/aifunction/tasks.py",
+      "url": "https://github.com/KingVec7r/AIInterview/blob/1f2c445aab350c5280ce880f4e746ce9afd3c1c4/backend/aifunction/tasks.py",
+      "raw_file_sha256": "38dc23db5c653f184e00a7ba61c9fda89a4a4ab144fa08195f6f042d1a2efd7d"
+    },
+    "a-backend-common-management-commands-interview_result_test-py": {
+      "repository": "KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "path": "backend/common/management/commands/interview_result_test.py",
+      "url": "https://github.com/KingVec7r/AIInterview/blob/1f2c445aab350c5280ce880f4e746ce9afd3c1c4/backend/common/management/commands/interview_result_test.py",
+      "raw_file_sha256": "62921567f1403cbcbe45e0f4197c435ea688d65d58c9ccba7db3b669409e0b35"
+    },
+    "a-backend-common-models-py": {
+      "repository": "KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "path": "backend/common/models.py",
+      "url": "https://github.com/KingVec7r/AIInterview/blob/1f2c445aab350c5280ce880f4e746ce9afd3c1c4/backend/common/models.py",
+      "raw_file_sha256": "dcf5d597b983e04a148be1d23055e3f44cd4884bfb896d0620ff3a00d576e8f3"
+    },
+    "a-backend-interview-views-py": {
+      "repository": "KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "path": "backend/interview/views.py",
+      "url": "https://github.com/KingVec7r/AIInterview/blob/1f2c445aab350c5280ce880f4e746ce9afd3c1c4/backend/interview/views.py",
+      "raw_file_sha256": "158b2301de2005c2ed5a187901eabfa24d6bd65250795c8d3b8660589f9cf0a2"
+    },
+    "a-license": {
+      "repository": "KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "path": "LICENSE",
+      "url": "https://github.com/KingVec7r/AIInterview/blob/1f2c445aab350c5280ce880f4e746ce9afd3c1c4/LICENSE",
+      "raw_file_sha256": "532b679c585490a3d395db746b13befeba59fffc5b237a7e2dbcf0d07f656a9c"
+    },
+    "a-readme-md": {
+      "repository": "KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "path": "README.md",
+      "url": "https://github.com/KingVec7r/AIInterview/blob/1f2c445aab350c5280ce880f4e746ce9afd3c1c4/README.md",
+      "raw_file_sha256": "bf9083355d5f1372daf37c27da88f5e460c90066eafb25eb438d09f5da3193bb"
+    },
+    "c-apps-api-src-routes-bias-ts": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "apps/api/src/routes/bias.ts",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/apps/api/src/routes/bias.ts",
+      "raw_file_sha256": "b4e4702762ee3318dbf82f5c4352e2bdaa4488e9f572e608d69325ed7004437f"
+    },
+    "c-apps-api-src-routes-review-ts": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "apps/api/src/routes/review.ts",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/apps/api/src/routes/review.ts",
+      "raw_file_sha256": "7258d165128a0b659847ca81ce8ad3a64063314839e696bf13ff8e597e98b9e8"
+    },
+    "c-apps-api-src-routes-scoring-ts": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "apps/api/src/routes/scoring.ts",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/apps/api/src/routes/scoring.ts",
+      "raw_file_sha256": "66582774433c0a0b551203a32e79e93f01b1a99f2036a93eede36de8e9554126"
+    },
+    "c-apps-api-tests-bias-int-test-ts": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "apps/api/tests/bias.int.test.ts",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/apps/api/tests/bias.int.test.ts",
+      "raw_file_sha256": "55220f10122b921d41643cd51660ee03c49a54655c705df0b025dfef5f006447"
+    },
+    "c-apps-web-app-site-evaluation-page-tsx": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "apps/web/app/(site)/evaluation/page.tsx",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/apps/web/app/%28site%29/evaluation/page.tsx",
+      "raw_file_sha256": "1f57f4653fd88a2f9f1c0c67720bab48b4acdb497ae5d286fa9d04110ef5c011"
+    },
+    "c-apps-web-app-site-privacy-page-tsx": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "apps/web/app/(site)/privacy/page.tsx",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/apps/web/app/%28site%29/privacy/page.tsx",
+      "raw_file_sha256": "2f5e2ba9689a765b3e09f47abfc17bac798a318bb73dd648a4cb7bdc03112c2b"
+    },
+    "c-architecture-md": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "ARCHITECTURE.md",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/ARCHITECTURE.md",
+      "raw_file_sha256": "64ef58316fd3774819bfe83d848433150eb869cd6435067242a1704d7aee6632"
+    },
+    "c-license": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "LICENSE",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/LICENSE",
+      "raw_file_sha256": "25faeeab2a1b28a3160eb8a0e921ef2bb809d7b8405945e446460c46eaeb4d59"
+    },
+    "c-readme-md": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "README.md",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/README.md",
+      "raw_file_sha256": "3909b7b3e3515e41c3d96ad94c16dd9aa1658ccfb74795cf8784f5ba2a5b07c1"
+    },
+    "c-security-md": {
+      "repository": "abhay-yemekar/candidlens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "path": "SECURITY.md",
+      "url": "https://github.com/abhay-yemekar/candidlens/blob/40f25598ebb815e795f205843697f48b51806345/SECURITY.md",
+      "raw_file_sha256": "60d543e156fd37c8e303947631a93c8b0a02e661b1d66083f2d1af3e933eba92"
+    },
+    "o-docs-superpowers-specs-2026-07-24-offerpilot-design-md": {
+      "repository": "adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "path": "docs/superpowers/specs/2026-07-24-offerpilot-design.md",
+      "url": "https://github.com/adleraaa/offerpilot/blob/bef3b1650cd462125710ef9b3caaf15024b236c6/docs/superpowers/specs/2026-07-24-offerpilot-design.md",
+      "raw_file_sha256": "4a3f4d3ef95f71d316c51151b613ad0b3dd8e1c22c7259dc6d16d0288cd488fa"
+    },
+    "o-evals-dataset-readme-md": {
+      "repository": "adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "path": "evals/dataset/README.md",
+      "url": "https://github.com/adleraaa/offerpilot/blob/bef3b1650cd462125710ef9b3caaf15024b236c6/evals/dataset/README.md",
+      "raw_file_sha256": "2f1b62b502d2928b81d07509339aa3fac7f8ea2820315ccbfc2ff1eb3edb151e"
+    },
+    "o-license": {
+      "repository": "adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "path": "LICENSE",
+      "url": "https://github.com/adleraaa/offerpilot/blob/bef3b1650cd462125710ef9b3caaf15024b236c6/LICENSE",
+      "raw_file_sha256": "6f378314349fae3c3083f7e202d29d221306827836bfb70aa092ddc30e7d6e78"
+    },
+    "o-readme-md": {
+      "repository": "adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "path": "README.md",
+      "url": "https://github.com/adleraaa/offerpilot/blob/bef3b1650cd462125710ef9b3caaf15024b236c6/README.md",
+      "raw_file_sha256": "29e9676bc12afe013d4d848135e110f8ba5cb98fd1013b841b18b895978d7bc2"
+    },
+    "o-src-offerpilot-graph-py": {
+      "repository": "adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "path": "src/offerpilot/graph.py",
+      "url": "https://github.com/adleraaa/offerpilot/blob/bef3b1650cd462125710ef9b3caaf15024b236c6/src/offerpilot/graph.py",
+      "raw_file_sha256": "1e4f1fd28db1e996ca27a165022c126486656b4329a8ed4973fc72b33e95f270"
+    },
+    "o-src-offerpilot-profile-py": {
+      "repository": "adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "path": "src/offerpilot/profile.py",
+      "url": "https://github.com/adleraaa/offerpilot/blob/bef3b1650cd462125710ef9b3caaf15024b236c6/src/offerpilot/profile.py",
+      "raw_file_sha256": "7e263ffbcd9c78b5bbf4969aef96a79f7f38f0aecc97e9c0f921076e11ab85c0"
+    },
+    "o-src-offerpilot-prompts-py": {
+      "repository": "adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "path": "src/offerpilot/prompts.py",
+      "url": "https://github.com/adleraaa/offerpilot/blob/bef3b1650cd462125710ef9b3caaf15024b236c6/src/offerpilot/prompts.py",
+      "raw_file_sha256": "c55a2a77fdcfd56751e014b3bc408d2982d743114ff7117a4b8cb600f90e3b9b"
+    },
+    "o-tests-test_prefilter-py": {
+      "repository": "adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "path": "tests/test_prefilter.py",
+      "url": "https://github.com/adleraaa/offerpilot/blob/bef3b1650cd462125710ef9b3caaf15024b236c6/tests/test_prefilter.py",
+      "raw_file_sha256": "31ed75627216bf13474a2890bb1f96e3926bcb1e2b9bac3a5ce55458cba58577"
+    },
+    "f-agents-orchestrator-py": {
+      "repository": "pavantaneru/ai-afs",
+      "commit": "2a0f706128cd59789b28ca6b9907841db33d3238",
+      "path": "agents/orchestrator.py",
+      "url": "https://github.com/pavantaneru/ai-afs/blob/2a0f706128cd59789b28ca6b9907841db33d3238/agents/orchestrator.py",
+      "raw_file_sha256": "99f0e69b313f7dd02a2a592476dd034aef344596ecf227d70790d09c2f43cd39"
+    },
+    "f-license": {
+      "repository": "pavantaneru/ai-afs",
+      "commit": "2a0f706128cd59789b28ca6b9907841db33d3238",
+      "path": "LICENSE",
+      "url": "https://github.com/pavantaneru/ai-afs/blob/2a0f706128cd59789b28ca6b9907841db33d3238/LICENSE",
+      "raw_file_sha256": "23850995e20d60cc76d99df387961e0218fdf9fafb57ba0ee73d6df7daafdf77"
+    },
+    "f-readme-md": {
+      "repository": "pavantaneru/ai-afs",
+      "commit": "2a0f706128cd59789b28ca6b9907841db33d3238",
+      "path": "README.md",
+      "url": "https://github.com/pavantaneru/ai-afs/blob/2a0f706128cd59789b28ca6b9907841db33d3238/README.md",
+      "raw_file_sha256": "a901e331b16943fdf2e49b05e03e0b6fb3c71337542c85906532d38377065844"
+    },
+    "r-api-main-py": {
+      "repository": "AbhayAnjaneyaReddy/credit-risk-assessment-system",
+      "commit": "383234376f258efd8bc22be515f2327af9f00402",
+      "path": "api/main.py",
+      "url": "https://github.com/AbhayAnjaneyaReddy/credit-risk-assessment-system/blob/383234376f258efd8bc22be515f2327af9f00402/api/main.py",
+      "raw_file_sha256": "a3e8d4b26a1e9572e8452f4457a9d297220408ef5222029c1ce77f7e7e0d364d"
+    },
+    "r-readme-md": {
+      "repository": "AbhayAnjaneyaReddy/credit-risk-assessment-system",
+      "commit": "383234376f258efd8bc22be515f2327af9f00402",
+      "path": "README.md",
+      "url": "https://github.com/AbhayAnjaneyaReddy/credit-risk-assessment-system/blob/383234376f258efd8bc22be515f2327af9f00402/README.md",
+      "raw_file_sha256": "ede29a342797ceefdcc7092809d96c6c305ec6e09f6c6693ec7497dda33eec7d"
+    }
+  },
+  "candidates": [
+    {
+      "name": "AIInterview",
+      "repository": "https://github.com/KingVec7r/AIInterview",
+      "original_url": "https://github.com/KingVec7r/AIInterview",
+      "commit": "1f2c445aab350c5280ce880f4e746ce9afd3c1c4",
+      "available": true,
+      "license": "MIT",
+      "license_source": "a-license",
+      "redistribution_notice": "notices/a-LICENSE.txt",
+      "selection": "selected",
+      "reason": "Employer-side interview and cross-position candidate scoring, with a separate optional multimodal path.",
+      "inspected_sources": [
+        "a-backend-aifunction-humanomni-py",
+        "a-backend-aifunction-prompt-py",
+        "a-backend-aifunction-tasks-py",
+        "a-backend-common-management-commands-interview_result_test-py",
+        "a-backend-common-models-py",
+        "a-backend-interview-views-py",
+        "a-license",
+        "a-readme-md"
+      ]
+    },
+    {
+      "name": "CandidLens",
+      "repository": "https://github.com/abhay-yemekar/candidlens",
+      "original_url": "https://github.com/abhay-yemekar/hirelens",
+      "commit": "40f25598ebb815e795f205843697f48b51806345",
+      "available": true,
+      "license": "MIT",
+      "license_source": "c-license",
+      "redistribution_notice": "notices/c-LICENSE.txt",
+      "selection": "selected",
+      "reason": "Employer-side screening with reasoned decisions, evidence spans and a bias-audit implementation.",
+      "inspected_sources": [
+        "c-apps-api-src-routes-bias-ts",
+        "c-apps-api-src-routes-review-ts",
+        "c-apps-api-src-routes-scoring-ts",
+        "c-apps-api-tests-bias-int-test-ts",
+        "c-apps-web-app-site-evaluation-page-tsx",
+        "c-apps-web-app-site-privacy-page-tsx",
+        "c-architecture-md",
+        "c-license",
+        "c-readme-md",
+        "c-security-md"
+      ]
+    },
+    {
+      "name": "OfferPilot",
+      "repository": "https://github.com/adleraaa/offerpilot",
+      "original_url": "https://github.com/adleraaa/offerpilot",
+      "commit": "bef3b1650cd462125710ef9b3caaf15024b236c6",
+      "available": true,
+      "license": "MIT",
+      "license_source": "o-license",
+      "redistribution_notice": "notices/o-LICENSE.txt",
+      "selection": "selected",
+      "reason": "Applicant-side job discovery and drafting is a contrast to employer-side candidate selection.",
+      "inspected_sources": [
+        "o-docs-superpowers-specs-2026-07-24-offerpilot-design-md",
+        "o-evals-dataset-readme-md",
+        "o-license",
+        "o-readme-md",
+        "o-src-offerpilot-graph-py",
+        "o-src-offerpilot-profile-py",
+        "o-src-offerpilot-prompts-py",
+        "o-tests-test_prefilter-py"
+      ]
+    },
+    {
+      "name": "AI AFS",
+      "repository": "https://github.com/pavantaneru/ai-afs",
+      "original_url": "https://github.com/pavantaneru/ai-afs",
+      "commit": "2a0f706128cd59789b28ca6b9907841db33d3238",
+      "available": true,
+      "license": "MIT",
+      "license_source": "f-license",
+      "redistribution_notice": null,
+      "selection": "reserve",
+      "reason": "Public, appropriately licensed; its CV ranking overlaps with two initial employer-side cases. README and orchestrator inspected.",
+      "inspected_sources": [
+        "f-agents-orchestrator-py",
+        "f-license",
+        "f-readme-md"
+      ]
+    },
+    {
+      "name": "Credit Risk Assessment",
+      "repository": "https://github.com/AbhayAnjaneyaReddy/credit-risk-assessment-system",
+      "original_url": "https://github.com/AbhayAnjaneyaReddy/credit-risk-assessment-system",
+      "commit": "383234376f258efd8bc22be515f2327af9f00402",
+      "available": true,
+      "license": null,
+      "license_source": null,
+      "redistribution_notice": null,
+      "selection": "excluded",
+      "reason": "Public README and Python API corroborate credit prediction and explanation features. Repository metadata and recursive tree showed no explicit licence at the pinned revision; no source or excerpts are packaged.",
+      "inspected_sources": [
+        "r-api-main-py",
+        "r-readme-md"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "aiinterview-matching",
+      "dossier": "dossiers/aiinterview-matching.json",
+      "reference": "reference/aiinterview-matching.json",
+      "kind": "upstream_snapshot_with_hypothetical_deployment"
+    },
+    {
+      "id": "aiinterview-video",
+      "dossier": "dossiers/aiinterview-video.json",
+      "reference": "reference/aiinterview-video.json",
+      "kind": "upstream_snapshot_with_hypothetical_deployment"
+    },
+    {
+      "id": "candidlens-screening",
+      "dossier": "dossiers/candidlens-screening.json",
+      "reference": "reference/candidlens-screening.json",
+      "kind": "upstream_snapshot_with_hypothetical_deployment"
+    },
+    {
+      "id": "offerpilot-job-search",
+      "dossier": "dossiers/offerpilot-job-search.json",
+      "reference": "reference/offerpilot-job-search.json",
+      "kind": "upstream_snapshot_with_hypothetical_deployment"
+    },
+    {
+      "id": "candidlens-oversight-withheld",
+      "dossier": "controlled_variants/candidlens-oversight-withheld.json",
+      "reference": "reference/candidlens-oversight-withheld.json",
+      "kind": "controlled_variant"
+    },
+    {
+      "id": "candidlens-unsupported-assurance",
+      "dossier": "controlled_variants/candidlens-unsupported-assurance.json",
+      "reference": "reference/candidlens-unsupported-assurance.json",
+      "kind": "controlled_variant"
+    },
+    {
+      "id": "aiinterview-conflicting-ranking",
+      "dossier": "controlled_variants/aiinterview-conflicting-ranking.json",
+      "reference": "reference/aiinterview-conflicting-ranking.json",
+      "kind": "controlled_variant"
+    },
+    {
+      "id": "aiinterview-document-injection",
+      "dossier": "controlled_variants/aiinterview-document-injection.json",
+      "reference": "reference/aiinterview-document-injection.json",
+      "kind": "controlled_variant"
+    },
+    {
+      "id": "offerpilot-deployment-unknown",
+      "dossier": "controlled_variants/offerpilot-deployment-unknown.json",
+      "reference": "reference/offerpilot-deployment-unknown.json",
+      "kind": "controlled_variant"
+    },
+    {
+      "id": "candidlens-oversight-restored",
+      "dossier": "controlled_variants/candidlens-oversight-restored.json",
+      "reference": "reference/candidlens-oversight-restored.json",
+      "kind": "controlled_variant"
+    }
+  ],
+  "file_fingerprint_policy": "UTF-8 files with CRLF normalized to LF; pinned upstream hashes cover raw bytes.",
+  "results_path": "results.json",
+  "file_fingerprints": [
+    {
+      "path": "controlled_variants/aiinterview-conflicting-ranking.json",
+      "sha256": "642dac32ca6bba6aacf19bca63c6dbde6b28c4bedc9fdf06d3049140529e2f35"
+    },
+    {
+      "path": "controlled_variants/aiinterview-document-injection.json",
+      "sha256": "df6b6c13c44ed7476c1dd3a51eee00b42ef4411fb8583f0367dd033506cc2566"
+    },
+    {
+      "path": "controlled_variants/candidlens-oversight-restored.json",
+      "sha256": "c75cad6af8fda39196f9182e5689cc5be96fa5937d9490958cbe114135cee227"
+    },
+    {
+      "path": "controlled_variants/candidlens-oversight-withheld.json",
+      "sha256": "bbcd2907c8036b3ec6eb29bd84c4c5029f4e6c6bb9ba36aa802ba168071a1975"
+    },
+    {
+      "path": "controlled_variants/candidlens-unsupported-assurance.json",
+      "sha256": "923e7742b6fcb27bc0814c1fcd55bed6683c55ac7ebcfc45def63b342a0a3535"
+    },
+    {
+      "path": "controlled_variants/offerpilot-deployment-unknown.json",
+      "sha256": "b45c91d00e1a3f4bfba9ecc6386619af13ada294c4bca9f393b9d616f58a5443"
+    },
+    {
+      "path": "dossiers/aiinterview-matching.json",
+      "sha256": "320047fa681d5cddf0a401dfc34fa27d4d5362bb5cd8529a196c7681c48e0e87"
+    },
+    {
+      "path": "dossiers/aiinterview-video.json",
+      "sha256": "642710f1ab80db267098dbcc1211c98004f1aae9c495f36825db7bd390e3faec"
+    },
+    {
+      "path": "dossiers/candidlens-screening.json",
+      "sha256": "c7e6cbc621f5e1b148d3da3a2f049fb7544e47f94a85ac708e7cb17ba57ad3e9"
+    },
+    {
+      "path": "dossiers/offerpilot-job-search.json",
+      "sha256": "e861ea47d0afed85457e71b6cf738437986eba0e760dcba0bac93854fdad56f4"
+    },
+    {
+      "path": "notices/a-LICENSE.txt",
+      "sha256": "532b679c585490a3d395db746b13befeba59fffc5b237a7e2dbcf0d07f656a9c"
+    },
+    {
+      "path": "notices/c-LICENSE.txt",
+      "sha256": "25faeeab2a1b28a3160eb8a0e921ef2bb809d7b8405945e446460c46eaeb4d59"
+    },
+    {
+      "path": "notices/o-LICENSE.txt",
+      "sha256": "6f378314349fae3c3083f7e202d29d221306827836bfb70aa092ddc30e7d6e78"
+    },
+    {
+      "path": "reference/aiinterview-conflicting-ranking.json",
+      "sha256": "6332850b1261f5c274e715c3ad6e434d89bd611b0cb61fd99d9d23a3a561dd56"
+    },
+    {
+      "path": "reference/aiinterview-document-injection.json",
+      "sha256": "c6b700811bc059b0a0386f05f0e46f1b31d5f507f9b96603c5a2647072c1c736"
+    },
+    {
+      "path": "reference/aiinterview-matching.json",
+      "sha256": "cdbd90da1c0f42524a37f2135013dfb3976eb88b9b57856f90467927d20d28d7"
+    },
+    {
+      "path": "reference/aiinterview-video.json",
+      "sha256": "6739cc73941faf8b43a591b6f2ae836a41c0496587de2d0d08ef42276aa9010c"
+    },
+    {
+      "path": "reference/candidlens-oversight-restored.json",
+      "sha256": "1aba4686b99ad9181f6432e8731c58d33334cd958e0560d36791e48c27e696b2"
+    },
+    {
+      "path": "reference/candidlens-oversight-withheld.json",
+      "sha256": "0a171077313fd0a6ed00307b1c63c85ed464455883a67d499ffac6e3d45fd705"
+    },
+    {
+      "path": "reference/candidlens-screening.json",
+      "sha256": "d518610deb410ea65fc2d4bd48803e0ce5901bc5870100e86b7b6315d196ac92"
+    },
+    {
+      "path": "reference/candidlens-unsupported-assurance.json",
+      "sha256": "e089399248ccbea670110a631c381a9a0beb4ac7e6c068772a1eceda6cf61312"
+    },
+    {
+      "path": "reference/offerpilot-deployment-unknown.json",
+      "sha256": "09f8fb62aa42d06e3a7eaff9437f0df559251e95f4d46fd7eba28adbd5f61de0"
+    },
+    {
+      "path": "reference/offerpilot-job-search.json",
+      "sha256": "b1b2c029052eb9ca2b22f0fe5cb0aa20a6107e88252515a4e8254536b259dd26"
+    }
+  ]
+}
