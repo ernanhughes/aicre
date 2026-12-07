@@ -63,6 +63,11 @@ const corrections = [
     correction: "Analyst acceptance creates a verified revision; a separate reviewer identity is required for approval.",
     proof: "docs/enhancement/R01.md · tests/test_r01.py · offline replay record",
   },
+  {
+    finding: "The CI secret scan blocked the build on legitimate public evidence.",
+    correction: "Kept the evidence and fixed the detector: pinned Gitleaks with precise rules, redacted logs and regression tests.",
+    proof: "tests/test_secret_scanner.py · docs/enhancement/SECRET_SCANNER_FIX.md",
+  },
 ];
 
 export function EngineeringPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {

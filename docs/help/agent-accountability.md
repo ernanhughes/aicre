@@ -13,6 +13,10 @@ the correction, and the owner review queue item. Examples:
 - Model proposals mistaken for facts → analyst acceptance creates a new
   revision; a distinct reviewer approves (`evaluation/replay_r01b.py`,
   offline reproduction with no credentials).
+- Secret scanner blocking the build on legitimate evidence → the detector
+  was fixed, not the evidence removed: pinned Gitleaks with precise rules
+  and regression tests (`tests/test_secret_scanner.py`,
+  `docs/enhancement/SECRET_SCANNER_FIX.md`).
 
 No authorship or review decision is fabricated; scripted identities are
 labelled as scripted everywhere they appear.

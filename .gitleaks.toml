@@ -1,0 +1,36 @@
+# AIRCE secret-scanning configuration (Gitleaks v8).
+#
+# Extends the default rule set (OpenAI, GitHub, AWS, Azure, private keys,
+# passwords, bearer tokens, ...) with the two credential shapes specific to
+# this project, and narrowly allowlists the one known non-secret pattern:
+# SHA-256 integrity fingerprints in the frozen R02 proposal.
+#
+# History: the previous hand-rolled grep used a broad `sk-` prefix pattern
+# (twelve-or-more trailing word characters), which false-positived on the
+# public repository name quoted below. Gitleaks' precise default rules do
+# not match that string, and this file deliberately contains no such broad
+# pattern (see tests/test_secret_scanner.py for the regression proof).
+
+title = "AIRCE secret scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+description = "OpenCode Go API credential assignment"
+id = "opencode-api-key"
+regex = '''(?i)OPENCODE_API_KEY['"]?\s*[:=]\s*['"]?[A-Za-z0-9_\-]{16,}['"]?'''
+keywords = ["OPENCODE_API_KEY"]
+tags = ["api", "opencode"]
+
+[[rules]]
+description = "AIRCE provider key value assignment"
+id = "airce-provider-key-value"
+regex = '''AIRCE_PROVIDER_KEY_[A-Z0-9_]{1,48}['"]?\s*[:=]\s*['"]?[A-Za-z0-9_\-]{16,}['"]?'''
+keywords = ["AIRCE_PROVIDER_KEY_"]
+tags = ["api", "airce"]
+
+[[allowlists]]
+description = "SHA-256 integrity fingerprints are not credentials (frozen R02 proposal only)"
+paths = ['''evaluation/r02/proposed_config\.json''']
+regexes = ['''[a-z_]+_sha256": "[0-9a-f]{64}"''']
