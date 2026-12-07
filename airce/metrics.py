@@ -11,7 +11,8 @@ def rate(numerator, denominator):
 def summarize(assessments, events, active_sha):
     completed = [item for item in assessments if item["result"] is not None]
     results = [item["result"] for item in completed]
-    outcomes = Counter(result["outcome"] for result in results)
+    determined = [result for result in results if not result.get("classification_deferred")]
+    outcomes = Counter(result["outcome"] for result in determined)
     cohorts = defaultdict(Counter)
     versions = Counter()
     latency = []
@@ -19,12 +20,14 @@ def summarize(assessments, events, active_sha):
     evidence_issues = Counter()
     cost_sum = 0.0
     cost_count = 0
+    cost_by_basis = defaultdict(lambda: {"recorded_cost_usd": 0.0, "observations": 0})
     tokens = Counter()
     retries = 0
     for result in results:
         facts = result["established_facts"]
         cohort = facts.get(F.ANNEX_III, {}).get("value", "annex_iii_unmapped")
-        cohorts[cohort][result["outcome"]] += 1
+        if not result.get("classification_deferred"):
+            cohorts[cohort][result["outcome"]] += 1
         run = result["execution"]
         versions[(run["provider_version"], run.get("resolved_model"), run["prompt_version"], result["rule_version"],
                   result["regulatory_version"], result["snapshot_sha256"])] += 1
@@ -46,11 +49,16 @@ def summarize(assessments, events, active_sha):
         if run["cost_usd"] is not None:
             cost_count += 1
             cost_sum += run["cost_usd"]
+            bucket = cost_by_basis[run.get("cost_basis", "legacy_unspecified")]
+            bucket["observations"] += 1
+            bucket["recorded_cost_usd"] += run["cost_usd"]
     decisions = events["APPROVED"] + events["REJECTED"]
     latency.sort()
     latest = {}
     latest_approved = {}
     for item in completed:
+        if item["result"].get("classification_deferred"):
+            continue
         key = item["use_case_id"]
         if key not in latest or item["revision"] > latest[key]["revision"]:
             latest[key] = item
@@ -63,8 +71,9 @@ def summarize(assessments, events, active_sha):
                             if active_sha and item["result"]["snapshot_sha256"] != active_sha)
     return {
         "classification_quality": {
-            "completed_proposals": len(results), "outcomes": outcomes, "outcomes_by_annex_iii_use": dict(cohorts),
-            "abstention_rate": rate(outcomes[Outcome.INSUFFICIENT_EVIDENCE], len(results)),
+            "completed_proposals": len(determined), "outcomes": outcomes, "outcomes_by_annex_iii_use": dict(cohorts),
+            "verification_runs": len(results) - len(determined),
+            "abstention_rate": rate(outcomes[Outcome.INSUFFICIENT_EVIDENCE], len(determined)),
             "review_decisions": decisions, "review_rejections": events["REJECTED"],
             "review_rejection_rate": rate(events["REJECTED"], decisions),
             "alternative_outcome_requests": events["ALTERNATIVE_OUTCOME_REQUESTED"],
@@ -86,6 +95,7 @@ def summarize(assessments, events, active_sha):
             "latency_p95_ms": latency[math.ceil(0.95 * len(latency)) - 1] if latency else None,
             "cost_usd_observations": cost_count,
             "average_known_cost_usd_per_assessment": cost_sum / cost_count if cost_count else None,
+            "cost_by_basis": dict(cost_by_basis), "incremental_api_charge_usd": None,
         },
         "regulatory_drift": {"active_snapshot_sha256": active_sha, "reassessment_candidates": stale,
                              "stale_approved_assessments": stale_approved},

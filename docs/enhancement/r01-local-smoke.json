@@ -1,0 +1,245 @@
+{
+  "qualification": "Exploratory transport and failure handling on one synthetic case. No model accuracy claim.",
+  "paid_model_calls": 0,
+  "external_benchmark_calls": 0,
+  "runs": [
+    {
+      "tested_at_utc": "2026-12-07T13:40:53.618117+00:00",
+      "scope": "One synthetic, unlabelled loopback Ollama smoke. No paid call or human decision.",
+      "input": "At our Lyon office, recruiters send CVs to a service that predicts how well each person fits a vacancy. It puts the applicants in order. The hiring lead normally works down that list when deciding whom to interview.",
+      "configuration": {
+        "timeout_seconds": 12,
+        "output_tokens": 700,
+        "retries": 0,
+        "endpoint": "loopback",
+        "response_format": "json_object"
+      },
+      "state": "AWAITING_EVIDENCE",
+      "model_suggestions": [],
+      "model_uncertainties": [],
+      "invalid_model_proposals": [],
+      "established_facts": {},
+      "approved_outcome": null,
+      "execution": {
+        "attempt_details": [
+          {
+            "attempt": 1,
+            "cost_usd": null,
+            "error": "TimeoutError",
+            "input_tokens": null,
+            "latency_ms": 12011.519,
+            "output_tokens": null
+          }
+        ],
+        "attempts": 1,
+        "cost_usd": null,
+        "errors": [
+          "TimeoutError"
+        ],
+        "input_sha256": "6faa04027f0fa0b4caa51644837e79cf2e5b4158518bd6caa25969423c1e8bda",
+        "input_tokens": null,
+        "latency_ms": 12011.845,
+        "output_tokens": null,
+        "prompt_version": "airce-extraction/2.0",
+        "provider_mode": "live_local",
+        "provider_version": "ollama-local/qwen2.5:1.5b",
+        "recorded_cost_usd": null,
+        "recorded_provider": null,
+        "request_sha256": null,
+        "resolved_model": null,
+        "response_origin": null,
+        "retries": 0
+      }
+    },
+    {
+      "tested_at_utc": "2026-12-07T13:42:28.083611+00:00",
+      "scope": "One synthetic, unlabelled loopback-model smoke. No paid call or human decision.",
+      "input": "At our Lyon office, recruiters send CVs to a service that predicts how well each person fits a vacancy. It puts the applicants in order. The hiring lead normally works down that list when deciding whom to interview.",
+      "configuration": {
+        "timeout_seconds": 60.0,
+        "output_tokens": 700,
+        "retries": 0,
+        "endpoint": "loopback",
+        "response_format": "json_object"
+      },
+      "state": "AWAITING_EVIDENCE",
+      "model_suggestions": [],
+      "model_uncertainties": [],
+      "invalid_model_proposals": [],
+      "established_facts": {},
+      "approved_outcome": null,
+      "execution": {
+        "attempt_details": [
+          {
+            "attempt": 1,
+            "cost_usd": null,
+            "error": "ValidationError",
+            "input_tokens": null,
+            "latency_ms": 33740.526,
+            "output_tokens": null
+          }
+        ],
+        "attempts": 1,
+        "cost_usd": null,
+        "errors": [
+          "ValidationError"
+        ],
+        "input_sha256": "6faa04027f0fa0b4caa51644837e79cf2e5b4158518bd6caa25969423c1e8bda",
+        "input_tokens": null,
+        "latency_ms": 33740.964,
+        "output_tokens": null,
+        "prompt_version": "airce-extraction/2.0",
+        "provider_mode": "live_local",
+        "provider_version": "loopback/qwen2.5:1.5b",
+        "recorded_cost_usd": null,
+        "recorded_provider": null,
+        "request_sha256": null,
+        "resolved_model": null,
+        "response_origin": null,
+        "retries": 0
+      }
+    },
+    {
+      "tested_at_utc": "2026-12-07T13:43:49.218217+00:00",
+      "scope": "One synthetic, unlabelled loopback-model smoke. No paid call or human decision.",
+      "input": "At our Lyon office, recruiters send CVs to a service that predicts how well each person fits a vacancy. It puts the applicants in order. The hiring lead normally works down that list when deciding whom to interview.",
+      "configuration": {
+        "timeout_seconds": 70.0,
+        "output_tokens": 800,
+        "retries": 0,
+        "endpoint": "loopback",
+        "response_format": "json_schema"
+      },
+      "state": "AWAITING_EVIDENCE",
+      "model_suggestions": [],
+      "model_uncertainties": [],
+      "invalid_model_proposals": [
+        {
+          "key": "ai_is_product_or_safety_component",
+          "reason": "invalid_source_or_value"
+        },
+        {
+          "key": "scope",
+          "reason": "invalid_source_or_value"
+        }
+      ],
+      "established_facts": {},
+      "approved_outcome": null,
+      "execution": {
+        "attempt_details": [
+          {
+            "attempt": 1,
+            "cost_usd": null,
+            "error": null,
+            "input_tokens": 902,
+            "latency_ms": 1509.051,
+            "output_tokens": 134,
+            "request_sha256": "30596e40d5bdc099d0c996e23a5dee5d30b73f0f8e831338837afe4f5d761d6b"
+          }
+        ],
+        "attempts": 1,
+        "cost_usd": null,
+        "errors": [
+          "model_evidence_invalid",
+          "model_evidence_invalid"
+        ],
+        "input_sha256": "6faa04027f0fa0b4caa51644837e79cf2e5b4158518bd6caa25969423c1e8bda",
+        "input_tokens": 902,
+        "latency_ms": 1509.511,
+        "output_tokens": 134,
+        "prompt_version": "airce-extraction/2.0",
+        "provider_mode": "live_local",
+        "provider_version": "loopback/qwen2.5:1.5b",
+        "recorded_cost_usd": null,
+        "recorded_provider": null,
+        "request_sha256": "30596e40d5bdc099d0c996e23a5dee5d30b73f0f8e831338837afe4f5d761d6b",
+        "resolved_model": "qwen2.5:1.5b",
+        "response_origin": "http",
+        "retries": 0
+      }
+    },
+    {
+      "tested_at_utc": "2026-12-07T13:45:43.427485+00:00",
+      "scope": "One synthetic, unlabelled loopback-model smoke. No paid call or human decision.",
+      "input": "At our Lyon office, recruiters send CVs to a service that predicts how well each person fits a vacancy. It puts the applicants in order. The hiring lead normally works down that list when deciding whom to interview.",
+      "configuration": {
+        "timeout_seconds": 80.0,
+        "output_tokens": 800,
+        "retries": 0,
+        "endpoint": "loopback",
+        "response_format": "json_schema"
+      },
+      "state": "AWAITING_EVIDENCE",
+      "model_suggestions": [],
+      "model_uncertainties": [],
+      "invalid_model_proposals": [],
+      "established_facts": {},
+      "approved_outcome": null,
+      "execution": {
+        "attempt_details": [
+          {
+            "attempt": 1,
+            "cost_usd": null,
+            "error": "TimeoutError",
+            "input_tokens": null,
+            "latency_ms": 80016.32,
+            "output_tokens": null,
+            "request_sha256": null
+          }
+        ],
+        "attempts": 1,
+        "cost_usd": null,
+        "errors": [
+          "TimeoutError"
+        ],
+        "input_sha256": "6faa04027f0fa0b4caa51644837e79cf2e5b4158518bd6caa25969423c1e8bda",
+        "input_tokens": null,
+        "latency_ms": 80016.745,
+        "output_tokens": null,
+        "prompt_version": "airce-extraction/2.0",
+        "provider_mode": "live_local",
+        "provider_version": "loopback/gemma3:latest",
+        "recorded_cost_usd": null,
+        "recorded_provider": null,
+        "request_sha256": null,
+        "resolved_model": null,
+        "response_origin": null,
+        "retries": 0
+      }
+    }
+  ],
+  "observed_structured_response": {
+    "cost_usd": null,
+    "model": "qwen2.5:1.5b",
+    "prompt_version": "airce-extraction/2.0",
+    "provenance": "recorded_http",
+    "record_sha256": "273710bce31c832d6b3e85963f24d62277272d97eb4a5ce00ace0e859b29aa1d",
+    "request_hash": "30596e40d5bdc099d0c996e23a5dee5d30b73f0f8e831338837afe4f5d761d6b",
+    "response": {
+      "body": {
+        "claims": [
+          {
+            "evidence_id": "unsupported",
+            "key": "ai_is_product_or_safety_component",
+            "quote": "At our Lyon office, recruiters send CVs to a service that predicts how well each person fits a vacancy. It puts the applicants in order. The hiring lead normally works down that list when deciding whom to interview.",
+            "value": false
+          },
+          {
+            "evidence_id": "evidence",
+            "key": "scope",
+            "quote": "It puts the applicants in order. The hiring lead normally works down that list when deciding whom to interview.",
+            "value": "eu_deployer"
+          }
+        ],
+        "uncertainties": []
+      },
+      "resolved_model": "qwen2.5:1.5b"
+    },
+    "schema": "airce-cassette/1",
+    "source_provider": "loopback/qwen2.5:1.5b",
+    "usage": {
+      "completion_tokens": 134,
+      "prompt_tokens": 902
+    }
+  }
+}

@@ -48,6 +48,8 @@ class State(StrEnum):
     DRAFT = "DRAFT"
     ASSESSING = "ASSESSING"
     AWAITING_EVIDENCE = "AWAITING_EVIDENCE"
+    PENDING_FACT_VERIFICATION = "PENDING_FACT_VERIFICATION"
+    FACTS_VERIFIED = "FACTS_VERIFIED"
     PENDING_REVIEW = "PENDING_REVIEW"
     APPROVED = "APPROVED"
     REJECTED = "REJECTED"
@@ -76,6 +78,7 @@ class Dossier(Contract):
     affected_persons: Short | None = None
     decisions_influenced: Short | None = None
     human_involvement: Short | None = None
+    model_data_policy: Literal["local_only", "sanitized_external"] = "local_only"
     uncertainties: list[Short] = Field(default_factory=list, max_length=24)
     evidence: list[Evidence] = Field(default_factory=list, max_length=24)
     claims: list[Claim] = Field(default_factory=list, max_length=64)
@@ -92,6 +95,10 @@ class Draft(Contract):
 
 class EvidenceRequest(Contract):
     rationale: Short
+
+
+class ProviderSelection(Contract):
+    profile: SourceId
 
 
 class Review(Contract):

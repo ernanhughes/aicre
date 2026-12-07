@@ -1,6 +1,6 @@
-# AI Risk Classification Engine
+# AIRCE · AI Risk Classification & Evidence Workbench
 
-AIRCE-01 is a reference implementation for proposing and reviewing EU AI Act classifications. It combines evidence-backed intake, a deterministic decision trace and authenticated human review. See the [interview submission](INTERVIEW.md) for the measured results and the [architecture](docs/ARCHITECTURE.md) for the decision boundaries.
+AIRCE is a standalone application for preparing and reviewing evidence-backed EU AI Act classifications. The preserved [interview baseline](docs/enhancement/BASELINE.md) and current [standalone release programme](docs/enhancement/PROGRAMME.md) record the original results and the work toward the Modulos follow-up.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ $server = Start-Job -ArgumentList $PWD.Path -ScriptBlock {
 
 Open [local API documentation](http://127.0.0.1:8000/docs) once startup completes. Use `Receive-Job $server -Keep` to see the startup log. The [API examples](docs/API.md) run in the same PowerShell session and cover structured intake and evidence requests. Use `Stop-Job $server` to stop the server. The default database is `airce.sqlite3`. Set `AIRCE_DB` before startup to choose another file. Without configured identities, the API denies access to data and workflow endpoints.
 
-The exact-text fixture in the API example enables a reproducible extraction demonstration. Other descriptions can be submitted with attested evidence, or queued for additional evidence. The optional OpenAI transport requires an explicitly authorised operator, `AIRCE_PROVIDER=openai`, `AIRCE_AUTHORIZE_PAID_CALLS=yes`, `AIRCE_OPENAI_API_KEY` and `AIRCE_OPENAI_MODEL`. It can transmit dossier excerpts to the provider. The default path is local and offline.
+Run `python -m evaluation.demo_workflow` with the project environment to exercise synthetic cassette replay, source verification, a targeted evidence request, a new revision and authorised approval entirely offline. See [R01 configuration and verification](docs/enhancement/R01.md) for local and external OpenAI-compatible endpoints and the role-specific workflow.
 
 ## Evaluate
 
@@ -45,3 +45,5 @@ The evaluator writes [results.json](evaluation/results.json) and returns nonzero
 | Metrics, release gates and incident response | [Production monitoring and strategy](docs/PRODUCTION.md) |
 | Public Modulos discovery and read-only calls | [Live MCP transcript with schemas, requests and responses](docs/modulos-mcp.json) |
 | Implementation corrections and remaining limits | [Engineering review](docs/ENGINEERING_REVIEW.md), [test suite](tests/test_airce.py) |
+| Standalone release and current evidence | [Release programme](docs/enhancement/PROGRAMME.md), [R01 review packet](docs/enhancement/R01.md), [provider qualification](docs/enhancement/PROVIDERS.md), [owner review queue](docs/review_queue.md) |
+| External open-source benchmark | [Prepared cases, controlled variants and execution gates](docs/EXTERNAL_ASSESSMENT_REPORT.md) |

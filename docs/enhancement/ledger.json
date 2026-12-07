@@ -29,7 +29,7 @@
       "proposed_correction": "Add explicit external/local compatible, fixture and cassette modes with one extraction contract.",
       "acceptance_criteria": "Prove explicit mode selection, unfamiliar synthetic input through mocked transport, unchanged deterministic classification, and fail-closed provider failures.",
       "responsible_commission": "AIRCE-R01",
-      "status": "open",
+      "status": "independently_reviewed_owner_acceptance_pending",
       "required_owner_decisions": []
     },
     {
@@ -50,7 +50,7 @@
       "proposed_correction": "Version a plain-language prompt with definitions, provenance and explicit uncertainty. Keep model outputs advisory.",
       "acceptance_criteria": "Test unknown or unsupported values, exact source spans, malformed records and embedded instructions without any classification, rule or approval authority.",
       "responsible_commission": "AIRCE-R01",
-      "status": "open",
+      "status": "independently_reviewed_owner_acceptance_pending",
       "required_owner_decisions": []
     },
     {
@@ -71,7 +71,7 @@
       "proposed_correction": "Add configured input/output pricing, per-run and aggregate budgets, and execution records carrying requested and resolved model, usage and errors.",
       "acceptance_criteria": "Offline tests reconcile measured-token charges with configured pricing, preserve unknowns for missing usage, and stop dispatch once authorisation or budget is unavailable.",
       "responsible_commission": "AIRCE-R01",
-      "status": "open",
+      "status": "independently_reviewed_owner_acceptance_pending",
       "required_owner_decisions": [
         "Owner explicitly approves any paid run and its cap."
       ]
@@ -93,7 +93,7 @@
       "proposed_correction": "Introduce opt-in sanitised cassettes keyed by versioned request fingerprints and a separate replay adapter.",
       "acceptance_criteria": "A missing cassette reports cassette_missing without touching the network. Test payload and header hygiene, replay identity and malformed cassettes.",
       "responsible_commission": "AIRCE-R01",
-      "status": "open",
+      "status": "independently_reviewed_owner_acceptance_pending",
       "required_owner_decisions": [
         "Owner sets what dossier data may reach external providers and what evidence can be retained before live qualification."
       ]
@@ -117,7 +117,7 @@
       "proposed_correction": "Add audited, revision-bound analyst actions and provenance for accepted facts; classify after verification.",
       "acceptance_criteria": "Show immutable proposal identity, accepted evidence in a new revision, rejection/clarification, stale and competing updates, and deterministic reassessment.",
       "responsible_commission": "AIRCE-R01",
-      "status": "open",
+      "status": "independently_reviewed_owner_acceptance_pending",
       "required_owner_decisions": [
         "Owner reviews the role and fact acceptance policy."
       ]
@@ -139,7 +139,7 @@
       "proposed_correction": "Enforce subject-based separation of duties inside the transactional review path.",
       "acceptance_criteria": "Show that the same subject cannot review its own draft or accepted facts across role changes, while an independent reviewer can.",
       "responsible_commission": "AIRCE-R01",
-      "status": "open",
+      "status": "independently_reviewed_owner_acceptance_pending",
       "required_owner_decisions": [
         "Owner confirms the separation rules for operators, analysts and reviewers."
       ]
@@ -162,7 +162,7 @@
       "proposed_correction": "Create deterministic evidence request templates driven by the earliest unresolved rule and source validation issues.",
       "acceptance_criteria": "For missing, disputed, unsupported or invalid evidence, test trace-ordered requests with provisions and actionable evidence types.",
       "responsible_commission": "AIRCE-R01",
-      "status": "open",
+      "status": "independently_reviewed_owner_acceptance_pending",
       "required_owner_decisions": []
     },
     {
@@ -700,5 +700,12 @@
         "Owner selects a different reviewer and separately approves any publication, paid run or deployment."
       ]
     }
-  ]
+  ],
+  "standalone_followup": {
+    "external_benchmark": "AIRCE-EXT-01",
+    "evidence_preparation_can_run_in_parallel": true,
+    "execution_gate": "Owner-approved pinned dossier and reference freeze; explicit paid authorisation if required.",
+    "external_benchmark_status": "preparation_complete_pending_owner_review_and_freeze",
+    "provider_extension_evidence": "docs/enhancement/provider-qualification.json"
+  }
 }

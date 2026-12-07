@@ -51,6 +51,14 @@ def read_assessment(db, assessment_id):
     return row
 
 
+def assessment_events(db, assessment_id, action):
+    rows = db.execute(
+        "SELECT payload FROM audit WHERE json_extract(payload, '$.assessment_id')=? "
+        "AND json_extract(payload, '$.action')=? ORDER BY seq", (assessment_id, action),
+    )
+    return [json.loads(row["payload"]) for row in rows]
+
+
 class Store:
     def __init__(self, path):
         self.path = path
@@ -93,6 +101,22 @@ class Store:
             self.append(db, actor, "USE_CASE_CREATED", use_case_id=use_case_id, details={"name_sha256": fingerprint(name)})
         return {"id": use_case_id, "name": name}
 
+    def selected_provider(self):
+        with self.transaction() as db:
+            if not self.verify_in_transaction(db)["valid"]:
+                raise WorkflowError(409, "Audit verification failed. Investigate before provider selection.")
+            row = db.execute(
+                "SELECT json_extract(payload, '$.details.profile') AS profile FROM audit "
+                "WHERE json_extract(payload, '$.action')='PROVIDER_PROFILE_SELECTED' ORDER BY seq DESC LIMIT 1"
+            ).fetchone()
+            return row["profile"] if row else "default"
+
+    def select_provider(self, profile, actor):
+        with self.transaction(write=True) as db:
+            if not self.verify_in_transaction(db)["valid"]:
+                raise WorkflowError(409, "Audit verification failed. Investigate before provider selection.")
+            self.append(db, actor, "PROVIDER_PROFILE_SELECTED", details={"profile": profile})
+
     def create_draft(self, use_case_id, draft, actor):
         assessment_id = uuid4().hex
         dossier = draft.dossier.model_dump(mode="json")
@@ -127,6 +151,23 @@ class Store:
             "approved_outcome": result["outcome"] if row["state"] == "APPROVED" else None,
         }
 
+    @staticmethod
+    def fact_decisions(db, assessment_id):
+        return {event["details"]["proposal_id"]: {
+            "decision": event["details"]["decision"], "rationale": event["details"]["rationale"],
+            "actor": event["actor"], "timestamp_utc": event["timestamp_utc"],
+        } for event in assessment_events(db, assessment_id, "FACT_PROPOSAL_REVIEWED")}
+
+    def proposals(self, assessment_id):
+        with self.transaction() as db:
+            row = read_assessment(db, assessment_id)
+            if not self.verify_in_transaction(db)["valid"]:
+                raise WorkflowError(409, "Audit verification failed. Investigate before verification.")
+            result = json.loads(row["result"]) if row["result"] else {}
+            decisions = self.fact_decisions(db, assessment_id)
+        return [proposal | {"verification": decisions.get(proposal["id"])}
+                for proposal in result.get("model_suggestions", []) if "id" in proposal]
+
     def get(self, assessment_id):
         with self.transaction() as db:
             return self.get_in_transaction(db, assessment_id)
@@ -134,7 +175,7 @@ class Store:
     def get_in_transaction(self, db, assessment_id):
         return self.public(read_assessment(db, assessment_id))
 
-    def start(self, assessment_id, actor, now):
+    def start(self, assessment_id, actor, now, include_verified=False, lease_seconds=60):
         run_id = uuid4().hex
         with self.transaction(write=True) as db:
             row = read_assessment(db, assessment_id)
@@ -142,13 +183,42 @@ class Store:
                 self.append(db, actor, "ASSESSMENT_LEASE_EXPIRED", row=row)
             elif row["state"] != "DRAFT":
                 raise WorkflowError(409, "Assessment cannot be started in its current state")
+            verified = None
+            if include_verified:
+                if not self.verify_in_transaction(db)["valid"]:
+                    raise WorkflowError(409, "Audit verification failed. Investigate before classification.")
+                creation = assessment_events(db, assessment_id, "DRAFT_CREATED")
+                if creation and creation[0]["details"].get("verified_from"):
+                    verified = self.verified_facts(db, creation[0]["details"]["verified_from"])
             db.execute("UPDATE assessments SET state='ASSESSING', run_id=?, lease_until=? WHERE id=?",
-                       (run_id, now + 60, assessment_id))
+                       (run_id, now + lease_seconds, assessment_id))
             self.append(db, actor, "ASSESSING", row=read_assessment(db, assessment_id))
-            return run_id, json.loads(row["dossier"])
+            payload = json.loads(row["dossier"])
+            return (run_id, payload, verified) if include_verified else (run_id, payload)
+
+    def verified_facts(self, db, source_assessment_id):
+        original = read_assessment(db, source_assessment_id)
+        result = json.loads(original["result"])
+        decisions = self.fact_decisions(db, source_assessment_id)
+        return [
+            proposal | {"accepted_by": decisions[proposal["id"]]["actor"],
+                        "source_assessment_id": source_assessment_id}
+            for proposal in result["model_suggestions"]
+            if decisions[proposal["id"]]["decision"] == "ACCEPTED"
+        ]
 
     def finish(self, assessment_id, run_id, result, actor):
         with self.transaction(write=True) as db:
+            row = read_assessment(db, assessment_id)
+            if row["run_id"] != run_id or row["state"] != "ASSESSING":
+                raise WorkflowError(409, "Assessment run has been superseded")
+            if result.get("classification_deferred"):
+                result = result | {"model_suggestions": [
+                    proposal | {"id": fingerprint({"assessment_id": row["id"], "revision": row["revision"],
+                                                   "input_sha256": result["execution"]["input_sha256"],
+                                                   "proposal": proposal})}
+                    for proposal in result["model_suggestions"]
+                ]}
             changed = db.execute(
                 "UPDATE assessments SET state=?, result=?, run_id=NULL, lease_until=NULL "
                 "WHERE id=? AND run_id=? AND state='ASSESSING'",
@@ -164,6 +234,57 @@ class Store:
             })
             return self.public(row)
 
+    def review_fact(self, assessment_id, proposal_id, actor, decision, rationale):
+        with self.transaction(write=True) as db:
+            row = read_assessment(db, assessment_id)
+            if row["state"] != "PENDING_FACT_VERIFICATION":
+                raise WorkflowError(409, "Assessment is not awaiting fact verification")
+            if not self.verify_in_transaction(db)["valid"]:
+                raise WorkflowError(409, "Audit verification failed. Investigate before verification.")
+            suggestions = json.loads(row["result"])["model_suggestions"]
+            if not any(proposal["id"] == proposal_id for proposal in suggestions):
+                raise WorkflowError(404, "Fact proposal not found on this revision")
+            if proposal_id in self.fact_decisions(db, assessment_id):
+                raise WorkflowError(409, "Fact proposal already decided")
+            self.append(db, actor, "FACT_PROPOSAL_REVIEWED", row=row, details={
+                "proposal_id": proposal_id, "decision": decision, "rationale": rationale,
+            })
+            return {"proposal_id": proposal_id, "decision": decision}
+
+    def complete_verification(self, assessment_id, actor):
+        with self.transaction(write=True) as db:
+            row = read_assessment(db, assessment_id)
+            if row["state"] != "PENDING_FACT_VERIFICATION":
+                raise WorkflowError(409, "Assessment is not awaiting fact verification")
+            if not self.verify_in_transaction(db)["valid"]:
+                raise WorkflowError(409, "Audit verification failed. Investigate before verification.")
+            suggestions = json.loads(row["result"])["model_suggestions"]
+            if len(self.fact_decisions(db, assessment_id)) != len(suggestions):
+                raise WorkflowError(409, "Every fact proposal requires a decision before completion")
+            revision_id = uuid4().hex
+            db.execute("UPDATE assessments SET state='FACTS_VERIFIED' WHERE id=?", (assessment_id,))
+            self.append(db, actor, "FACT_VERIFICATION_COMPLETED", row=read_assessment(db, assessment_id),
+                        details={"verified_revision_id": revision_id})
+            db.execute("INSERT INTO assessments VALUES (?, ?, ?, ?, ?, 'DRAFT', NULL, NULL, NULL)",
+                       (revision_id, row["use_case_id"], row["revision"] + 1, assessment_id, row["dossier"]))
+            child = read_assessment(db, revision_id)
+            self.append(db, actor, "DRAFT_CREATED", row=child, details={
+                "verified_from": assessment_id,
+                "input_sha256": fingerprint(json.loads(row["dossier"])),
+            })
+            return self.public(child)
+
+    def review_contributors(self, db, assessment_id):
+        created = assessment_events(db, assessment_id, "DRAFT_CREATED")
+        if not created:
+            return set()
+        subjects = {created[0]["actor"]}
+        original = created[0]["details"].get("verified_from")
+        if original:
+            subjects.update(event["actor"] for event in assessment_events(db, original, "DRAFT_CREATED"))
+            subjects.update(decision["actor"] for decision in self.fact_decisions(db, original).values())
+        return subjects
+
     def review_transition(self, assessment_id, actor, state, rationale, requested_outcome=None, approval_release=None):
         with self.transaction(write=True) as db:
             row = read_assessment(db, assessment_id)
@@ -171,6 +292,8 @@ class Store:
                 raise WorkflowError(409, "Assessment is not pending review")
             if not self.verify_in_transaction(db)["valid"]:
                 raise WorkflowError(409, "Audit verification failed. Investigate before review.")
+            if actor in self.review_contributors(db, assessment_id):
+                raise WorkflowError(403, "Review requires a subject independent of draft creation and fact verification")
             proposal = json.loads(row["result"])
             if state == "APPROVED" and approval_release != (proposal["snapshot_sha256"], proposal["rule_version"]):
                 raise WorkflowError(409, "The proposal requires reassessment against the active release")

@@ -6,7 +6,7 @@
 
 - Repository `C:\Projects\aicre`, branch `codex/airce`. The audited source revision is `9b4347974afd1c910c9872425a4b0c81c4d16566`. The local `main` and locally known `origin/main` both pointed to `d85bf5f`. This was a local ref inspection.
 - `3e82612` preserved the initial implementation and MCP transcript. `c2d7ad1` added snapshot and review integrity. `3b805c9` added the final workflow, evaluation and production documentation. The only later changes through the baseline were documentation commits `b6c6672` and `9b43479`, touching `README.md`, `INTERVIEW.md` and `docs/PRODUCTION.md`.
-- At intake, the only untracked artefact was the owner-supplied [independent brief](../../ENHANCEMENT_BRIEF.md). AIRCE-02A reads it and records its SHA-256 without rewriting or staging it. The original interview report, code, rule catalog, MCP transcript and evaluation evidence are preserved at the source revision. The rerun is stored separately. [Verification record](verification.json)
+- At intake, the only untracked artefact was the owner-supplied independent brief (`ENHANCEMENT_BRIEF.md`, supplied locally). AIRCE-02A reads it and records its SHA-256 without rewriting or staging it. The original interview report, code, rule catalog, MCP transcript and evaluation evidence are preserved at the source revision. The rerun is stored separately. [Verification record](verification.json)
 - The Git inventory showed one worktree, no AIRCE-02 branch and no tracked standalone frontend, frontend manifest or UI build. FastAPI's generated OpenAPI surface is present. No frontend activity was visible in the inspected repository and refs. Work elsewhere would require separate evidence before AIRCE-10.
 
 ## Reproduced results

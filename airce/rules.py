@@ -1,5 +1,6 @@
 from .contracts import FactKey as F, Outcome as O
 from .knowledge import RULES_VERSION, resolve
+from .requests import targeted_requests
 
 
 EXCLUSIONS = {
@@ -9,7 +10,7 @@ EXCLUSIONS = {
 
 def classify(dossier, facts, disputed, issues, snapshot):
     trace = []
-    missing = set()
+    unresolved = {}
 
     def get(key):
         return facts.get(key, {}).get("value")
@@ -18,15 +19,20 @@ def classify(dossier, facts, disputed, issues, snapshot):
         trace.append({"rule": rule, "finding": finding, "provisions": list(refs)})
 
     def require(*keys):
-        missing.update(key for key in keys if get(key) is None)
-        return not any(get(key) is None for key in keys)
+        missing_now = [key for key in keys if get(key) is None]
+        for key in missing_now:
+            unresolved.setdefault(key, "missing")
+        return not missing_now
 
     def result(outcome, *actions):
         refs = resolve(snapshot, [ref for row in trace for ref in row["provisions"]])
         return {
             "outcome": outcome, "regulatory_version": snapshot["version"], "rule_version": RULES_VERSION,
             "snapshot_sha256": snapshot["sha256"], "citations": refs, "established_facts": facts,
-            "disputed_facts": disputed, "missing_facts": sorted(missing), "issues": issues,
+            "disputed_facts": disputed, "missing_facts": sorted(key for key in unresolved if get(key) is None),
+            "issues": issues,
+            "evidence_requests": (targeted_requests(snapshot, unresolved, facts, disputed, issues)
+                                  if outcome == O.INSUFFICIENT_EVIDENCE else []),
             "reported_uncertainties": dossier.uncertainties, "decision_trace": trace,
             "next_actions": list(actions), "application_dates": snapshot["application_dates"],
             "review_status": "AWAITING_EVIDENCE" if outcome == O.INSUFFICIENT_EVIDENCE else "PENDING_REVIEW",
@@ -80,6 +86,8 @@ def classify(dossier, facts, disputed, issues, snapshot):
     if get(F.EMOTION_CONTEXT) is True:
         ready = require(F.EMOTION_EXCEPTION) and ready
     if not ready or get(F.OTHER_PROHIBITIONS) is not True:
+        if get(F.OTHER_PROHIBITIONS) is False:
+            unresolved[F.OTHER_PROHIBITIONS] = "unresolved"
         return abstain("Complete evidence-backed Article 5 screening, including unsupported practices.")
 
     step("annex_i", "Check product role, listed legislation and mandatory health/safety conformity assessment.",
@@ -105,6 +113,7 @@ def classify(dossier, facts, disputed, issues, snapshot):
     if not require(F.ANNEX_III) or annex == "unsupported":
         return abstain("Establish the Annex III use or obtain a specialist mapping.")
     if get(F.EMOTION_CONTEXT) is True and annex != "emotion_recognition":
+        unresolved[F.ANNEX_III] = "disputed"
         return abstain("Reconcile the emotion-inference finding with the Annex III mapping.")
     if annex in {"none", "financial_fraud_only"}:
         if annex == "financial_fraud_only":
@@ -114,6 +123,8 @@ def classify(dossier, facts, disputed, issues, snapshot):
     step("annex_iii_match", f"Attested listed use: {annex}.", snapshot["coverage"]["annex_iii"][annex])
     if annex == "emotion_recognition":
         if not require(F.BIOMETRIC_PERMITTED) or get(F.BIOMETRIC_PERMITTED) is not True:
+            if get(F.BIOMETRIC_PERMITTED) is False:
+                unresolved[F.BIOMETRIC_PERMITTED] = "unresolved"
             return abstain("Establish whether the biometric use is permitted under relevant Union and national law.")
     step("article_6_3", "Check profiling, harm, influence and the statutory task conditions.", "6(3)", "3(52)")
     if get(F.PROFILING) is True:

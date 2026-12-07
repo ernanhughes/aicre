@@ -1,6 +1,7 @@
 import asyncio
 import json
 import sqlite3
+from decimal import Decimal
 from concurrent.futures import ThreadPoolExecutor
 
 import httpx
@@ -11,6 +12,7 @@ from airce.api import Actor, app_factory, create_app
 from airce.contracts import Claim, Dossier, Outcome
 from airce.extraction import Call, Extraction, FIXTURE_TEXT, FixtureProvider, OpenAIProvider, assess
 from airce.knowledge import Knowledge, KnowledgeError, resolve
+from airce.model_records import BudgetLedger, nanos
 from airce.store import Store, WorkflowError
 from evaluation.run import load_corpus, make_dossier
 
@@ -258,7 +260,7 @@ def test_invalid_model_quote_is_rejected():
     assert result["execution"]["errors"] == ["model_evidence_invalid"]
 
 
-def test_optional_provider_contract_with_mock_transport(monkeypatch):
+def test_optional_provider_contract_with_mock_transport(monkeypatch, tmp_path):
     attempts = 0
 
     def respond(request):
@@ -283,8 +285,12 @@ def test_optional_provider_contract_with_mock_transport(monkeypatch):
         return original(transport=httpx.MockTransport(respond), **kwargs)
 
     monkeypatch.setattr(httpx, "AsyncClient", fake_client)
-    result = asyncio.run(assess(Dossier(description="Only test data."), Knowledge(),
-                                OpenAIProvider("local-test-token", "local-test-model")))
+    budget = nanos(Decimal("1"))
+    provider = OpenAIProvider("local-test-token", "local-test-model", paid_authorized=True,
+                              price_in=Decimal("1"), price_out=Decimal("2"), run_budget=budget,
+                              ledger=BudgetLedger(tmp_path / "budget.sqlite3", budget))
+    result = asyncio.run(assess(Dossier(description="Only test data.", model_data_policy="sanitized_external"),
+                                Knowledge(), provider))
     assert result["execution"]["input_tokens"] == 25
     assert result["execution"]["output_tokens"] == 12
     assert result["execution"]["cost_usd"] is None

@@ -1,0 +1,68 @@
+{
+  "mode": "cassette",
+  "provenance": "synthetic",
+  "description": "Our hiring team in France uses a tool that infers candidate fit from r\u00e9sum\u00e9s and job requirements. It recommends a short list interviewers use to choose whom to meet.",
+  "initial_evidence_requests": [
+    {
+      "evidence_to_supply": "the intended-purpose record and trial or deployment plan",
+      "fact_key": "exclusion",
+      "provisions": [
+        {
+          "provision": "2(1)",
+          "title": "Scope and Union nexus",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+        },
+        {
+          "provision": "2(3)",
+          "title": "Exclusive military, defence or national security",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+        },
+        {
+          "provision": "2(6)",
+          "title": "Sole scientific research and development",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+        },
+        {
+          "provision": "2(8)",
+          "title": "Pre-market R&D and real-world testing boundary",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+        }
+      ],
+      "question": "Is the use exclusively defence/security, sole scientific R&D, or pre-market development outside real-world testing?",
+      "reason": "missing",
+      "why": "The decision trace is blocked until this fact is established."
+    }
+  ],
+  "accepted_fact_proposals": 9,
+  "example_excerpt": {
+    "end": 63,
+    "evidence_id": "description",
+    "origin": "model_proposal",
+    "quote": "hiring team in France uses a tool that infers candidate fit",
+    "source": "Use-case description",
+    "source_sha256": "a66ea7194bd6ff2696157387f527455d08b9cbdb6f81b02717f1cb39fcaf57c9",
+    "start": 4,
+    "value": "recruitment"
+  },
+  "approved_revision": 4,
+  "approved_outcome": "HIGH_RISK",
+  "citations": [
+    "3(1)",
+    "2(1)",
+    "5",
+    "5(1)(e)",
+    "5(1)(f)",
+    "6(1)",
+    "6(1a)-(1c)",
+    "Annex I",
+    "6(2)",
+    "Annex III",
+    "Annex III.4(a)",
+    "6(3)",
+    "3(52)",
+    "113"
+  ],
+  "decision_replay_matches": true,
+  "audit_verified": true,
+  "transport": "local Uvicorn HTTP"
+}

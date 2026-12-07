@@ -1,3 +1,4 @@
+import hashlib
 import json
 from collections import defaultdict
 
@@ -24,6 +25,17 @@ def valid_value(key, value):
     return type(value) is bool
 
 
+def evidence_source(dossier, evidence_id, quote):
+    if evidence_id == "description":
+        name, text = "Use-case description", dossier.description or ""
+    else:
+        source = next(item for item in dossier.evidence if item.id == evidence_id)
+        name, text = source.source, source.text
+    start = text.index(quote)
+    return {"source": name, "source_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "start": start, "end": start + len(quote)}
+
+
 def validate_evidence(dossier, claims):
     sources = {}
     duplicates = set()
@@ -38,16 +50,19 @@ def validate_evidence(dossier, claims):
 
     grouped = defaultdict(list)
     issues = [f"Duplicate or reserved evidence identifier: {key}" for key in sorted(duplicates)]
-    for claim, origin in claims:
+    for claim, origin, *verification in claims:
         source = sources.get(claim.evidence_id, "")
         if (claim.evidence_id in duplicates or claim.quote not in source
                 or not valid_value(claim.key, claim.value)):
             issues.append(f"{claim.key}: invalid value or unsupported evidence excerpt")
             continue
         if claim.value is not None:
-            grouped[claim.key].append({
+            provenance = {
                 "value": claim.value, "evidence_id": claim.evidence_id, "quote": claim.quote, "origin": origin,
-            })
+            }
+            if verification:
+                provenance.update(verification[0])
+            grouped[claim.key].append(provenance)
     established = {}
     disputed = {}
     for key, items in grouped.items():

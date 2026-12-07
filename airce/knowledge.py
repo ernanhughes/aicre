@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 VERSION = "CELEX:02024R1689-20260727"
-RULES_VERSION = "airce-rules/1.2"
+RULES_VERSION = "airce-rules/1.3"
 SOURCE = "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
 SNAPSHOT_SHA256 = "ec12867368faaef15d66a3dd8468e5f90b80dc187103837449b8c8e11b5bd613"
 

@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import time
@@ -10,11 +11,13 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from starlette.concurrency import run_in_threadpool
 
-from .contracts import Dossier, Draft, EvidenceRequest, Review, UseCase
-from .extraction import FixtureProvider, OpenAIProvider, assess
+from .contracts import Dossier, Draft, EvidenceRequest, ProviderSelection, Review, UseCase
+from .extraction import FixtureProvider, assess
 from .knowledge import Knowledge, KnowledgeError, RULES_VERSION
 from .metrics import summarize
+from .providers import UnsupportedProvider
 from .rules import classify
+from .settings import load_profiles, settings_view
 from .store import Store, WorkflowError, fingerprint
 
 
@@ -30,20 +33,24 @@ def configured_identities():
     for subject, identity in identities.items():
         token = identity["token"]
         role = identity["role"]
-        if role not in {"editor", "reviewer"} or len(token) < 32 or token in tokens or not subject:
-            raise ValueError("Configure distinct editor/reviewer bearer tokens of at least 32 characters")
+        if role not in {"editor", "analyst", "reviewer", "admin"} or len(token) < 32 or token in tokens or not subject:
+            raise ValueError("Configure distinct bearer tokens of at least 32 characters for declared roles")
         tokens[token] = Actor(subject, role)
     return tokens
 
 
-def create_app(path=None, *, identities=None, provider=None, knowledge=None):
+def create_app(path=None, *, identities=None, provider=None, knowledge=None, profiles=None):
     store = Store(path or os.getenv("AIRCE_DB", "airce.sqlite3"))
-    provider = provider or FixtureProvider()
+    profiles = profiles or {"default": provider or FixtureProvider()}
     knowledge = knowledge or Knowledge()
     identities = configured_identities() if identities is None else identities
     credentials = {fingerprint(token): actor for token, actor in identities.items()}
-    app = FastAPI(title="AI Risk Classification Engine", version="1.0")
+    app = FastAPI(title="AIRCE · AI Risk Classification & Evidence Workbench", version="1.1")
     bearer = HTTPBearer(auto_error=False)
+
+    def selected_provider():
+        selected = store.selected_provider()
+        return profiles.get(selected) or UnsupportedProvider(selected, "provider_profile_unavailable")
 
     def authenticated(token: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
         actor = credentials.get(fingerprint(token.credentials)) if token else None
@@ -61,6 +68,16 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None):
             raise HTTPException(403, "Reviewer authority required")
         return actor
 
+    def analyst(actor: Annotated[Actor, Depends(authenticated)]):
+        if actor.role != "analyst":
+            raise HTTPException(403, "Analyst authority required")
+        return actor
+
+    def admin(actor: Annotated[Actor, Depends(authenticated)]):
+        if actor.role != "admin":
+            raise HTTPException(403, "Administrator authority required")
+        return actor
+
     @app.exception_handler(WorkflowError)
     def workflow_error(request: Request, error: WorkflowError):
         return JSONResponse({"detail": str(error)}, status_code=error.status)
@@ -75,13 +92,61 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None):
 
     @app.post("/assessments/{assessment_id}/run")
     async def run(assessment_id: str, actor: Annotated[Actor, Depends(editor)]):
-        run_id, payload = await run_in_threadpool(store.start, assessment_id, actor.subject, time.time())
-        result = await assess(Dossier.model_validate(payload), knowledge, provider)
+        provider = await run_in_threadpool(selected_provider)
+        configured_window = getattr(provider, "timeout", 8) * getattr(provider, "max_attempts", 2)
+        lease = max(60, configured_window + 15)
+        run_id, payload, verified = await run_in_threadpool(
+            store.start, assessment_id, actor.subject, time.time(), True, lease,
+        )
+        result = await assess(Dossier.model_validate(payload), knowledge, provider, verified=verified, bind_proposals=True)
         return await run_in_threadpool(store.finish, assessment_id, run_id, result, actor.subject)
+
+    @app.get("/settings/provider")
+    def provider_status(actor: Annotated[Actor, Depends(authenticated)]):
+        return settings_view(profiles, store.selected_provider())
+
+    @app.put("/settings/provider")
+    def select_provider(body: ProviderSelection, actor: Annotated[Actor, Depends(admin)]):
+        provider = profiles.get(body.profile)
+        if provider is None or isinstance(provider, UnsupportedProvider):
+            raise HTTPException(422, "Select an enabled, owner-configured profile")
+        store.select_provider(body.profile, actor.subject)
+        return settings_view(profiles, body.profile)
+
+    @app.post("/settings/provider/connection-test")
+    async def probe_provider(actor: Annotated[Actor, Depends(admin)]):
+        provider = await run_in_threadpool(selected_provider)
+        details = {"provider": provider.version, "model": getattr(provider, "model", None),
+                   "generation_attempted": False}
+        probe = getattr(provider, "probe", None)
+        if probe is None:
+            return details | {"status": "unsupported", "reason": "connection_test_unavailable"}
+        try:
+            return details | await asyncio.wait_for(probe(), timeout=5)
+        except TimeoutError:
+            return details | {"status": "unavailable", "reason": "timeout"}
 
     @app.get("/assessments/{assessment_id}")
     def get_assessment(assessment_id: str, actor: Annotated[Actor, Depends(authenticated)]):
         return store.get(assessment_id)
+
+    @app.get("/assessments/{assessment_id}/proposals")
+    def get_proposals(assessment_id: str, actor: Annotated[Actor, Depends(authenticated)]):
+        return store.proposals(assessment_id)
+
+    @app.post("/assessments/{assessment_id}/proposals/{proposal_id}/accept")
+    def accept_fact(assessment_id: str, proposal_id: str, body: EvidenceRequest,
+                    actor: Annotated[Actor, Depends(analyst)]):
+        return store.review_fact(assessment_id, proposal_id, actor.subject, "ACCEPTED", body.rationale)
+
+    @app.post("/assessments/{assessment_id}/proposals/{proposal_id}/reject")
+    def reject_fact(assessment_id: str, proposal_id: str, body: EvidenceRequest,
+                    actor: Annotated[Actor, Depends(analyst)]):
+        return store.review_fact(assessment_id, proposal_id, actor.subject, "REJECTED", body.rationale)
+
+    @app.post("/assessments/{assessment_id}/fact-verification/complete", status_code=201)
+    def complete_verification(assessment_id: str, actor: Annotated[Actor, Depends(analyst)]):
+        return store.complete_verification(assessment_id, actor.subject)
 
     @app.post("/assessments/{assessment_id}/replay")
     def replay(assessment_id: str, actor: Annotated[Actor, Depends(reviewer)]):
@@ -90,8 +155,8 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None):
                 raise HTTPException(409, "Audit verification failed. Investigate before replay.")
             assessment = store.get_in_transaction(db, assessment_id)
         previous = assessment["result"]
-        if previous is None:
-            raise HTTPException(409, "A completed result is required for replay")
+        if previous is None or previous.get("classification_deferred"):
+            raise HTTPException(409, "A completed classification result is required for replay")
         try:
             snapshot = knowledge.load()
         except KnowledgeError as error:
@@ -153,11 +218,5 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None):
 
 def app_factory():
     mode = os.getenv("AIRCE_PROVIDER", "fixture")
-    if mode == "fixture":
-        return create_app()
-    if mode == "openai":
-        if os.getenv("AIRCE_AUTHORIZE_PAID_CALLS") != "yes":
-            raise RuntimeError("Explicit operator authorisation is required to enable paid extraction")
-        provider = OpenAIProvider(os.environ["AIRCE_OPENAI_API_KEY"], os.environ["AIRCE_OPENAI_MODEL"])
-        return create_app(provider=provider)
-    raise RuntimeError("AIRCE_PROVIDER must be fixture or openai")
+    path = os.getenv("AIRCE_DB", "airce.sqlite3")
+    return create_app(path, profiles=load_profiles(path, mode))

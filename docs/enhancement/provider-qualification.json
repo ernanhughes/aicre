@@ -1,0 +1,77 @@
+{
+  "inspection_date": "2026-12-07",
+  "localhost_and_catalog_metadata": {
+    "ollama": {
+      "installed": "0.40.21",
+      "models_http_status": 200,
+      "listed_models": 50,
+      "candidate_models": [
+        "qwen2.5:1.5b",
+        "gemma3:latest"
+      ],
+      "inference": "local_smoke_recorded"
+    },
+    "llama.cpp": {
+      "installed": "1.1.0-dev build 12800, commit 47d6192fc",
+      "default_endpoint_probe": "ConnectError",
+      "inference": "not_run",
+      "adapter": "OpenAI-compatible HTTP, mocked"
+    },
+    "opencode": {
+      "installed": "2.4.1",
+      "cli_runtime": "unsupported_pending_isolation_and_usage_qualification",
+      "authenticated_model_execution": false
+    },
+    "opencode_go_public_catalog": {
+      "uri": "https://opencode.ai/inference/go/v1/models",
+      "http_status": 200,
+      "listed_models": 36,
+      "candidate_ids": [
+        "deepseek-v4.1-flash",
+        "gpt-6-luna",
+        "claude-haiku-5-5"
+      ],
+      "credentials_sent": false,
+      "generation_attempted": false,
+      "account_allowance_verified": false
+    },
+    "pi": {
+      "installed": "1.7.0",
+      "cli_runtime": "unsupported_pending_isolation_and_usage_qualification",
+      "authenticated_model_execution": false
+    },
+    "openai_compatible_external": {
+      "adapter": "mocked",
+      "paid_calls": 0
+    },
+    "cassette": {
+      "adapter": "offline_replay",
+      "http_demo": "r01-demo.json"
+    }
+  },
+  "local_inference_evidence": "r01-local-smoke.json",
+  "definition": "Installed versions and metadata are transport and candidate evidence, not account rights, model quality or production qualification.",
+  "application_probes": {
+    "default": {
+      "provider": "fixture/1.0",
+      "model": null,
+      "generation_attempted": false,
+      "status": "offline_ready",
+      "network": false
+    },
+    "ollama-smoke": {
+      "provider": "ollama/qwen2.5:1.5b",
+      "model": "qwen2.5:1.5b",
+      "generation_attempted": false,
+      "status": "reachable",
+      "configured_model_listed": true
+    },
+    "llama-smoke": {
+      "provider": "llama.cpp/llama-local",
+      "model": "llama-local",
+      "generation_attempted": false,
+      "status": "unavailable",
+      "reason": "ConnectError"
+    }
+  }
+}
