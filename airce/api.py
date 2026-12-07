@@ -12,8 +12,9 @@ from starlette.concurrency import run_in_threadpool
 
 from .contracts import Dossier, Draft, EvidenceRequest, Review, UseCase
 from .extraction import FixtureProvider, OpenAIProvider, assess
-from .knowledge import Knowledge, KnowledgeError
+from .knowledge import Knowledge, KnowledgeError, RULES_VERSION
 from .metrics import summarize
+from .rules import classify
 from .store import Store, WorkflowError, fingerprint
 
 
@@ -82,21 +83,43 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None):
     def get_assessment(assessment_id: str, actor: Annotated[Actor, Depends(authenticated)]):
         return store.get(assessment_id)
 
+    @app.post("/assessments/{assessment_id}/replay")
+    def replay(assessment_id: str, actor: Annotated[Actor, Depends(reviewer)]):
+        with store.transaction() as db:
+            if not store.verify_in_transaction(db)["valid"]:
+                raise HTTPException(409, "Audit verification failed. Investigate before replay.")
+            assessment = store.get_in_transaction(db, assessment_id)
+        previous = assessment["result"]
+        if previous is None:
+            raise HTTPException(409, "A completed result is required for replay")
+        try:
+            snapshot = knowledge.load()
+        except KnowledgeError as error:
+            raise HTTPException(503, "Replay requires the approved regulatory snapshot") from error
+        if previous["snapshot_sha256"] != snapshot["sha256"] or previous["rule_version"] != RULES_VERSION:
+            raise HTTPException(409, "Replay requires the original rule release and regulatory snapshot")
+        current = classify(Dossier.model_validate(assessment["dossier"]), previous["established_facts"],
+                           previous["disputed_facts"], previous["issues"], snapshot)
+        differences = sorted(key for key, value in current.items()
+                             if key != "review_status" and value != previous[key])
+        return {"assessment_id": assessment_id, "matched": not differences, "different_fields": differences,
+                "rule_version": RULES_VERSION, "snapshot_sha256": snapshot["sha256"]}
+
     @app.post("/assessments/{assessment_id}/evidence-requests")
     def request_evidence(assessment_id: str, body: EvidenceRequest, actor: Annotated[Actor, Depends(reviewer)]):
         return store.review_transition(assessment_id, actor.subject, "AWAITING_EVIDENCE", body.rationale)
 
     @app.post("/assessments/{assessment_id}/reviews")
     def review(assessment_id: str, body: Review, actor: Annotated[Actor, Depends(reviewer)]):
-        approval_snapshot = None
+        approval_release = None
         if body.decision == "APPROVED":
             try:
-                approval_snapshot = knowledge.load()["sha256"]
+                approval_release = (knowledge.load()["sha256"], RULES_VERSION)
             except KnowledgeError as error:
                 raise HTTPException(503, "Approval requires the approved regulatory snapshot") from error
         return store.review_transition(
             assessment_id, actor.subject, body.decision, body.rationale,
-            body.requested_outcome_for_revision, approval_snapshot,
+            body.requested_outcome_for_revision, approval_release,
         )
 
     @app.get("/use-cases/{use_case_id}/history")
@@ -129,9 +152,12 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None):
 
 
 def app_factory():
-    provider = None
-    if os.getenv("AIRCE_PROVIDER") == "openai":
+    mode = os.getenv("AIRCE_PROVIDER", "fixture")
+    if mode == "fixture":
+        return create_app()
+    if mode == "openai":
         if os.getenv("AIRCE_AUTHORIZE_PAID_CALLS") != "yes":
             raise RuntimeError("Explicit operator authorisation is required to enable paid extraction")
         provider = OpenAIProvider(os.environ["AIRCE_OPENAI_API_KEY"], os.environ["AIRCE_OPENAI_MODEL"])
-    return create_app(provider=provider)
+        return create_app(provider=provider)
+    raise RuntimeError("AIRCE_PROVIDER must be fixture or openai")

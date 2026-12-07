@@ -124,11 +124,15 @@ class Store:
             result["review_status"] = row["state"]
         return {key: row[key] for key in ("id", "use_case_id", "revision", "previous_id", "state")} | {
             "dossier": json.loads(row["dossier"]), "result": result,
+            "approved_outcome": result["outcome"] if row["state"] == "APPROVED" else None,
         }
 
     def get(self, assessment_id):
         with self.transaction() as db:
-            return self.public(read_assessment(db, assessment_id))
+            return self.get_in_transaction(db, assessment_id)
+
+    def get_in_transaction(self, db, assessment_id):
+        return self.public(read_assessment(db, assessment_id))
 
     def start(self, assessment_id, actor, now):
         run_id = uuid4().hex
@@ -160,16 +164,16 @@ class Store:
             })
             return self.public(row)
 
-    def review_transition(self, assessment_id, actor, state, rationale, requested_outcome=None, approval_snapshot=None):
+    def review_transition(self, assessment_id, actor, state, rationale, requested_outcome=None, approval_release=None):
         with self.transaction(write=True) as db:
             row = read_assessment(db, assessment_id)
             if row["state"] != "PENDING_REVIEW":
                 raise WorkflowError(409, "Assessment is not pending review")
-            if not self._verify(db)["valid"]:
+            if not self.verify_in_transaction(db)["valid"]:
                 raise WorkflowError(409, "Audit verification failed. Investigate before review.")
             proposal = json.loads(row["result"])
-            if state == "APPROVED" and (not approval_snapshot or approval_snapshot != proposal["snapshot_sha256"]):
-                raise WorkflowError(409, "The proposal requires reassessment against the approved snapshot")
+            if state == "APPROVED" and approval_release != (proposal["snapshot_sha256"], proposal["rule_version"]):
+                raise WorkflowError(409, "The proposal requires reassessment against the active release")
             if requested_outcome and requested_outcome == proposal["outcome"]:
                 raise WorkflowError(422, "A requested alternative must differ from the current proposal")
             db.execute("UPDATE assessments SET state=? WHERE id=?", (state, assessment_id))
@@ -191,10 +195,10 @@ class Store:
 
     def verify_audit(self):
         with self.transaction() as db:
-            return self._verify(db)
+            return self.verify_in_transaction(db)
 
     @staticmethod
-    def _verify(db):
+    def verify_in_transaction(db):
         previous = GENESIS
         latest_fingerprints = {}
         seq = 0

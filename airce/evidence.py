@@ -7,7 +7,7 @@ from .contracts import FactKey as F
 ENUMS = {
     F.SCOPE: {"eu_market", "eu_deployer", "third_country_union_output", "no_union_nexus", "unsupported"},
     F.EXCLUSION: {"none", "exclusive_defence", "sole_scientific_rd", "pre_market_non_real_world_rd", "unsupported"},
-    F.LEGISLATION: {"2017/745", "2017/746", "2023/1230", "none", "unsupported"},
+    F.LEGISLATION: {"2014/53/EU", "2017/745", "2017/746", "2023/1230", "none", "unsupported"},
     F.ANNEX_III: {
         "none", "unsupported", "emotion_recognition", "education_admission", "recruitment",
         "worker_management", "personal_credit", "financial_fraud_only",

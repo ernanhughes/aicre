@@ -4,12 +4,16 @@ from pathlib import Path
 
 
 VERSION = "CELEX:02024R1689-20260727"
-RULES_VERSION = "airce-rules/1.1"
+RULES_VERSION = "airce-rules/1.2"
 SOURCE = "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
-SNAPSHOT_SHA256 = "2565a0a57de834a179299fa7305339b069e61c78db1baf53fe2b865a9dd0f735"
+SNAPSHOT_SHA256 = "ec12867368faaef15d66a3dd8468e5f90b80dc187103837449b8c8e11b5bd613"
 
 
 class KnowledgeError(Exception):
+    pass
+
+
+class CitationError(KnowledgeError):
     pass
 
 
@@ -39,4 +43,4 @@ def resolve(snapshot, refs):
             for ref in dict.fromkeys(refs)
         ]
     except (KeyError, TypeError) as error:
-        raise KnowledgeError("Citation absent from approved snapshot") from error
+        raise CitationError("Citation absent from approved snapshot") from error

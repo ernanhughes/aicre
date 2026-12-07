@@ -31,7 +31,8 @@
     "Annex III.3(a)": "Education access, admission or assignment",
     "Annex III.4(a)": "Recruitment or selection",
     "Annex III.4(b)": "Specified worker management or evaluation",
-    "Annex III.5(b)": "Natural-person creditworthiness, with financial-fraud exclusion"
+    "Annex III.5(b)": "Natural-person creditworthiness, with financial-fraud exclusion",
+    "Annex I.A.6": "Radio Equipment Directive 2014/53/EU"
   },
   "coverage": {
     "scope": [
@@ -54,7 +55,8 @@
     "annex_i": {
       "2017/745": "Annex I.A.11",
       "2017/746": "Annex I.A.12",
-      "2023/1230": "Annex I.B.21"
+      "2023/1230": "Annex I.B.21",
+      "2014/53/EU": "Annex I.A.6"
     },
     "annex_iii": {
       "emotion_recognition": "Annex III.1(c)",

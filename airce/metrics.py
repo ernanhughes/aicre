@@ -26,7 +26,7 @@ def summarize(assessments, events, active_sha):
         cohort = facts.get(F.ANNEX_III, {}).get("value", "annex_iii_unmapped")
         cohorts[cohort][result["outcome"]] += 1
         run = result["execution"]
-        versions[(run["provider_version"], run["prompt_version"], result["rule_version"],
+        versions[(run["provider_version"], run.get("resolved_model"), run["prompt_version"], result["rule_version"],
                   result["regulatory_version"], result["snapshot_sha256"])] += 1
         latency.append(run["latency_ms"])
         retries += run["retries"]
@@ -36,6 +36,8 @@ def summarize(assessments, events, active_sha):
             "unsupported evidence excerpt" in issue for issue in result["issues"]
         )
         evidence_issues["invalid_model_excerpts_or_values"] += run["errors"].count("model_evidence_invalid")
+        evidence_issues["model_operator_disagreements"] += run["errors"].count("model_operator_disagreement")
+        evidence_issues["citation_resolution_failures"] += run["errors"].count("CitationError")
         evidence_issues["missing_fact_slots"] += len(result["missing_facts"])
         for key in ("input_tokens", "output_tokens"):
             if run[key] is not None:
@@ -47,12 +49,18 @@ def summarize(assessments, events, active_sha):
     decisions = events["APPROVED"] + events["REJECTED"]
     latency.sort()
     latest = {}
+    latest_approved = {}
     for item in completed:
         key = item["use_case_id"]
         if key not in latest or item["revision"] > latest[key]["revision"]:
             latest[key] = item
+        if item["state"] == "APPROVED" and (key not in latest_approved or
+                                           item["revision"] > latest_approved[key]["revision"]):
+            latest_approved[key] = item
     stale = sorted(item["id"] for item in latest.values()
                    if active_sha and item["result"]["snapshot_sha256"] != active_sha)
+    stale_approved = sorted(item["id"] for item in latest_approved.values()
+                            if active_sha and item["result"]["snapshot_sha256"] != active_sha)
     return {
         "classification_quality": {
             "completed_proposals": len(results), "outcomes": outcomes, "outcomes_by_annex_iii_use": dict(cohorts),
@@ -67,7 +75,8 @@ def summarize(assessments, events, active_sha):
         "evidence_integrity": evidence_issues,
         "behavioural_regression": {
             "observed_configurations": [
-                dict(zip(("provider", "prompt", "rules", "regulation", "snapshot_sha256", "count"), (*key, count)))
+                dict(zip(("provider", "resolved_model", "prompt", "rules", "regulation", "snapshot_sha256", "count"),
+                         (*key, count)))
                 for key, count in versions.items()
             ],
         },
@@ -78,5 +87,6 @@ def summarize(assessments, events, active_sha):
             "cost_usd_observations": cost_count,
             "average_known_cost_usd_per_assessment": cost_sum / cost_count if cost_count else None,
         },
-        "regulatory_drift": {"active_snapshot_sha256": active_sha, "reassessment_candidates": stale},
+        "regulatory_drift": {"active_snapshot_sha256": active_sha, "reassessment_candidates": stale,
+                             "stale_approved_assessments": stale_approved},
     }

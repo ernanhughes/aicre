@@ -48,6 +48,7 @@ class Call:
     input_tokens: int | None = None
     output_tokens: int | None = None
     cost_usd: float | None = None
+    resolved_model: str | None = None
 
 
 class Provider(Protocol):
@@ -103,8 +104,13 @@ class OpenAIProvider:
         response_data = response.json()
         extraction = Extraction.model_validate_json(response_data["choices"][0]["message"]["content"])
         raw_usage = response_data.get("usage") or {}
+        if not isinstance(raw_usage, dict):
+            raise ValueError("Invalid token usage")
         usage = TokenUsage.model_validate({key: raw_usage.get(key) for key in TokenUsage.model_fields})
-        return Call(extraction, usage.prompt_tokens, usage.completion_tokens)
+        resolved_model = response_data.get("model")
+        if not isinstance(resolved_model, str) or len(resolved_model) > 160:
+            resolved_model = None
+        return Call(extraction, usage.prompt_tokens, usage.completion_tokens, resolved_model=resolved_model)
 
 
 async def assess(dossier, knowledge, provider):
@@ -150,6 +156,7 @@ async def assess(dossier, knowledge, provider):
         issues.append("Fact extraction unavailable")
     runtime = {
         "provider_version": provider.version if attempts else None,
+        "resolved_model": call.resolved_model if call else None,
         "provider_mode": ("fixture" if provider.synthetic else "live") if attempts else "structured_only",
         "prompt_version": PROMPT_VERSION if attempts else None, "attempts": attempts,
         "retries": max(attempts - 1, 0), "errors": errors,
@@ -159,8 +166,8 @@ async def assess(dossier, knowledge, provider):
     }
     try:
         result = classify(dossier, facts, disputed, issues, knowledge.load())
-    except KnowledgeError:
-        errors.append("KnowledgeError")
+    except KnowledgeError as error:
+        errors.append(type(error).__name__)
         result = {
             "outcome": "INSUFFICIENT_EVIDENCE", "regulatory_version": VERSION, "rule_version": RULES_VERSION,
             "snapshot_sha256": None, "citations": [], "established_facts": facts,
