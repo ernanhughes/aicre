@@ -1,7 +1,10 @@
 # SECRET_SCANNER_FIX — CI secret-scan false positive (2026-12-07)
 
-Status: corrected, verified locally with the pinned scanner (Gitleaks 8.30.1);
-CI re-run pending push. No evidence deleted, no gate bypassed, no paid calls.
+Status: corrected, verified locally with the pinned scanner (Gitleaks 8.30.1)
+and confirmed by a green GitHub Actions run (run 47877957392, 2026-12-07:
+backend, frontend, secrets and docker jobs all success; checksum OK,
+working tree and history scans report no leaks found). No evidence deleted,
+no gate bypassed, no paid calls.
 
 ## 1. Original failure
 
