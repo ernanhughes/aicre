@@ -59,6 +59,8 @@ def summarize(assessments, events, active_sha):
             "abstention_rate": rate(outcomes[Outcome.INSUFFICIENT_EVIDENCE], len(results)),
             "review_decisions": decisions, "review_rejections": events["REJECTED"],
             "review_rejection_rate": rate(events["REJECTED"], decisions),
+            "alternative_outcome_requests": events["ALTERNATIVE_OUTCOME_REQUESTED"],
+            "alternative_outcome_request_rate": rate(events["ALTERNATIVE_OUTCOME_REQUESTED"], decisions),
             "evidence_requests": events["AWAITING_EVIDENCE"],
             "independently_labelled_high_risk_recall": None, "independently_labelled_false_negative_rate": None,
         },

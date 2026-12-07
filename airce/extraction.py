@@ -37,6 +37,11 @@ class Extraction(Contract):
     uncertainties: list[Short] = Field(default_factory=list, max_length=24)
 
 
+class TokenUsage(Contract):
+    prompt_tokens: int | None = Field(default=None, ge=0, strict=True)
+    completion_tokens: int | None = Field(default=None, ge=0, strict=True)
+
+
 @dataclass
 class Call:
     extraction: Extraction
@@ -97,8 +102,9 @@ class OpenAIProvider:
             response.raise_for_status()
         response_data = response.json()
         extraction = Extraction.model_validate_json(response_data["choices"][0]["message"]["content"])
-        usage = response_data.get("usage") or {}
-        return Call(extraction, usage.get("prompt_tokens"), usage.get("completion_tokens"))
+        raw_usage = response_data.get("usage") or {}
+        usage = TokenUsage.model_validate({key: raw_usage.get(key) for key in TokenUsage.model_fields})
+        return Call(extraction, usage.prompt_tokens, usage.completion_tokens)
 
 
 async def assess(dossier, knowledge, provider):
@@ -125,7 +131,8 @@ async def assess(dossier, knowledge, provider):
                         dossier, [(claim, "model_proposal") for claim in extraction.claims]
                     )
                     suggestions = [{"key": key, **fact} for key, fact in proposed.items()]
-                    errors.extend(["model_evidence_invalid"] * len(proposal_issues))
+                    invalid = sum("unsupported evidence excerpt" in issue for issue in proposal_issues)
+                    errors.extend(["model_evidence_invalid"] * invalid)
                     if conflicting:
                         errors.append("model_proposal_conflict")
                 break
@@ -134,6 +141,11 @@ async def assess(dossier, knowledge, provider):
                 errors.append(type(error).__name__)
 
     facts, disputed, issues = validate_evidence(dossier, claims)
+    for suggestion in suggestions:
+        key = suggestion["key"]
+        if key in facts and facts[key]["value"] != suggestion["value"]:
+            issues.append(f"{key}: model proposal differs from operator attestation")
+            errors.append("model_operator_disagreement")
     if dossier.description and call is None:
         issues.append("Fact extraction unavailable")
     runtime = {

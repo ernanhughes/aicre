@@ -88,7 +88,16 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None):
 
     @app.post("/assessments/{assessment_id}/reviews")
     def review(assessment_id: str, body: Review, actor: Annotated[Actor, Depends(reviewer)]):
-        return store.review_transition(assessment_id, actor.subject, body.decision, body.rationale)
+        approval_snapshot = None
+        if body.decision == "APPROVED":
+            try:
+                approval_snapshot = knowledge.load()["sha256"]
+            except KnowledgeError as error:
+                raise HTTPException(503, "Approval requires the approved regulatory snapshot") from error
+        return store.review_transition(
+            assessment_id, actor.subject, body.decision, body.rationale,
+            body.requested_outcome_for_revision, approval_snapshot,
+        )
 
     @app.get("/use-cases/{use_case_id}/history")
     def history(use_case_id: str, actor: Annotated[Actor, Depends(authenticated)]):
@@ -111,6 +120,9 @@ def create_app(path=None, *, identities=None, provider=None, knowledge=None):
             events = Counter({row["action"]: row["count"] for row in db.execute(
                 "SELECT json_extract(payload, '$.action') AS action, count(*) AS count FROM audit GROUP BY action"
             )})
+            events["ALTERNATIVE_OUTCOME_REQUESTED"] = db.execute(
+                "SELECT count(*) FROM audit WHERE json_extract(payload, '$.details.requested_outcome_for_revision') IS NOT NULL"
+            ).fetchone()[0]
         return summarize(assessments, events, active_sha)
 
     return app

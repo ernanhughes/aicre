@@ -1,7 +1,7 @@
 from enum import StrEnum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StringConstraints, model_validator
 
 
 Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=400)]
@@ -97,4 +97,11 @@ class EvidenceRequest(Contract):
 class Review(Contract):
     decision: Literal["APPROVED", "REJECTED"]
     rationale: Short
+    requested_outcome_for_revision: Outcome | None = None
+
+    @model_validator(mode="after")
+    def only_rejections_request_a_different_outcome(self):
+        if self.requested_outcome_for_revision and self.decision != "REJECTED":
+            raise ValueError("Request a different outcome by rejecting the proposal and opening a revision")
+        return self
 

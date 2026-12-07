@@ -160,14 +160,23 @@ class Store:
             })
             return self.public(row)
 
-    def review_transition(self, assessment_id, actor, state, rationale):
+    def review_transition(self, assessment_id, actor, state, rationale, requested_outcome=None, approval_snapshot=None):
         with self.transaction(write=True) as db:
             row = read_assessment(db, assessment_id)
             if row["state"] != "PENDING_REVIEW":
                 raise WorkflowError(409, "Assessment is not pending review")
+            if not self._verify(db)["valid"]:
+                raise WorkflowError(409, "Audit verification failed. Investigate before review.")
+            proposal = json.loads(row["result"])
+            if state == "APPROVED" and (not approval_snapshot or approval_snapshot != proposal["snapshot_sha256"]):
+                raise WorkflowError(409, "The proposal requires reassessment against the approved snapshot")
+            if requested_outcome and requested_outcome == proposal["outcome"]:
+                raise WorkflowError(422, "A requested alternative must differ from the current proposal")
             db.execute("UPDATE assessments SET state=? WHERE id=?", (state, assessment_id))
             updated = read_assessment(db, assessment_id)
-            self.append(db, actor, state, row=updated, details={"rationale": rationale})
+            self.append(db, actor, state, row=updated, details={
+                "rationale": rationale, "requested_outcome_for_revision": requested_outcome,
+            })
             return self.public(updated)
 
     def history(self, use_case_id):
@@ -181,26 +190,30 @@ class Store:
             return [event for event in events if event["use_case_id"] == use_case_id]
 
     def verify_audit(self):
+        with self.transaction() as db:
+            return self._verify(db)
+
+    @staticmethod
+    def _verify(db):
         previous = GENESIS
         latest_fingerprints = {}
         seq = 0
-        with self.transaction() as db:
-            for seq, row in enumerate(db.execute("SELECT * FROM audit ORDER BY seq"), start=1):
-                try:
-                    event = json.loads(row["payload"])
-                    valid = (
-                        row["seq"] == event["seq"] == seq
-                        and row["previous_hash"] == event["previous_hash"] == previous
-                        and row["digest"] == fingerprint(event)
-                    )
-                except (KeyError, ValueError, TypeError):
-                    valid = False
-                if not valid:
-                    return {"valid": False, "first_invalid_sequence": seq}
-                previous = row["digest"]
+        for seq, row in enumerate(db.execute("SELECT * FROM audit ORDER BY seq"), start=1):
+            try:
+                event = json.loads(row["payload"])
+                valid = (
+                    row["seq"] == event["seq"] == seq
+                    and row["previous_hash"] == event["previous_hash"] == previous
+                    and row["digest"] == fingerprint(event)
+                )
                 if "assessment_id" in event:
                     latest_fingerprints[event["assessment_id"]] = event["assessment_fingerprint"]
-            actual_fingerprints = {
-                row["id"]: state_fingerprint(row) for row in db.execute("SELECT * FROM assessments")
-            }
+            except (KeyError, ValueError, TypeError):
+                valid = False
+            if not valid:
+                return {"valid": False, "first_invalid_sequence": seq}
+            previous = row["digest"]
+        actual_fingerprints = {
+            row["id"]: state_fingerprint(row) for row in db.execute("SELECT * FROM assessments")
+        }
         return {"valid": actual_fingerprints == latest_fingerprints, "events": seq, "head": previous}

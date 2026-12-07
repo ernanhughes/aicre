@@ -4,8 +4,9 @@ from pathlib import Path
 
 
 VERSION = "CELEX:02024R1689-20260727"
-RULES_VERSION = "airce-rules/1.0"
+RULES_VERSION = "airce-rules/1.1"
 SOURCE = "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727"
+SNAPSHOT_SHA256 = "2565a0a57de834a179299fa7305339b069e61c78db1baf53fe2b865a9dd0f735"
 
 
 class KnowledgeError(Exception):
@@ -18,11 +19,14 @@ class Knowledge:
 
     def load(self):
         try:
-            raw = self.path.read_bytes()
+            raw = self.path.read_bytes().replace(b"\r\n", b"\n")
+            digest = hashlib.sha256(raw).hexdigest()
+            if digest != SNAPSHOT_SHA256:
+                raise KnowledgeError("Regulatory snapshot digest mismatch")
             data = json.loads(raw)
             if data["version"] != VERSION or data["source"] != SOURCE:
                 raise KnowledgeError("Regulatory snapshot mismatch")
-            data["sha256"] = hashlib.sha256(raw).hexdigest()
+            data["sha256"] = digest
             return data
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise KnowledgeError("Regulatory snapshot unavailable") from error

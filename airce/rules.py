@@ -63,7 +63,8 @@ def classify(dossier, facts, disputed, issues, snapshot):
         if not require(F.CONFORMITY, F.HEALTH_SAFETY_CONFORMITY, F.ANNEX_III):
             return abstain("Confirm the conformity basis and whether the system has any separate Annex III use.")
         if (get(F.CONFORMITY) and get(F.HEALTH_SAFETY_CONFORMITY)
-                and get(F.ANNEX_III) in {"none", "financial_fraud_only"}):
+                and get(F.ANNEX_III) == "none"):
+            step("section_b_match", "Product-route conditions are met within the limited Section B scope.", "113")
             return result(O.HIGH_RISK, "Review the Section B sectoral route and applicable product-law obligations.")
         return abstain("Refer the Section B conformity or mixed-use question for specialist review.")
 
@@ -127,6 +128,7 @@ def classify(dossier, facts, disputed, issues, snapshot):
         if not require(F.PROPER_REVIEW):
             return abstain("Establish the operational safeguards for proper human review.")
         if get(F.PROPER_REVIEW) is False:
+            step("pattern_review_failed", "The Article 6(3)(c) human-review condition is unmet.", "6(3)", "113")
             return result(O.HIGH_RISK, "Review the failed human-review condition and applicable obligations.")
     step("exception_candidate", f"Attested qualifying condition: {get(F.EXCEPTION)}.", "6(3)", "6(4)", "49(2)", "113")
     return result(O.ARTICLE_6_EXCEPTION_CANDIDATE,
